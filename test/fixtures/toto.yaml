@@ -1,0 +1,7 @@
+name: angular-favicon-example
+description: Detect the Angular website favicon
+uuid: 12adb1fb-eb55-4599-aee7-5448099a33bf
+query: http_favicon_mmhash:-1255347784
+tags:
+  - vendor:angular
+version: 20261203T000000Z

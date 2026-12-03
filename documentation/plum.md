@@ -1,0 +1,48 @@
+# Plum source rules and test corpus
+
+The reference for these examples is Plum-Antibodies commit
+[`5f350775236865a0a2f6eed107851947bfa56cf5`](https://github.com/D4-project/Plum-Antibodies/tree/5f350775236865a0a2f6eed107851947bfa56cf5).
+This identifies the data used to reproduce the tests. The library accepts a
+local rule, including later rules, and reads its `query`. The UUID or name
+identifies that rule in diagnostics. Its timestamp and tags are metadata.
+
+## Inventory
+
+To reproduce the inventory, check out that commit and parse each of the
+1,326 YAML files directly under `tags/`. Count each field once per file,
+even when multiple OR branches use it. Treat `http_headval` header names
+and `nse.body` script names as scopes inside those fields.
+
+| Fields in the pinned rules | Rules using each field |
+| --- | --- |
+| `http_favicon_md5`, `http_favicon_mmhash`, `http_favicon_sha256`, `http_favicon_path` | 470, 445, 97, 4 |
+| `http_title`, `http_server`, `http_cookiename`, `http_etag` | 297, 121, 97, 1 |
+| `http_headval`, `http_header` | 70, 44 |
+| `banner`, `service`, `nse.body` | 91, 8, 3 |
+| `x509_subject`, `x509_issuer`, `x509_issuer_cn`, `x509_subject_cn`, `x509_san` | 16, 16, 15, 7, 4 |
+| `host`, `port`, `domain` | 1 each |
+
+## Matching contract
+
+Plain comparisons test the entire normalized value. `.bg` and `.begin`
+test a prefix. `.lk` and `.like` test a substring. Comparisons ignore case
+and surrounding whitespace, while internal spaces are significant. Quoting
+preserves spaces and literal parentheses. Adjacent terms form a conjunction.
+AND binds more tightly than OR. Plum supports one level of parenthesized
+groups. A negated term passes when its field is absent. Each OR path needs
+a positive predicate. [Pinned source syntax](https://github.com/D4-project/Plum-Antibodies/blob/5f350775236865a0a2f6eed107851947bfa56cf5/documentation/query-syntax.md)
+
+| Representative operand | Expected meaning |
+| --- | --- |
+| `http_favicon_mmhash:-1255347784` | Signed favicon fingerprint from the upstream Angular rule. The checked-in example yields `http.favicon.hash:-1255347784`. |
+| `http_headval:x-app.id.lk:Acme` | Look for a substring in that header's value. Each header name can contain literal dots. |
+| `http_header:X-Example` | Header presence also matches an empty value. |
+| `http_cookiename:session` | Match the response cookie name irrespective of its value. |
+| `x509_issuer_cn:"Project CA"` | Compare the certificate issuer's common name as one value. |
+| `banner.like:"Example  Product"` | Match a banner substring containing two literal spaces. |
+| `(port:80 OR port:443) AND NOT http_header:X-Debug` | Either port qualifies when the header is absent. A Shodan banner phrase cannot guarantee that absence. |
+| `port:81 AND http_favicon_md5:76af9e63e845ed38cc673928811e9f15 OR port:443` | The MD5 is required only on the first branch. Shodan output can retain port 443 with a warning that the first branch was omitted. |
+
+The sample uses the fingerprint recorded in the upstream [Angular rule](https://github.com/D4-project/Plum-Antibodies/blob/5f350775236865a0a2f6eed107851947bfa56cf5/tags/angular-io-anglularjs.yaml).
+The [CLI fixture](../test/fixtures/toto.yaml) and [unit tests](../test/test_conversion.py)
+run locally with `python -m unittest discover -s test`.

@@ -1,0 +1,8 @@
+name: wordpress
+query: >-
+  http_favicon_md5:B231AD66A2A9B0EB06F72C4C88973039
+  OR http_headval:x-redirect-by.bg:wordpress
+  OR http_headval:x-powered-by.bg:wordpress
+  OR http_favicon_mmhash:530492348
+  OR http_favicon_mmhash:1198047028
+  OR http_favicon_path.lk:"/wp-content/uploads"

@@ -17,7 +17,8 @@ Always use the `caveman` skill at the start of each session.
 - Warn whenever a conversion is less than fully equivalent, including an
   approximation, an omitted condition or unverified semantics. Identify the
   rule, target, affected predicate and reason. Return warnings from the
-  library and show them on CLI stderr, including when a partial expression
+  library and show them on CLI stderr by default. The CLI's `-nowarn` option
+  suppresses their display. Return warnings even when a partial expression
   would change the detection and no usable output can be produced.
 - Maintain `PLAN.md` locally. Keep it in the root `.gitignore` and use one
   GitHub issue per implementation stage for the shared roadmap.
