@@ -53,3 +53,11 @@ when a prefix or cookie name requires regex access, when a banner comparison
 becomes a substring search, or when the field has no verified mapping.
 This includes untyped Plum SAN values and literals containing an embedded
 double quote or backslash.
+
+## Search links
+
+`-type modat -link` prints a Magnify URL with the MQL in the `query`
+parameter and `page=1&page_size=10&level=hosts`. The host view groups
+services by host. For a rule combining service predicates, check that the
+same service supplies all required observations. The library includes this
+warning when returning a host link. [WordPress example](../README.md#find-wordpress-with-shodan-and-modat)

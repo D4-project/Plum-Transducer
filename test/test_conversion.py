@@ -171,17 +171,64 @@ class CliTests(unittest.TestCase):
         """Both help transcripts match the CLI output for the WordPress predicates."""
         status, help_text, errors = self.invoke("-h")
         self.assertEqual((status, errors), (0, ""))
-        command = "-in ../Plum-Antibodies/tags/wordpress.yaml -type shodan -nowarn"
-        for flags in ([], ["--link"]):
+        command = "-in ../Plum-Antibodies/tags/wordpress.yaml"
+        for flags in (
+            ["-type", "shodan", "-nowarn"],
+            ["-type", "modat", "-link", "-nowarn"],
+        ):
             with self.subTest(flags=flags):
-                status, stdout, errors = self.invoke(
-                    "-in", WORDPRESS, "-type", "shodan", "-nowarn", *flags
-                )
+                status, stdout, errors = self.invoke("-in", WORDPRESS, *flags)
                 self.assertEqual((status, errors), (0, ""))
                 self.assertTrue(stdout.strip())
                 self.assertIn(
                     " ".join([command, *flags]) + "\n" + stdout.rstrip("\n"), help_text
                 )
+
+    def test_modat_wordpress_link(self):
+        """Both flag spellings encode all WordPress evidence and retain the same diagnostics."""
+        args = ["-in", WORDPRESS, "-type", "modat"]
+        status, query, errors = self.invoke(*args)
+        self.assertEqual(status, 0)
+        self.assertTrue(errors.startswith("warning:"))
+        for flag in ("-link", "--link"):
+            status, url, link_errors = self.invoke(*args, flag)
+            self.assertEqual((status, link_errors), (0, errors))
+            self.assertTrue(
+                url.startswith(
+                    "https://magnify.modat.io/search?query=http.headers%3A+%28"
+                )
+            )
+            self.assertTrue(url.endswith("&page=1&page_size=10&level=hosts\n"))
+            self.assertEqual(url.count("value+%3D%7E+%22%5Ewordpress%22"), 2)
+            self.assertEqual(
+                parse_qs(urlsplit(url.strip()).query),
+                {
+                    "query": [query.strip()],
+                    "page": ["1"],
+                    "page_size": ["10"],
+                    "level": ["hosts"],
+                },
+            )
+            self.assertEqual(self.invoke(*args, flag, "-nowarn"), (0, url, ""))
+
+    def test_modat_link_scope_and_unusable_rule(self):
+        """Host links flag surviving conjunctions, encode literals once and omit empty results."""
+        rule = {"query": 'port:443 AND http_headval:x-note:"C++ & Café #1"'}
+        raw = convert(rule, "modat")
+        linked = convert(rule, "modat", link=True)
+        self.assertFalse(raw.warnings)
+        self.assertEqual(
+            parse_qs(urlsplit(linked.artifact).query)["query"], [raw.artifact]
+        )
+        self.assertEqual(
+            {w.predicate for w in linked.warnings},
+            {"port:443", 'http_headval:x-note:"C++ & Café #1"'},
+        )
+        self.assertTrue(all("host" in w.reason for w in linked.warnings))
+        unusable = {"query": "http_favicon_path:/logo.ico"}
+        self.assertEqual(
+            convert(unusable, "modat", link=True), convert(unusable, "modat")
+        )
 
     def test_shodan_search_url(self):
         """The link matches Shodan's encoding and carries warnings separately."""
@@ -219,6 +266,8 @@ class CliTests(unittest.TestCase):
             ["-typelist", "-type", "shodan"],
             ["-in", FIXTURE, "-type", "nuclei"],
             ["-typelist", "--link"],
+            ["-in", FIXTURE, "-type", "censys", "-link"],
+            ["-in", FIXTURE, "-type", "onyphe", "--link"],
         ):
             with self.subTest(args=args):
                 status, stdout, stderr = self.invoke(*args)

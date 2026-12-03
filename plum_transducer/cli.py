@@ -3,14 +3,8 @@
 import argparse
 from pathlib import Path
 import sys
-from urllib.parse import urlencode
 
-from . import ENGINES, convert
-
-
-def _shodan_url(query: str) -> str:
-    """Encode a rendered query as a single parameter in a Shodan search URL."""
-    return ENGINES["shodan"].url + "search?" + urlencode({"query": query})
+from . import ENGINES, convert, search_url
 
 
 def _arguments(argv: list[str] | None) -> argparse.Namespace:
@@ -20,16 +14,24 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
         allow_abbrev=False,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    command = (
-        f"{parser.prog} -in ../Plum-Antibodies/tags/wordpress.yaml -type shodan -nowarn"
-    )
+    command = f"{parser.prog} -in ../Plum-Antibodies/tags/wordpress.yaml"
     query = (
         '"x-redirect-by: wordpress" OR "x-powered-by: wordpress" OR '
         "http.favicon.hash:530492348 OR http.favicon.hash:1198047028"
     )
+    modat_query = (
+        'http.headers: (key = "x-redirect-by" and value =~ "^wordpress") or '
+        'http.headers: (key = "x-powered-by" and value =~ "^wordpress") or '
+        "http.favicon.mmh3=530492348 or "
+        "http.favicon.sha256=c965a500f698483526faf92ac286047cecd825608cd1d83276de392b30a13a83 or "
+        "http.favicon.mmh3=1198047028 or "
+        "http.favicon.sha256=6bdb369337ac2496761c6f063bffea0aa6a91d4662279c399071a468251f51f0"
+    )
     parser.epilog = (
         "WordPress examples (with a neighboring Plum-Antibodies checkout)\n"
-        f"$ {command}\n{query}\n\n$ {command} --link\n{_shodan_url(query)}"
+        f"Paste this query into Shodan.\n$ {command} -type shodan -nowarn\n{query}\n\n"
+        f"Open this URL in Modat Magnify.\n$ {command} -type modat -link -nowarn\n"
+        f"{search_url('modat', modat_query)}"
     )
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument(
@@ -49,14 +51,17 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
         help="Read this local Plum rule.",
     )
     parser.add_argument(
-        "--link", action="store_true", help="Print a Shodan search URL."
+        "-link",
+        "--link",
+        action="store_true",
+        help="Print a Shodan or Modat search URL.",
     )
     parser.add_argument(
         "-nowarn", action="store_true", help="Suppress conversion warnings on stderr."
     )
     args = parser.parse_args(argv)
-    if args.link and args.target != "shodan":
-        parser.error("--link requires -type shodan")
+    if args.link and args.typelist:
+        parser.error("-link requires -type")
     if args.target and args.source is None:
         parser.error("-type requires -in RULE.yaml")
     if args.typelist and args.source:
@@ -73,7 +78,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{name}\t{status}\t{engine.url}")
         return 0
     try:
-        result = convert(args.source.read_text(encoding="utf-8-sig"), args.target)
+        result = convert(
+            args.source.read_text(encoding="utf-8-sig"), args.target, link=args.link
+        )
     except (OSError, ValueError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
@@ -86,10 +93,7 @@ def main(argv: list[str] | None = None) -> int:
             )
     if result.artifact is None:
         return 1
-    output = result.artifact
-    if args.link:
-        output = _shodan_url(output)
-    print(output)
+    print(result.artifact)
     return 0
 
 

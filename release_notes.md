@@ -6,6 +6,6 @@ engine with `-type shodan`, `-type censys`, `-type modat`, or `-type onyphe`.
 The Python API returns the same text and structured warnings for approximate
 matches, omitted predicates, and subscription-dependent operators.
 
-Use `--link` with Shodan to print its search URL and
+Use `-link` or `--link` with Shodan or Modat to print a search URL and
 `-nowarn` to silence CLI conversion warnings. Run `-typelist` to list engines
 and their URLs. CLI help includes a WordPress example.

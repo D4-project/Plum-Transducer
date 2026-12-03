@@ -1,5 +1,7 @@
 """Translate Plum evidence into service-level Modat Magnify MQL."""
 
+from functools import partial
+
 from .query import Expression, Predicate
 from .rendering import (
     HEADER_FIELDS,
@@ -112,20 +114,29 @@ def _translate(term: Predicate, warn: Warn) -> Atom:
     raise ValueError(f"No verified service-level MQL mapping for {field}")
 
 
-def _format(tree: Tree, _warn: Warn) -> str:
-    """Serialize MQL at service level and negate complete header-map expressions."""
+def _format(tree: Tree, warn: Warn, *, host_view: bool) -> str:
+    """Serialize MQL and flag service conjunctions displayed at host level."""
 
-    def visit(node: Tree) -> str:
+    def visit(node: Tree, combined: bool = False) -> str:
         """Parenthesize Boolean children so AND/OR precedence survives translation."""
         if isinstance(node, Atom):
+            if host_view and combined and node.term.field != "ip":
+                warn(
+                    node.term,
+                    "The link groups results by host. Check the service for this conjunction.",
+                )
             return f"not ({node.text})" if node.term.negated else node.text
-        parts = [visit(child) for child in node.children]
+        parts = [
+            visit(child, combined or node.operator == "AND") for child in node.children
+        ]
         return "(" + f" {node.operator.lower()} ".join(parts) + ")"
 
     text = visit(tree)
     return text if isinstance(tree, Atom) else text[1:-1]
 
 
-def render(rule: str, expr: Expression) -> ConversionResult:
-    """Return an offline MQL query for service search with predicate-specific warnings."""
-    return compile_query(rule, "modat", expr, _translate, _format)
+def render(rule: str, expr: Expression, *, host_view: bool = False) -> ConversionResult:
+    """Return MQL and diagnostics, including host grouping when used in a host-view link."""
+    return compile_query(
+        rule, "modat", expr, _translate, partial(_format, host_view=host_view)
+    )

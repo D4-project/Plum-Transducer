@@ -4,6 +4,8 @@
 
 ### Added
 
+- Added Modat Magnify search links to the CLI and Python API. Both
+  `-link` and `--link` work for Modat and Shodan.
 - Added offline Censys, Modat Magnify and ONYPHE query generation to the
   library and CLI, with warnings for missing fields, differences in matching
   and operators that require a subscription.

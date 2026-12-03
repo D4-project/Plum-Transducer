@@ -11,7 +11,7 @@ preserve the rule's conditions and report any condition the target cannot
 express. For example, when a rule requires both a favicon hash and an HTTP
 title, emitting a query for the title alone would broaden the detection.
 
-## Find WordPress in Shodan
+## Find WordPress with Shodan and Modat
 
 Install the package from the project directory with Python 3.10+. These
 examples read the WordPress rule from a neighboring Plum-Antibodies checkout.
@@ -21,19 +21,22 @@ Conversion runs offline. [WordPress rule used in the examples](https://github.co
 python -m pip install .
 ```
 
-Print the query to paste into Shodan. Omit `-nowarn` to see which predicates
-were approximated or omitted.
+**Shodan query.** Paste the output into Shodan to find services with either
+WordPress header phrase or either favicon hash. Omit `-nowarn` to see which
+predicates were approximated or omitted.
 
 ```console
 $ plum-tranducer -in ../Plum-Antibodies/tags/wordpress.yaml -type shodan -nowarn
 "x-redirect-by: wordpress" OR "x-powered-by: wordpress" OR http.favicon.hash:530492348 OR http.favicon.hash:1198047028
 ```
 
-Print the direct URL for the same search.
+**Modat link.** Pass `-link` to print a URL you can open in Magnify. The same
+rule searches two named response headers and both MMH3 and SHA-256 favicon
+hashes. The link opens the first page of host results, ten hosts per page.
 
 ```console
-$ plum-tranducer -in ../Plum-Antibodies/tags/wordpress.yaml -type shodan -nowarn --link
-https://www.shodan.io/search?query=%22x-redirect-by%3A+wordpress%22+OR+%22x-powered-by%3A+wordpress%22+OR+http.favicon.hash%3A530492348+OR+http.favicon.hash%3A1198047028
+$ plum-tranducer -in ../Plum-Antibodies/tags/wordpress.yaml -type modat -link -nowarn
+https://magnify.modat.io/search?query=http.headers%3A+%28key+%3D+%22x-redirect-by%22+and+value+%3D%7E+%22%5Ewordpress%22%29+or+http.headers%3A+%28key+%3D+%22x-powered-by%22+and+value+%3D%7E+%22%5Ewordpress%22%29+or+http.favicon.mmh3%3D530492348+or+http.favicon.sha256%3Dc965a500f698483526faf92ac286047cecd825608cd1d83276de392b30a13a83+or+http.favicon.mmh3%3D1198047028+or+http.favicon.sha256%3D6bdb369337ac2496761c6f063bffea0aa6a91d4662279c399071a468251f51f0&page=1&page_size=10&level=hosts
 ```
 
 List the engines with their availability and official URLs, or show the CLI
@@ -54,15 +57,8 @@ alternative spelling of the same command.
 ## Use another search engine
 
 Select `censys`, `modat`, or `onyphe` to print a query for Censys Platform,
-Modat Magnify service search, or ONYPHE. For example, reuse the WordPress rule
-in Magnify with this command.
-
-```sh
-plum-tranducer -in ../Plum-Antibodies/tags/wordpress.yaml -type modat
-```
-
-The same engine names work with the Python API. The `--link` option generates
-a search URL for Shodan.
+Modat Magnify service search, or ONYPHE. Shodan and Modat also support
+`-link` and its alias `--link`. The same engine names work with the Python API.
 
 ## Use the library
 
@@ -74,7 +70,8 @@ assert result.artifact == "port:8443 http.favicon.hash:-12345"
 assert result.warnings == ()
 ```
 
-`convert` also accepts YAML text. Each warning exposes `rule`, `target`,
+`convert` also accepts YAML text. Pass `link=True` to return a Shodan or
+Modat URL in `result.artifact`. Each warning exposes `rule`, `target`,
 `predicate` and `reason`. If translating a required condition is impossible,
 the library skips its AND branch. Other usable OR alternatives can still
 produce a query. An entirely untranslatable rule returns `artifact=None`.
