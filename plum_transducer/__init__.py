@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 import yaml
 
 from .query import Expression, parse_query
-from . import censys, modat, onyphe
+from . import censys, modat, nuclei, onyphe
 from .rendering import ConversionResult, ConversionWarning
 from .shodan import render
 
@@ -26,7 +26,7 @@ ENGINES = {
     "censys": _Engine("https://platform.censys.io/", censys.render),
     "modat": _Engine("https://magnify.modat.io/", modat.render),
     "onyphe": _Engine("https://search.onyphe.io/", onyphe.render),
-    "nuclei": _Engine("https://github.com/projectdiscovery/nuclei"),
+    "nuclei": _Engine("https://github.com/projectdiscovery/nuclei", nuclei.render),
 }
 
 

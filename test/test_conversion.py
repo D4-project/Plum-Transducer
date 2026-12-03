@@ -163,9 +163,25 @@ class CliTests(unittest.TestCase):
                 ["censys", "available", "https://platform.censys.io/"],
                 ["modat", "available", "https://magnify.modat.io/"],
                 ["onyphe", "available", "https://search.onyphe.io/"],
-                ["nuclei", "planned", "https://github.com/projectdiscovery/nuclei"],
+                ["nuclei", "available", "https://github.com/projectdiscovery/nuclei"],
             ],
         )
+
+    def test_nuclei_template_output(self):
+        """The CLI prints just the YAML, with the same diagnostics as the library."""
+        expected = convert(WORDPRESS.read_text(encoding="utf-8"), "nuclei")
+        flags = ["-in", WORDPRESS, "-type", "nuclei"]
+        status, output, errors = self.invoke(*flags)
+        self.assertEqual((status, output), (0, expected.artifact + "\n"))
+        for warning in expected.warnings:
+            self.assertIn(warning.reason, errors)
+        self.assertEqual(self.invoke(*flags, "-nowarn"), (0, output, ""))
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "unresolved.yaml"
+            path.write_text("query: http_favicon_path.bg:/custom/\n", encoding="utf-8")
+            status, output, errors = self.invoke("-in", path, "-type", "nuclei")
+            self.assertEqual((status, output), (1, ""))
+            self.assertIn("http_favicon_path", errors)
 
     def test_wordpress_help_example(self):
         """Both help transcripts match the CLI output for the WordPress predicates."""
@@ -264,7 +280,7 @@ class CliTests(unittest.TestCase):
             ["-type", "shodan"],
             ["-in", FIXTURE, "-outtype", "shodan"],
             ["-typelist", "-type", "shodan"],
-            ["-in", FIXTURE, "-type", "nuclei"],
+            ["-in", FIXTURE, "-type", "nuclei", "-link"],
             ["-typelist", "--link"],
             ["-in", FIXTURE, "-type", "censys", "-link"],
             ["-in", FIXTURE, "-type", "onyphe", "--link"],

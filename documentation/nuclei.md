@@ -60,3 +60,22 @@ and an icon digest usually require different response bodies. When the icon
 location or request sequence cannot be derived, the library should return
 a warning identifying the unresolved predicate. Template validation checks
 syntax. Positive and negative fixtures are needed to check the detection.
+
+## Converter behavior
+
+`plum-tranducer -in rule.yaml -type nuclei` writes one informational
+template to stdout. The library returns the same YAML in `result.artifact`.
+Warnings identify each predicate affected by a change in evidence.
+
+| Evidence | Generated behavior |
+| --- | --- |
+| HTTP header names, named values and cookie names | GET the supplied URL without following redirects. Match complete header lines. An empty value satisfies a presence test. |
+| HTML title | Match the parsed title element on the page. A scanner redirect annotation can differ. |
+| Favicon MD5, SHA-256 or signed MMH3 | GET `{{RootURL}}/favicon.ico` and hash a nonempty HTTP 200 body. An icon discovered at another URL can be missed. A required path predicate or negated icon digest produces a warning and omits that branch. |
+| Certificate subject and issuer CN or DN | Match the leaf certificate on the input host and port. SNI and DN serialization can change the observed value. Missing-field behavior prevents translating a negated certificate predicate. SANs and other unmapped fields also generate warnings. |
+| Compound expressions | For page AND icon evidence, use the page response for title and headers and the second response for the digest. A required combination of TLS and HTTP observations is omitted with a warning. Usable OR alternatives remain in the template. |
+
+The test suite validates representative templates and replays positive and
+near-miss HTTP recordings when the Nuclei executable is available. The
+page-and-icon matcher uses Nuclei's indexed response fields.
+[HTTP request conditions](https://docs.projectdiscovery.io/templates/protocols/http/basic-http#request-condition)

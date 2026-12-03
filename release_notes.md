@@ -9,3 +9,8 @@ matches, omitted predicates, and subscription-dependent operators.
 Use `-link` or `--link` with Shodan or Modat to print a search URL and
 `-nowarn` to silence CLI conversion warnings. Run `-typelist` to list engines
 and their URLs. CLI help includes a WordPress example.
+
+Select `-type nuclei` or call `convert(rule, "nuclei")` to generate an
+informational HTTP or TLS detection template. Conversion warns about icon
+discovery and unsupported conditions. Nuclei can validate the resulting YAML
+with `nuclei -validate -t template.yaml`.

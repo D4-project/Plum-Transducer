@@ -4,6 +4,9 @@
 
 ### Added
 
+- Added Nuclei YAML output to the library and CLI for HTTP headers, cookie
+  names, titles, favicon hashes and leaf certificate names. Templates keep
+  page and icon evidence on their respective responses.
 - Added Modat Magnify search links to the CLI and Python API. Both
   `-link` and `--link` work for Modat and Shodan.
 - Added offline Censys, Modat Magnify and ONYPHE query generation to the

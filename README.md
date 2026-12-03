@@ -4,7 +4,7 @@ Plum-Transducer converts Plum detection dorks into queries for Shodan, ONYPHE,
 Modat Magnify, and Censys. Start with one rule from the
 [Plum-Antibodies collection](https://github.com/D4-project/Plum-Antibodies)
 and reuse its service fingerprints in the search tool you already use.
-Nuclei detection templates are also planned.
+The same rule can also become a Nuclei detection template for HTTP or TLS.
 
 The source rule's `query` field defines what must match. A conversion should
 preserve the rule's conditions and report any condition the target cannot
@@ -47,10 +47,10 @@ plum-tranducer -typelist
 plum-tranducer -h
 ```
 
-The CLI writes one query or URL to stdout. By default, warnings on stderr
+The CLI writes one query, search URL or YAML template to stdout. By default, warnings on stderr
 identify the rule, affected predicate and reason. Add `-nowarn` to silence
 those warnings. Input errors still appear on stderr. An approximate query still exits with
-code 0. Code 1 means no usable query and code 2 means invalid input or
+code 0. Code 1 means no usable output and code 2 means invalid input or
 arguments. Both error cases leave stdout empty. `plum-transducer` is an
 alternative spelling of the same command.
 
@@ -59,6 +59,20 @@ alternative spelling of the same command.
 Select `censys`, `modat`, or `onyphe` to print a query for Censys Platform,
 Modat Magnify service search, or ONYPHE. Shodan and Modat also support
 `-link` and its alias `--link`. The same engine names work with the Python API.
+
+## Generate a Nuclei template
+
+Write the WordPress template to a file and validate it with Nuclei. Generation
+runs offline. Warnings go to stderr, so the file contains only YAML.
+
+```sh
+plum-tranducer -in ../Plum-Antibodies/tags/wordpress.yaml -type nuclei > wordpress.yaml
+nuclei -validate -t wordpress.yaml
+```
+
+In the Python API, `convert(rule, "nuclei").artifact` contains the same YAML.
+Header matchers inspect the supplied URL. Favicon matchers hash the response
+from `/favicon.ico`. A site can declare its icon elsewhere. [Supported fields and limitations](documentation/nuclei.md)
 
 ## Use the library
 
