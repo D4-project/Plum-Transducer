@@ -1,0 +1,4 @@
+include CHANGELOG.md
+include test/installed_package.py
+recursive-include test/fixtures *.yaml
+recursive-include documentation *.md

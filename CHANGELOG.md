@@ -4,6 +4,10 @@
 
 ### Added
 
+- Documented equivalent, approximate and untranslatable results with three
+  upstream rules. Added an installed-package check for the Python API and
+  both CLI commands. Source distributions include the test fixtures and
+  product memos.
 - Added Nuclei YAML output to the library and CLI for HTTP headers, cookie
   names, titles, favicon hashes and leaf certificate names. Templates keep
   page and icon evidence on their respective responses.

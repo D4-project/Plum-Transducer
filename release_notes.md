@@ -14,3 +14,6 @@ Select `-type nuclei` or call `convert(rule, "nuclei")` to generate an
 informational HTTP or TLS detection template. Conversion warns about icon
 discovery and unsupported conditions. Nuclei can validate the resulting YAML
 with `nuclei -validate -t template.yaml`.
+
+The README compares CLI output, warnings and exit codes to the library results
+for the Redmine, Caddy and XOOPS rules.

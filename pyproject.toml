@@ -5,10 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "plum-transducer"
 version = "0.1.0.dev0"
-description = "Convert local Plum-Antibodies rules into search queries"
+description = "Convert Plum-Antibodies rules into search queries and Nuclei detection templates"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["PyYAML>=6"]
+
+[project.urls]
+Repository = "https://github.com/D4-project/Plum-Transducer"
+Issues = "https://github.com/D4-project/Plum-Transducer/issues"
 
 [project.scripts]
 plum-tranducer = "plum_transducer.cli:main"

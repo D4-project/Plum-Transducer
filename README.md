@@ -11,15 +11,20 @@ preserve the rule's conditions and report any condition the target cannot
 express. For example, when a rule requires both a favicon hash and an HTTP
 title, emitting a query for the title alone would broaden the detection.
 
-## Find WordPress with Shodan and Modat
+## Install
 
-Install the package from the project directory with Python 3.10+. These
-examples read the WordPress rule from a neighboring Plum-Antibodies checkout.
-Conversion runs offline. [WordPress rule used in the examples](https://github.com/D4-project/Plum-Antibodies/blob/5f350775236865a0a2f6eed107851947bfa56cf5/tags/wordpress.yaml)
+From the project directory, install the package in the Python 3.10+ environment
+used by your application. One installation provides the `plum_transducer`
+import and the `plum-tranducer` and `plum-transducer` commands.
 
 ```sh
 python -m pip install .
 ```
+
+## Find WordPress with Shodan and Modat
+
+These examples read the WordPress rule from a neighboring Plum-Antibodies
+checkout. Conversion runs offline. [WordPress rule used in the examples](https://github.com/D4-project/Plum-Antibodies/blob/5f350775236865a0a2f6eed107851947bfa56cf5/tags/wordpress.yaml)
 
 **Shodan query.** Paste the output into Shodan to find services with either
 WordPress header phrase or either favicon hash. Omit `-nowarn` to see which
@@ -91,6 +96,45 @@ the library skips its AND branch. Other usable OR alternatives can still
 produce a query. An entirely untranslatable rule returns `artifact=None`.
 Invalid YAML or query syntax raises `ValueError`. The reference revision
 documents the examples used in tests. [Source contract and fixtures](documentation/plum.md)
+
+### Compare CLI and library results
+
+Try these three Shodan conversions from the reference Plum-Antibodies checkout.
+
+```sh
+rules=../Plum-Antibodies/tags
+plum-tranducer -in "$rules/redmine.yaml" -type shodan
+plum-tranducer -in "$rules/caddy.yaml" -type shodan
+plum-tranducer -in "$rules/xoops.yaml" -type shodan
+```
+
+An application can read the same files and inspect each warning directly.
+
+```python
+from pathlib import Path
+from plum_transducer import convert
+
+rules = Path("../Plum-Antibodies/tags")
+for name in ("redmine", "caddy", "xoops"):
+    result = convert((rules / f"{name}.yaml").read_text(encoding="utf-8"), "shodan")
+    print(name, result.artifact)
+    for warning in result.warnings:
+        print(warning.rule, warning.target, warning.predicate, warning.reason)
+```
+
+| Plum rule | Library artifact and CLI stdout | Diagnostics | CLI exit |
+| --- | --- | --- | --- |
+| Redmine | `http.favicon.hash:603314` | None. The signed favicon hash is preserved. | 0 |
+| Caddy | `"Server: caddy"` | Warns that a Shodan banner phrase can also match text outside the exact Server header value. | 0 |
+| XOOPS | `None` in Python, empty stdout | Warns that Shodan has no verified favicon MD5 filter. | 1 |
+
+Malformed input raises `ValueError` in Python. The CLI writes the error to
+stderr and exits with code 2, including when `-nowarn` is set.
+
+To verify a wheel installation, run
+`python -I /path/to/Plum-Transducer/test/installed_package.py` with that
+environment's interpreter. The check compares both CLI commands with the API
+for all five engines.
 
 ## Target references
 
