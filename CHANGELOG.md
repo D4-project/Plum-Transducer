@@ -4,6 +4,11 @@
 
 ### Added
 
+- Added standard CLI options, `python -m plum_transducer`, and installation
+  instructions for pip and uv.
+- Licensed the library and CLI under BSD 2-Clause and included the license
+  in the wheel and source distribution.
+
 - Added an offline corpus audit that records conversion outcomes for each rule
   and engine, counts warning causes and can validate the generated Nuclei templates.
   The [coverage report](documentation/corpus-coverage.md) records all 6,630
@@ -41,4 +46,6 @@
 
 ### Changed
 
+- Kept the separately licensed Plum-Antibodies regression corpus in the Git
+  checkout for development and excluded it from the source distribution.
 - Renamed the CLI conversion option from `-outtype` to `-type`.

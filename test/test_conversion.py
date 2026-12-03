@@ -147,15 +147,22 @@ class CliTests(unittest.TestCase):
 
     def test_copyable_fixture(self):
         """The documented command emits exactly one native Shodan query line."""
-        self.assertEqual(
-            self.invoke("-in", FIXTURE, "-type", "shodan"),
-            (0, "http.favicon.hash:-1255347784\n", ""),
-        )
+        for source_flag, target_flag in (
+            ("--input", "--target"),
+            ("-i", "-t"),
+            ("-in", "-type"),
+        ):
+            with self.subTest(source_flag=source_flag, target_flag=target_flag):
+                self.assertEqual(
+                    self.invoke(source_flag, FIXTURE, target_flag, "shodan"),
+                    (0, "http.favicon.hash:-1255347784\n", ""),
+                )
 
     def test_engine_list(self):
         """Listing requires no input and gives each engine its URL and availability."""
-        status, stdout, stderr = self.invoke("-typelist")
+        status, stdout, stderr = self.invoke("--list-targets")
         self.assertEqual((status, stderr), (0, ""))
+        self.assertEqual(self.invoke("-typelist"), (status, stdout, stderr))
         self.assertEqual(
             [line.split() for line in stdout.splitlines()],
             [
@@ -187,13 +194,13 @@ class CliTests(unittest.TestCase):
         """Both help transcripts match the CLI output for the WordPress predicates."""
         status, help_text, errors = self.invoke("-h")
         self.assertEqual((status, errors), (0, ""))
-        command = "-in ../Plum-Antibodies/tags/wordpress.yaml"
+        command = "--input ../Plum-Antibodies/tags/wordpress.yaml"
         for flags in (
-            ["-type", "shodan", "-nowarn"],
-            ["-type", "modat", "-link", "-nowarn"],
+            ["--target", "shodan", "--no-warnings"],
+            ["--target", "modat", "--link", "--no-warnings"],
         ):
             with self.subTest(flags=flags):
-                status, stdout, errors = self.invoke("-in", WORDPRESS, *flags)
+                status, stdout, errors = self.invoke("--input", WORDPRESS, *flags)
                 self.assertEqual((status, errors), (0, ""))
                 self.assertTrue(stdout.strip())
                 self.assertIn(
@@ -282,6 +289,7 @@ class CliTests(unittest.TestCase):
             ["-typelist", "-type", "shodan"],
             ["-in", FIXTURE, "-type", "nuclei", "-link"],
             ["-typelist", "--link"],
+            ["--list-targets", "--input", FIXTURE],
             ["-in", FIXTURE, "-type", "censys", "-link"],
             ["-in", FIXTURE, "-type", "onyphe", "--link"],
         ):

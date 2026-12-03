@@ -13,13 +13,27 @@ title, emitting a query for the title alone would broaden the detection.
 
 ## Install
 
-From the project directory, install the package in the Python 3.10+ environment
-used by your application. One installation provides the `plum_transducer`
-import and the `plum-tranducer` and `plum-transducer` commands.
+From the project directory, use pip in a Python 3.10+ virtual environment.
 
 ```sh
 python -m pip install .
 ```
+
+With uv, create and populate a virtual environment from the same checkout.
+
+```sh
+uv venv
+uv pip install .
+source .venv/bin/activate
+```
+
+Both installations provide the `plum_transducer` library and the
+`plum-transducer` command. Use `python -m plum_transducer` to run the CLI with
+a specific Python interpreter. The earlier `plum-tranducer` command and the
+`-in`, `-type`, `-typelist`, `-link`, and `-nowarn` options are still accepted.
+
+For a standalone CLI with its own environment, run `uv tool install .` from
+the checkout.
 
 ## Find WordPress with Shodan and Modat
 
@@ -27,20 +41,20 @@ These examples read the WordPress rule from a neighboring Plum-Antibodies
 checkout. Conversion runs offline. [WordPress rule used in the examples](https://github.com/D4-project/Plum-Antibodies/blob/5f350775236865a0a2f6eed107851947bfa56cf5/tags/wordpress.yaml)
 
 **Shodan query.** Paste the output into Shodan to find services with either
-WordPress header phrase or either favicon hash. Omit `-nowarn` to see which
+WordPress header phrase or either favicon hash. Omit `--no-warnings` to see which
 predicates were approximated or omitted.
 
 ```console
-$ plum-tranducer -in ../Plum-Antibodies/tags/wordpress.yaml -type shodan -nowarn
+$ plum-transducer --input ../Plum-Antibodies/tags/wordpress.yaml --target shodan --no-warnings
 "x-redirect-by: wordpress" OR "x-powered-by: wordpress" OR http.favicon.hash:530492348 OR http.favicon.hash:1198047028
 ```
 
-**Modat link.** Pass `-link` to print a URL you can open in Magnify. The same
+**Modat link.** Pass `--link` to print a URL you can open in Magnify. The same
 rule searches two named response headers and both MMH3 and SHA-256 favicon
 hashes. The link opens the first page of host results, ten hosts per page.
 
 ```console
-$ plum-tranducer -in ../Plum-Antibodies/tags/wordpress.yaml -type modat -link -nowarn
+$ plum-transducer --input ../Plum-Antibodies/tags/wordpress.yaml --target modat --link --no-warnings
 https://magnify.modat.io/search?query=http.headers%3A+%28key+%3D+%22x-redirect-by%22+and+value+%3D%7E+%22%5Ewordpress%22%29+or+http.headers%3A+%28key+%3D+%22x-powered-by%22+and+value+%3D%7E+%22%5Ewordpress%22%29+or+http.favicon.mmh3%3D530492348+or+http.favicon.sha256%3Dc965a500f698483526faf92ac286047cecd825608cd1d83276de392b30a13a83+or+http.favicon.mmh3%3D1198047028+or+http.favicon.sha256%3D6bdb369337ac2496761c6f063bffea0aa6a91d4662279c399071a468251f51f0&page=1&page_size=10&level=hosts
 ```
 
@@ -48,22 +62,21 @@ List the engines with their availability and official URLs, or show the CLI
 help with the WordPress example.
 
 ```sh
-plum-tranducer -typelist
-plum-tranducer -h
+plum-transducer --list-targets
+plum-transducer --help
 ```
 
 The CLI writes one query, search URL or YAML template to stdout. By default, warnings on stderr
-identify the rule, affected predicate and reason. Add `-nowarn` to silence
+identify the rule, affected predicate and reason. Add `--no-warnings` to silence
 those warnings. Input errors still appear on stderr. An approximate query still exits with
 code 0. Code 1 means no usable output and code 2 means invalid input or
-arguments. Both error cases leave stdout empty. `plum-transducer` is an
-alternative spelling of the same command.
+arguments. Both error cases leave stdout empty.
 
 ## Use another search engine
 
-Select `censys`, `modat`, or `onyphe` to print a query for Censys Platform,
+Use `--target censys`, `--target modat`, or `--target onyphe` to print a query for Censys Platform,
 Modat Magnify service search, or ONYPHE. Shodan and Modat also support
-`-link` and its alias `--link`. The same engine names work with the Python API.
+`--link`. The same engine names work with the Python API.
 
 ## Generate a Nuclei template
 
@@ -71,7 +84,7 @@ Write the WordPress template to a file and validate it with Nuclei. Generation
 runs offline. Warnings go to stderr, so the file contains only YAML.
 
 ```sh
-plum-tranducer -in ../Plum-Antibodies/tags/wordpress.yaml -type nuclei > wordpress.yaml
+plum-transducer --input ../Plum-Antibodies/tags/wordpress.yaml --target nuclei > wordpress.yaml
 nuclei -validate -t wordpress.yaml
 ```
 
@@ -103,9 +116,9 @@ Try these three Shodan conversions from the reference Plum-Antibodies checkout.
 
 ```sh
 rules=../Plum-Antibodies/tags
-plum-tranducer -in "$rules/redmine.yaml" -type shodan
-plum-tranducer -in "$rules/caddy.yaml" -type shodan
-plum-tranducer -in "$rules/xoops.yaml" -type shodan
+plum-transducer --input "$rules/redmine.yaml" --target shodan
+plum-transducer --input "$rules/caddy.yaml" --target shodan
+plum-transducer --input "$rules/xoops.yaml" --target shodan
 ```
 
 An application can read the same files and inspect each warning directly.
@@ -129,12 +142,12 @@ for name in ("redmine", "caddy", "xoops"):
 | XOOPS | `None` in Python, empty stdout | Warns that Shodan has no verified favicon MD5 filter. | 1 |
 
 Malformed input raises `ValueError` in Python. The CLI writes the error to
-stderr and exits with code 2, including when `-nowarn` is set.
+stderr and exits with code 2, including when `--no-warnings` is set.
 
 To verify a wheel installation, run
 `python -I /path/to/Plum-Transducer/test/installed_package.py` with that
-environment's interpreter. The check compares both CLI commands with the API
-for all five engines.
+environment's interpreter. The check compares the installed CLI entry points
+with the API for all five engines and verifies the wheel's license metadata.
 
 ## Target references
 
@@ -152,3 +165,12 @@ apply to each branch of a compound rule. [Plum query syntax](https://github.com/
 Find the outcome for any of the 1,326 pinned Plum rules, the most common
 warnings for each engine, and the commands to reproduce the results in the
 [corpus coverage report](documentation/corpus-coverage.md).
+
+## License
+
+The Plum-Transducer library and CLI are available under the BSD 2-Clause
+license. [License text](LICENSE)
+
+The vendored Plum-Antibodies regression fixtures are available in the Git
+checkout under their upstream license and are omitted from Python distributions.
+[Fixture license](https://github.com/D4-project/Plum-Transducer/blob/dev/test/fixtures/plum-antibodies/LICENSE)
