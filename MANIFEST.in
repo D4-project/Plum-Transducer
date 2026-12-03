@@ -3,5 +3,6 @@ include test/installed_package.py
 include test/corpus_coverage.py
 recursive-include test/fixtures *.yaml
 prune test/fixtures/plum-antibodies
+include test/fixtures/plum-antibodies/inventory.yaml
 recursive-include documentation *.md
 include documentation/corpus-coverage.json

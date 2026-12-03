@@ -43,7 +43,8 @@ as either `ssl` or `tls`. [NordVPN rule](https://github.com/D4-project/Plum-Anti
 
 ## Reproduce the results
 
-Run these commands from the Plum-Transducer checkout. The audit needs a
+Run these commands from the Plum-Transducer checkout or the root of its
+unpacked source distribution. Both include the audit inventory. The audit needs a
 local Plum-Antibodies Git repository containing the pinned commit. The
 optional `--validate-nuclei` flag requires the Nuclei executable on your
 path. Omitting it produces the same JSON and skips native template validation.
@@ -55,8 +56,15 @@ python3 -m venv .venv
 python -m pip install .
 python -I test/corpus_coverage.py ../Plum-Antibodies --validate-nuclei > coverage.json
 cmp coverage.json documentation/corpus-coverage.json
-python -I -m unittest discover -s test
+python -I -m unittest discover -s test -p test_corpus_coverage.py
 python -I test/installed_package.py
+```
+
+Run the full suite from the Plum-Transducer Git checkout, where the 83 frozen
+rule fixtures and their expected outputs are available.
+
+```sh
+python -I -m unittest discover -s test
 ```
 
 The reference JSON has SHA-256

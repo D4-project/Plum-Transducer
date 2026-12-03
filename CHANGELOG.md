@@ -18,7 +18,7 @@
   all five conversion targets.
 - Documented equivalent, approximate and untranslatable results with three
   upstream rules. Added an installed-package check for the Python API and
-  both CLI commands. Source distributions include the test fixtures and
+  both CLI commands. Source distributions include the standalone CLI fixture and
   product memos.
 - Added Nuclei YAML output to the library and CLI for HTTP headers, cookie
   names, titles, favicon hashes and leaf certificate names. Templates keep
@@ -49,3 +49,8 @@
 - Kept the separately licensed Plum-Antibodies regression corpus in the Git
   checkout for development and excluded it from the source distribution.
 - Renamed the CLI conversion option from `-outtype` to `-type`.
+
+### Fixed
+
+- Restored the pinned inventory in source distributions so the packaged
+  corpus audit can reproduce the published coverage report.
