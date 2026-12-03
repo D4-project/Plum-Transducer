@@ -1,4 +1,4 @@
-"""Check a wheel installation with its Python interpreter and both installed CLI commands.
+"""Check a wheel installation with its Python interpreter and CLI entry points.
 
 Run `python -I /path/to/Plum-Transducer/test/installed_package.py` from outside
 the checkout, using the interpreter of the environment containing the wheel.
@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import sysconfig
 import tempfile
 import unittest
@@ -21,15 +22,15 @@ class InstalledPackageTests(unittest.TestCase):
     """Compare installed entry points from a directory containing only input rules."""
 
     def setUp(self):
-        """Locate both commands in the active Python environment."""
-        self.commands = []
+        """Locate the console scripts and module command in the active environment."""
+        self.commands = [(sys.executable, "-I", "-m", "plum_transducer")]
         for name in ("plum-tranducer", "plum-transducer"):
             command = shutil.which(name, path=sysconfig.get_path("scripts"))
             self.assertIsNotNone(command, f"Missing installed command {name}")
-            self.commands.append(command)
+            self.commands.append((command,))
 
     def check_cli(self, source, target, code, stdout, stderr, *flags):
-        """Pass the same rule to both entry points and check their exit code and streams."""
+        """Pass the same rule to all entry points and check their exit code and streams."""
         with tempfile.TemporaryDirectory() as work:
             path = Path(work, "rule.yaml")
             path.write_text(source, encoding="utf-8")
@@ -38,7 +39,7 @@ class InstalledPackageTests(unittest.TestCase):
                     command=command, target=target, source=source, flags=flags
                 ):
                     result = subprocess.run(
-                        [command, "-in", str(path), "-type", target, *flags],
+                        [*command, "--input", str(path), "--target", target, *flags],
                         cwd=work,
                         env={**os.environ, "PYTHONPATH": "", "PYTHONNOUSERSITE": "1"},
                         capture_output=True,
@@ -69,6 +70,17 @@ class InstalledPackageTests(unittest.TestCase):
             "plum_transducer/__init__.py"
         )
         self.assertTrue(installed.samefile(plum_transducer.__file__))
+
+    def test_distribution_license(self):
+        """Verify the installed wheel declares BSD 2-Clause and includes its text."""
+        package = distribution("plum-transducer")
+        self.assertEqual(package.metadata["License-Expression"], "BSD-2-Clause")
+        self.assertEqual(package.metadata.get_all("License-File"), ["LICENSE"])
+        license_file = next(file for file in package.files if file.name == "LICENSE")
+        self.assertIn(
+            "BSD 2-Clause License",
+            license_file.locate().read_text(encoding="utf-8"),
+        )
 
     def test_five_engines(self):
         """Load all renderers from the wheel and compare their artifacts and diagnostics."""
@@ -102,7 +114,7 @@ class InstalledPackageTests(unittest.TestCase):
                 int(artifact is None),
                 stdout,
                 "",
-                "-nowarn",
+                "--no-warnings",
             )
 
     def test_invalid_input(self):
@@ -111,7 +123,7 @@ class InstalledPackageTests(unittest.TestCase):
             with self.assertRaises(ValueError) as error:
                 convert(source, "shodan")
             self.check_cli(
-                source, "shodan", 2, "", f"error: {error.exception}\n", "-nowarn"
+                source, "shodan", 2, "", f"error: {error.exception}\n", "--no-warnings"
             )
 
 

@@ -1,5 +1,6 @@
 """Verify that the full-corpus audit pins its inputs and reports conversion outcomes."""
 
+import json
 from pathlib import Path
 import subprocess
 import tempfile
@@ -7,11 +8,23 @@ import unittest
 
 import yaml
 
-from corpus_coverage import audit, pinned_rules
+from corpus_coverage import INVENTORY, audit, pinned_rules
 
 
 class CoverageTests(unittest.TestCase):
     """Check counting, traceability and failures independently of the external corpus."""
+
+    def test_inventory_matches_published_report(self):
+        """Check that the audit can load its pin in both a checkout and an unpacked sdist."""
+        report_path = (
+            Path(__file__).resolve().parents[1]
+            / "documentation"
+            / "corpus-coverage.json"
+        )
+        report = json.loads(report_path.read_bytes())
+        pin = yaml.safe_load(INVENTORY.read_bytes())
+        self.assertEqual(pin["revision"], report["upstream_revision"])
+        self.assertEqual(pin["upstream_rule_count"], report["rule_count"])
 
     def test_outcomes_and_reasons(self):
         """Count repeated reasons once per rule while preserving each engine's denominator."""
