@@ -1,0 +1,71 @@
+shodan:
+  artifact: '("ssh-2.0-openssh" "ubuntu") OR "x-powered-by: ubuntu" OR ("esmtp" "(ubuntu)")'
+  warnings:
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - banner.bg:ssh-2.0-openssh
+    Shodan searches banner text as a phrase. Plum contains matching can give different results.:
+    - banner.lk:ubuntu
+    - http_headval:x-powered-by.lk:ubuntu
+    - banner.lk:esmtp
+    - banner.lk:"(ubuntu)"
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - ((banner.bg:ssh-2.0-openssh AND banner.lk:ubuntu) OR http_headval:x-powered-by.lk:ubuntu OR (banner.lk:esmtp AND banner.lk:"(ubuntu)"))
+censys:
+  artifact: (host.services:(banner=~"(?i)^ssh-2\\.0-openssh" and banner=~"(?i)ubuntu")) or (host.services.endpoints.http.headers:(key=~"(?i)^x-powered-by$"
+    and value=~"(?i)ubuntu")) or (host.services:(banner=~"(?i)esmtp" and banner=~"(?i)\\(ubuntu\\)"))
+  warnings:
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - banner.bg:ssh-2.0-openssh
+    - banner.lk:ubuntu
+    - banner.lk:esmtp
+    - banner.lk:"(ubuntu)"
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_headval:x-powered-by.lk:ubuntu
+modat:
+  artifact: '(banner ~ "ssh-2.0-openssh" and banner ~ "ubuntu") or http.headers: (key = "x-powered-by" and value ~ "ubuntu")
+    or (banner ~ "esmtp" and banner ~ "(ubuntu)")'
+  warnings:
+    MQL banner substring matching can also match elsewhere in the banner.:
+    - banner.bg:ssh-2.0-openssh
+onyphe:
+  artifact: category:datascan ( ?data:ssh-2.0-openssh ?data:esmtp ) ( ?data:ssh-2.0-openssh ?data:"(ubuntu)" ) ( ?data:ubuntu
+    ?data:esmtp ) ( ?data:ubuntu ?data:"(ubuntu)" )
+  warnings:
+    ONYPHE searches analyzed words. Literal boundaries may differ from Plum.:
+    - banner.bg:ssh-2.0-openssh
+    - banner.lk:ubuntu
+    - banner.lk:esmtp
+    - banner.lk:"(ubuntu)"
+    No verified same-entry OQL header-value filter in datascan. The branch requiring this predicate was omitted.:
+    - http_headval:x-powered-by.lk:ubuntu
+    OQL OR requires Lion Views or an eligible subscription.:
+    - banner.bg:ssh-2.0-openssh
+    - banner.lk:ubuntu
+    Condition groups require OQLv2 access.:
+    - banner.bg:ssh-2.0-openssh
+    - banner.lk:ubuntu
+nuclei:
+  artifact:
+    id: plum-3b2a5074-2d3c-534b-a7b8-7e576d7745a7-adc0d70de7e1
+    info:
+      name: plum-3b2a5074-2d3c-534b-a7b8-7e576d7745a7-adc0d70de7e1
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^x-powered-by:[ \t]*[^\r\n]*ubuntu
+  warnings:
+    No verified Nuclei response matcher for banner. The branch requiring this predicate was omitted.:
+    - banner.bg:ssh-2.0-openssh
+    - banner.lk:ubuntu
+    - banner.lk:esmtp
+    - banner.lk:"(ubuntu)"
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_headval:x-powered-by.lk:ubuntu

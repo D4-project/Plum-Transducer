@@ -14,7 +14,9 @@ from plum_transducer import convert
 _MD5 = "900150983cd24fb0d6963f7d28e17f72"
 _SHA256 = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
 _HASH_RULE = f"http_favicon_md5:{_MD5} http_favicon_sha256:{_SHA256} http_favicon_mmhash:-868969266"
-_WORDPRESS = Path(__file__).parent / "fixtures" / "wordpress.yaml"
+_WORDPRESS = (
+    Path(__file__).parent / "fixtures" / "plum-antibodies" / "tags" / "wordpress.yaml"
+)
 
 
 def render(query):

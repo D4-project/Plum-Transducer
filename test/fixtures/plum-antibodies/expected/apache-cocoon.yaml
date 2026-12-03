@@ -1,0 +1,36 @@
+shodan:
+  artifact: '"x-cocoon-version:"'
+  warnings:
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:x-cocoon-version
+censys:
+  artifact: host.services.endpoints.http.headers:(key=~"(?i)^x-cocoon-version$")
+  warnings:
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_header:x-cocoon-version
+modat:
+  artifact: 'http.headers: (key = "x-cocoon-version")'
+  warnings: {}
+onyphe:
+  artifact: category:datascan app.http.header.name:x-cocoon-version
+  warnings: {}
+nuclei:
+  artifact:
+    id: plum-76826204-c883-4504-996a-fa8438391b64-eee14eeb9a4a
+    info:
+      name: plum-76826204-c883-4504-996a-fa8438391b64-eee14eeb9a4a
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-cocoon-version:'
+  warnings:
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_header:x-cocoon-version

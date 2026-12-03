@@ -1,0 +1,27 @@
+shodan:
+  artifact: null
+  warnings:
+    No verified Shodan filter for domain. The branch requiring this predicate cannot be emitted.:
+    - domain:nordvpn.com
+censys:
+  artifact: null
+  warnings:
+    No verified Censys mapping for domain. The branch requiring this predicate was omitted.:
+    - domain:nordvpn.com
+modat:
+  artifact: null
+  warnings:
+    No verified service-level MQL mapping for domain. The branch requiring this predicate was omitted.:
+    - domain:nordvpn.com
+onyphe:
+  artifact: null
+  warnings:
+    No verified datascan filter for domain. The branch requiring this predicate was omitted.:
+    - domain:nordvpn.com
+nuclei:
+  artifact: null
+  warnings:
+    No verified Nuclei response matcher for domain. The branch requiring this predicate was omitted.:
+    - domain:nordvpn.com
+    No verified Nuclei response matcher for port. The branch requiring this predicate was omitted.:
+    - port:8443

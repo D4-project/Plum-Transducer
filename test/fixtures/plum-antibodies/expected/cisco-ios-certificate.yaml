@@ -1,0 +1,38 @@
+shodan:
+  artifact: ssl.cert.subject.cn:"IOS-Self-Signed-Certificate"
+  warnings:
+    Shodan searches field text as a phrase. Plum prefix matching can give different results.:
+    - x509_subject_cn.bg:IOS-Self-Signed-Certificate
+censys:
+  artifact: host.services.cert.parsed.subject.common_name=~"(?i)^IOS-Self-Signed-Certificate"
+  warnings:
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - x509_subject_cn.bg:IOS-Self-Signed-Certificate
+modat:
+  artifact: tls.subject.common_name =~ "^IOS-Self-Signed-Certificate"
+  warnings:
+    Prefix matching uses the Magnify regex entitlement.:
+    - x509_subject_cn.bg:IOS-Self-Signed-Certificate
+onyphe:
+  artifact: category:datascan -wildcard:subject.commonname,"IOS-Self-Signed-Certificate*"
+  warnings:
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - x509_subject_cn.bg:IOS-Self-Signed-Certificate
+nuclei:
+  artifact:
+    id: plum-d2b184ca-354e-4563-a5e7-cd69d06d7e9e-97683985a58f
+    info:
+      name: plum-d2b184ca-354e-4563-a5e7-cd69d06d7e9e-97683985a58f
+      author: plum-transducer
+      severity: info
+    ssl:
+    - address: '{{Host}}:{{Port}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: subject_cn
+        regex:
+        - (?i)^\s*IOS-Self-Signed-Certificate
+  warnings:
+    The input port and SNI may select a different leaf certificate than Plum observed.:
+    - x509_subject_cn.bg:IOS-Self-Signed-Certificate

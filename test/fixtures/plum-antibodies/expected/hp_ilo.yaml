@@ -1,0 +1,58 @@
+shodan:
+  artifact: http.favicon.hash:2059618623
+  warnings:
+    No verified Shodan filter for x509_issuer. The branch requiring this predicate cannot be emitted.:
+    - x509_issuer:"ilo default issuer (do not trust)"
+censys:
+  artifact: (host.services.endpoints.http.favicons.hash_shodan=2059618623) or (host.services.cert.parsed.issuer_dn=~"(?i)^ilo
+    default issuer \\(do not trust\\)$")
+  warnings:
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_mmhash:2059618623
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - x509_issuer:"ilo default issuer (do not trust)"
+modat:
+  artifact: http.favicon.mmh3=2059618623 or tls.raw_issuer = "ilo default issuer (do not trust)"
+  warnings:
+    Distinguished-name attribute ordering and serialization may differ.:
+    - x509_issuer:"ilo default issuer (do not trust)"
+onyphe:
+  artifact: category:ctiscan ?favicon.data.mmh3:2059618623 ?cert.issuer.dn:"ilo default issuer (do not trust)"
+  warnings:
+    The serialized distinguished name may use a different attribute order.:
+    - x509_issuer:"ilo default issuer (do not trust)"
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_favicon_mmhash:2059618623
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_favicon_mmhash:2059618623
+nuclei:
+  artifact:
+    id: plum-dd409e57-b6f6-5a5d-8113-1d0ac3d11d6b-e96a276a6aef
+    info:
+      name: plum-dd409e57-b6f6-5a5d-8113-1d0ac3d11d6b-e96a276a6aef
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '2059618623'
+    ssl:
+    - address: '{{Host}}:{{Port}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: issuer_dn
+        regex:
+        - (?i)^\s*ilo default issuer \(do not trust\)\s*$
+  warnings:
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_mmhash:2059618623
+    The input port and SNI may select a different leaf certificate than Plum observed.:
+    - x509_issuer:"ilo default issuer (do not trust)"
+    Distinguished-name attribute ordering and escaping may differ.:
+    - x509_issuer:"ilo default issuer (do not trust)"

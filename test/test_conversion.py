@@ -12,7 +12,7 @@ from plum_transducer.cli import main
 from plum_transducer.query import Group, Predicate, parse_query
 
 FIXTURE = Path(__file__).parent / "fixtures" / "toto.yaml"
-WORDPRESS = FIXTURE.with_name("wordpress.yaml")
+WORDPRESS = FIXTURE.parent / "plum-antibodies" / "tags" / "wordpress.yaml"
 
 
 class ShodanTests(unittest.TestCase):

@@ -1,0 +1,14 @@
+name: cloudflare
+description: Detect Cloudflare from its HTTP Server header or paired edge response headers
+uuid: 2af7e159-3914-5646-82a1-f7abf5422d29
+query: http_server:cloudflare OR http_server:cloudflare-nginx OR http_header:cf-ray AND http_header:cf-cache-status
+tags:
+- proto:http
+- product:cloudflare
+- vendor:cloudflare
+- type:proxy
+references:
+- https://www.cloudflare.com/products/cdn/
+- https://github.com/rapid7/recog/blob/f1191e24332c51d6a3d98457f64fba8dec340784/xml/http_servers.xml#L3210
+- https://developers.cloudflare.com/fundamentals/reference/http-headers/#cloudflare-http-response-headers
+version: 20261120T071853Z

@@ -1,0 +1,108 @@
+shodan:
+  artifact: http.favicon.hash:-305179312 OR http.favicon.hash:-1642532491 OR "x-confluence-request-time:" OR "x-confluence-cluster-node:"
+    OR http.title:"Dashboard - Confluence" OR http.title:"Log In - Confluence"
+  warnings:
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:x-confluence-request-time
+    - http_header:x-confluence-cluster-node
+    Shodan searches field text as a phrase. Plum prefix matching can give different results.:
+    - http_title.bg:"Dashboard - Confluence"
+    - http_title.bg:"Log In - Confluence"
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_favicon_mmhash:-305179312 OR http_favicon_mmhash:-1642532491 OR http_header:x-confluence-request-time OR http_header:x-confluence-cluster-node
+      OR http_title.bg:"Dashboard - Confluence" OR http_title.bg:"Log In - Confluence")
+censys:
+  artifact: (host.services.endpoints.http.favicons.hash_shodan=-305179312) or (host.services.endpoints.http.favicons.hash_shodan=-1642532491)
+    or (host.services.endpoints.http.headers:(key=~"(?i)^x-confluence-request-time$")) or (host.services.endpoints.http.headers:(key=~"(?i)^x-confluence-cluster-node$"))
+    or (host.services.endpoints.http.html_title=~"(?i)^Dashboard - Confluence") or (host.services.endpoints.http.html_title=~"(?i)^Log
+    In - Confluence")
+  warnings:
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_mmhash:-305179312
+    - http_favicon_mmhash:-1642532491
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_header:x-confluence-request-time
+    - http_header:x-confluence-cluster-node
+    The parsed HTML title needs advanced regex access and can omit Plum's redirect text.:
+    - http_title.bg:"Dashboard - Confluence"
+    - http_title.bg:"Log In - Confluence"
+modat:
+  artifact: 'http.favicon.mmh3=-305179312 or http.favicon.mmh3=-1642532491 or http.headers: (key = "x-confluence-request-time")
+    or http.headers: (key = "x-confluence-cluster-node") or http.title =~ "^Dashboard - Confluence" or http.title =~ "^Log
+    In - Confluence"'
+  warnings:
+    Magnify indexes the parsed title. Plum can append redirect text.:
+    - http_title.bg:"Dashboard - Confluence"
+    - http_title.bg:"Log In - Confluence"
+    Prefix matching uses the Magnify regex entitlement.:
+    - http_title.bg:"Dashboard - Confluence"
+    - http_title.bg:"Log In - Confluence"
+onyphe:
+  artifact: category:ctiscan ?favicon.data.mmh3:-305179312 ?favicon.data.mmh3:-1642532491 -orwildcard:html.title.raw,"Dashboard
+    - Confluence*" -orwildcard:html.title.raw,"Log In - Confluence*"
+  warnings:
+    No verified ctiscan filter for http_header. The branch requiring this predicate was omitted.:
+    - http_header:x-confluence-request-time
+    - http_header:x-confluence-cluster-node
+    The parsed HTML title can differ from Plum's annotated title.:
+    - http_title.bg:"Dashboard - Confluence"
+    - http_title.bg:"Log In - Confluence"
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - http_title.bg:"Dashboard - Confluence"
+    - http_title.bg:"Log In - Confluence"
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_favicon_mmhash:-305179312
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_favicon_mmhash:-305179312
+nuclei:
+  artifact:
+    id: plum-adad8a0d-3efe-52d4-b066-79e8c6412d7c-b80d6293762e
+    info:
+      name: plum-adad8a0d-3efe-52d4-b066-79e8c6412d7c-b80d6293762e
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-confluence-request-time:'
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-confluence-cluster-node:'
+      - type: xpath
+        part: body
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)^\s*Dashboard - Confluence')]
+      - type: xpath
+        part: body
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)^\s*Log In - Confluence')]
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '-305179312'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '-1642532491'
+  warnings:
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_mmhash:-305179312
+    - http_favicon_mmhash:-1642532491
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_header:x-confluence-request-time
+    - http_header:x-confluence-cluster-node
+    - http_title.bg:"Dashboard - Confluence"
+    - http_title.bg:"Log In - Confluence"
+    The HTML title can omit redirect annotations recorded by Plum.:
+    - http_title.bg:"Dashboard - Confluence"
+    - http_title.bg:"Log In - Confluence"

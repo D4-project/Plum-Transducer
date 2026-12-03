@@ -1,0 +1,58 @@
+shodan:
+  artifact: http.favicon.hash:-1015932800 OR http.favicon.hash:-1231681737 OR "x-ghost-cache-status:"
+  warnings:
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:x-ghost-cache-status
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_favicon_mmhash:-1015932800 OR http_favicon_mmhash:-1231681737 OR http_header:x-ghost-cache-status)
+censys:
+  artifact: (host.services.endpoints.http.favicons.hash_shodan=-1015932800) or (host.services.endpoints.http.favicons.hash_shodan=-1231681737)
+    or (host.services.endpoints.http.headers:(key=~"(?i)^x-ghost-cache-status$"))
+  warnings:
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_mmhash:-1015932800
+    - http_favicon_mmhash:-1231681737
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_header:x-ghost-cache-status
+modat:
+  artifact: 'http.favicon.mmh3=-1015932800 or http.favicon.mmh3=-1231681737 or http.headers: (key = "x-ghost-cache-status")'
+  warnings: {}
+onyphe:
+  artifact: category:datascan ?app.favicon.imagemmh3:-1015932800 ?app.favicon.imagemmh3:-1231681737 ?app.http.header.name:x-ghost-cache-status
+  warnings:
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_favicon_mmhash:-1015932800
+nuclei:
+  artifact:
+    id: plum-c182e2d7-11b7-54b3-bd25-d997381acc10-bcc6414a0888
+    info:
+      name: plum-c182e2d7-11b7-54b3-bd25-d997381acc10-bcc6414a0888
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-ghost-cache-status:'
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '-1015932800'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '-1231681737'
+  warnings:
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_mmhash:-1015932800
+    - http_favicon_mmhash:-1231681737
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_header:x-ghost-cache-status

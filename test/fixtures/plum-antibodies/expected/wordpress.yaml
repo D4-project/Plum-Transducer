@@ -1,0 +1,153 @@
+shodan:
+  artifact: '"x-redirect-by: wordpress" OR "x-powered-by: wordpress" OR http.favicon.hash:530492348 OR http.favicon.hash:1198047028'
+  warnings:
+    No verified Shodan filter for http_favicon_md5. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_md5:B231AD66A2A9B0EB06F72C4C88973039
+    - http_favicon_md5:D5FE5CBCC31CFF5F8AC010DB72EB000C
+    - http_favicon_md5:FA54DBF2F61BD2E0188E47F5F578F736
+    - http_favicon_md5:dcab89b8e04bf53fcd7f6a44a8cb4fae
+    - http_favicon_md5:000bf649cc8f6bf27cfb04d1bcdcd3c7
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - http_headval:x-redirect-by.bg:wordpress
+    - http_headval:x-powered-by.bg:wordpress
+    No verified Shodan filter for http_favicon_sha256. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_sha256:c965a500f698483526faf92ac286047cecd825608cd1d83276de392b30a13a83
+    - http_favicon_sha256:6bdb369337ac2496761c6f063bffea0aa6a91d4662279c399071a468251f51f0
+    No verified Shodan filter for http_favicon_path. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_path.bg:"/wp-content/themes"
+    - http_favicon_path.lk:"/wp-content/uploads"
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_favicon_md5:B231AD66A2A9B0EB06F72C4C88973039 OR http_favicon_md5:D5FE5CBCC31CFF5F8AC010DB72EB000C OR http_favicon_md5:FA54DBF2F61BD2E0188E47F5F578F736
+      OR http_headval:x-redirect-by.bg:wordpress OR http_headval:x-powered-by.bg:wordpress OR http_favicon_mmhash:530492348
+      OR http_favicon_md5:dcab89b8e04bf53fcd7f6a44a8cb4fae OR http_favicon_sha256:c965a500f698483526faf92ac286047cecd825608cd1d83276de392b30a13a83
+      OR http_favicon_mmhash:1198047028 OR http_favicon_md5:000bf649cc8f6bf27cfb04d1bcdcd3c7 OR http_favicon_sha256:6bdb369337ac2496761c6f063bffea0aa6a91d4662279c399071a468251f51f0
+      OR http_favicon_path.bg:"/wp-content/themes" OR http_favicon_path.lk:"/wp-content/uploads")
+censys:
+  artifact: (host.services.endpoints.http.favicons.hash_md5="b231ad66a2a9b0eb06f72c4c88973039") or (host.services.endpoints.http.favicons.hash_md5="d5fe5cbcc31cff5f8ac010db72eb000c")
+    or (host.services.endpoints.http.favicons.hash_md5="fa54dbf2f61bd2e0188e47f5f578f736") or (host.services.endpoints.http.headers:(key=~"(?i)^x-redirect-by$"
+    and value=~"(?i)^wordpress")) or (host.services.endpoints.http.headers:(key=~"(?i)^x-powered-by$" and value=~"(?i)^wordpress"))
+    or (host.services.endpoints.http.favicons.hash_shodan=530492348) or (host.services.endpoints.http.favicons.hash_md5="dcab89b8e04bf53fcd7f6a44a8cb4fae")
+    or (host.services.endpoints.http.favicons.hash_sha256="c965a500f698483526faf92ac286047cecd825608cd1d83276de392b30a13a83")
+    or (host.services.endpoints.http.favicons.hash_shodan=1198047028) or (host.services.endpoints.http.favicons.hash_md5="000bf649cc8f6bf27cfb04d1bcdcd3c7")
+    or (host.services.endpoints.http.favicons.hash_sha256="6bdb369337ac2496761c6f063bffea0aa6a91d4662279c399071a468251f51f0")
+  warnings:
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_md5:B231AD66A2A9B0EB06F72C4C88973039
+    - http_favicon_md5:D5FE5CBCC31CFF5F8AC010DB72EB000C
+    - http_favicon_md5:FA54DBF2F61BD2E0188E47F5F578F736
+    - http_favicon_mmhash:530492348
+    - http_favicon_md5:dcab89b8e04bf53fcd7f6a44a8cb4fae
+    - http_favicon_sha256:c965a500f698483526faf92ac286047cecd825608cd1d83276de392b30a13a83
+    - http_favicon_mmhash:1198047028
+    - http_favicon_md5:000bf649cc8f6bf27cfb04d1bcdcd3c7
+    - http_favicon_sha256:6bdb369337ac2496761c6f063bffea0aa6a91d4662279c399071a468251f51f0
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_headval:x-redirect-by.bg:wordpress
+    - http_headval:x-powered-by.bg:wordpress
+    No verified Censys mapping for http_favicon_path. The branch requiring this predicate was omitted.:
+    - http_favicon_path.bg:"/wp-content/themes"
+    - http_favicon_path.lk:"/wp-content/uploads"
+modat:
+  artifact: 'http.headers: (key = "x-redirect-by" and value =~ "^wordpress") or http.headers: (key = "x-powered-by" and value
+    =~ "^wordpress") or http.favicon.mmh3=530492348 or http.favicon.sha256=c965a500f698483526faf92ac286047cecd825608cd1d83276de392b30a13a83
+    or http.favicon.mmh3=1198047028 or http.favicon.sha256=6bdb369337ac2496761c6f063bffea0aa6a91d4662279c399071a468251f51f0'
+  warnings:
+    No verified service-level MQL mapping for http_favicon_md5. The branch requiring this predicate was omitted.:
+    - http_favicon_md5:B231AD66A2A9B0EB06F72C4C88973039
+    - http_favicon_md5:D5FE5CBCC31CFF5F8AC010DB72EB000C
+    - http_favicon_md5:FA54DBF2F61BD2E0188E47F5F578F736
+    - http_favicon_md5:dcab89b8e04bf53fcd7f6a44a8cb4fae
+    - http_favicon_md5:000bf649cc8f6bf27cfb04d1bcdcd3c7
+    Prefix matching uses the Magnify regex entitlement.:
+    - http_headval:x-redirect-by.bg:wordpress
+    - http_headval:x-powered-by.bg:wordpress
+    No verified service-level MQL mapping for http_favicon_path. The branch requiring this predicate was omitted.:
+    - http_favicon_path.bg:"/wp-content/themes"
+    - http_favicon_path.lk:"/wp-content/uploads"
+onyphe:
+  artifact: category:ctiscan ?favicon.data.md5:b231ad66a2a9b0eb06f72c4c88973039 ?favicon.data.md5:d5fe5cbcc31cff5f8ac010db72eb000c
+    ?favicon.data.md5:fa54dbf2f61bd2e0188e47f5f578f736 ?favicon.data.mmh3:530492348 ?favicon.data.md5:dcab89b8e04bf53fcd7f6a44a8cb4fae
+    ?favicon.data.sha256:c965a500f698483526faf92ac286047cecd825608cd1d83276de392b30a13a83 ?favicon.data.mmh3:1198047028 ?favicon.data.md5:000bf649cc8f6bf27cfb04d1bcdcd3c7
+    ?favicon.data.sha256:6bdb369337ac2496761c6f063bffea0aa6a91d4662279c399071a468251f51f0
+  warnings:
+    No verified same-entry OQL header-value filter in ctiscan. The branch requiring this predicate was omitted.:
+    - http_headval:x-redirect-by.bg:wordpress
+    - http_headval:x-powered-by.bg:wordpress
+    No verified ctiscan filter for http_favicon_path. The branch requiring this predicate was omitted.:
+    - http_favicon_path.bg:"/wp-content/themes"
+    - http_favicon_path.lk:"/wp-content/uploads"
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_favicon_md5:B231AD66A2A9B0EB06F72C4C88973039
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_favicon_md5:B231AD66A2A9B0EB06F72C4C88973039
+nuclei:
+  artifact:
+    id: plum-aa556678-187d-508f-82f8-0255355e6758-5e575d5d3c81
+    info:
+      name: plum-aa556678-187d-508f-82f8-0255355e6758-5e575d5d3c81
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^x-redirect-by:[ \t]*wordpress
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^x-powered-by:[ \t]*wordpress
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == 'b231ad66a2a9b0eb06f72c4c88973039'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == 'd5fe5cbcc31cff5f8ac010db72eb000c'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == 'fa54dbf2f61bd2e0188e47f5f578f736'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '530492348'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == 'dcab89b8e04bf53fcd7f6a44a8cb4fae'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && sha256(body) == 'c965a500f698483526faf92ac286047cecd825608cd1d83276de392b30a13a83'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '1198047028'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == '000bf649cc8f6bf27cfb04d1bcdcd3c7'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && sha256(body) == '6bdb369337ac2496761c6f063bffea0aa6a91d4662279c399071a468251f51f0'
+  warnings:
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_md5:B231AD66A2A9B0EB06F72C4C88973039
+    - http_favicon_md5:D5FE5CBCC31CFF5F8AC010DB72EB000C
+    - http_favicon_md5:FA54DBF2F61BD2E0188E47F5F578F736
+    - http_favicon_mmhash:530492348
+    - http_favicon_md5:dcab89b8e04bf53fcd7f6a44a8cb4fae
+    - http_favicon_sha256:c965a500f698483526faf92ac286047cecd825608cd1d83276de392b30a13a83
+    - http_favicon_mmhash:1198047028
+    - http_favicon_md5:000bf649cc8f6bf27cfb04d1bcdcd3c7
+    - http_favicon_sha256:6bdb369337ac2496761c6f063bffea0aa6a91d4662279c399071a468251f51f0
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_headval:x-redirect-by.bg:wordpress
+    - http_headval:x-powered-by.bg:wordpress
+    ? The scanner-discovered favicon path cannot be inferred from a fixed request. The branch requiring this predicate was
+      omitted.
+    : - http_favicon_path.bg:"/wp-content/themes"
+      - http_favicon_path.lk:"/wp-content/uploads"

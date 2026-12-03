@@ -1,0 +1,33 @@
+shodan:
+  artifact: http.favicon.hash:603314
+  warnings: {}
+censys:
+  artifact: host.services.endpoints.http.favicons.hash_shodan=603314
+  warnings:
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_mmhash:603314
+modat:
+  artifact: http.favicon.mmh3=603314
+  warnings: {}
+onyphe:
+  artifact: category:datascan app.favicon.imagemmh3:603314
+  warnings: {}
+nuclei:
+  artifact:
+    id: plum-cc2f4453-4003-5b4f-ab7a-0e9e09f6376c-8f2fdb8e89f6
+    info:
+      name: plum-cc2f4453-4003-5b4f-ab7a-0e9e09f6376c-8f2fdb8e89f6
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '603314'
+  warnings:
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_mmhash:603314

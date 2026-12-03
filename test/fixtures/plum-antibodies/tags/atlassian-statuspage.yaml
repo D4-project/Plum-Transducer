@@ -1,0 +1,13 @@
+name: atlassian-statuspage
+description: Detect Atlassian Statuspage
+uuid: 41b2cc27-cda7-5ce7-a360-a4380e47340c
+query: http_header:x-statuspage-version
+tags:
+- proto:http
+- product:atlassian-statuspage
+- vendor:atlassian
+- type:status-page
+references:
+- https://www.atlassian.com/software/statuspage
+- https://github.com/enthec/webappanalyzer/blob/7dba7bf3e8b4f25c6a5b4b2c9f5e7a0e73e6a1bf/src/technologies/a.json
+version: 20261202T190100Z

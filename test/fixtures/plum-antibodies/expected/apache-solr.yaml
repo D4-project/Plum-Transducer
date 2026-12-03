@@ -1,0 +1,61 @@
+shodan:
+  artifact: http.title:"Solr Admin" OR "x-solr-authdata:"
+  warnings:
+    Shodan searches field text as a phrase. Plum prefix matching can give different results.:
+    - http_title.bg:"Solr Admin"
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:x-solr-authdata
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_title.bg:"Solr Admin" OR http_header:x-solr-authdata)
+censys:
+  artifact: (host.services.endpoints.http.html_title=~"(?i)^Solr Admin") or (host.services.endpoints.http.headers:(key=~"(?i)^x-solr-authdata$"))
+  warnings:
+    The parsed HTML title needs advanced regex access and can omit Plum's redirect text.:
+    - http_title.bg:"Solr Admin"
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_header:x-solr-authdata
+modat:
+  artifact: 'http.title =~ "^Solr Admin" or http.headers: (key = "x-solr-authdata")'
+  warnings:
+    Magnify indexes the parsed title. Plum can append redirect text.:
+    - http_title.bg:"Solr Admin"
+    Prefix matching uses the Magnify regex entitlement.:
+    - http_title.bg:"Solr Admin"
+onyphe:
+  artifact: category:ctiscan -wildcard:html.title.raw,"Solr Admin*"
+  warnings:
+    The parsed HTML title can differ from Plum's annotated title.:
+    - http_title.bg:"Solr Admin"
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - http_title.bg:"Solr Admin"
+    No verified ctiscan filter for http_header. The branch requiring this predicate was omitted.:
+    - http_header:x-solr-authdata
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_title.bg:"Solr Admin"
+nuclei:
+  artifact:
+    id: plum-7d71684b-4613-49cc-9561-e9e1b026e72a-a352fe37948a
+    info:
+      name: plum-7d71684b-4613-49cc-9561-e9e1b026e72a-a352fe37948a
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: xpath
+        part: body
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)^\s*Solr Admin')]
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-solr-authdata:'
+  warnings:
+    The HTML title can omit redirect annotations recorded by Plum.:
+    - http_title.bg:"Solr Admin"
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_title.bg:"Solr Admin"
+    - http_header:x-solr-authdata

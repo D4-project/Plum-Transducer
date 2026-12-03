@@ -1,0 +1,75 @@
+shodan:
+  artifact: '"x-atg-version:" OR "Set-Cookie: ATG_SESSION_ID=" OR http.title:"Oracle Commerce Business Control Center"'
+  warnings:
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:x-atg-version
+    - http_cookiename:ATG_SESSION_ID
+    Shodan searches field text as a phrase. Plum prefix matching can give different results.:
+    - http_title.bg:"Oracle Commerce Business Control Center"
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_header:x-atg-version OR http_cookiename:ATG_SESSION_ID OR http_title.bg:"Oracle Commerce Business Control Center")
+censys:
+  artifact: (host.services.endpoints.http.headers:(key=~"(?i)^x-atg-version$")) or (host.services.endpoints.http.headers:(key=~"(?i)^Set-Cookie$"
+    and value=~"(?i)^ATG_SESSION_ID=")) or (host.services.endpoints.http.html_title=~"(?i)^Oracle Commerce Business Control
+    Center")
+  warnings:
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_header:x-atg-version
+    - http_cookiename:ATG_SESSION_ID
+    The parsed HTML title needs advanced regex access and can omit Plum's redirect text.:
+    - http_title.bg:"Oracle Commerce Business Control Center"
+modat:
+  artifact: 'http.headers: (key = "x-atg-version") or http.headers: (key = "Set-Cookie" and value =~ "^ATG_SESSION_ID=") or
+    http.title =~ "^Oracle Commerce Business Control Center"'
+  warnings:
+    A cookie-name comparison uses the Magnify regex entitlement.:
+    - http_cookiename:ATG_SESSION_ID
+    Magnify indexes the parsed title. Plum can append redirect text.:
+    - http_title.bg:"Oracle Commerce Business Control Center"
+    Prefix matching uses the Magnify regex entitlement.:
+    - http_title.bg:"Oracle Commerce Business Control Center"
+onyphe:
+  artifact: category:ctiscan -wildcard:html.title.raw,"Oracle Commerce Business Control Center*"
+  warnings:
+    No verified ctiscan filter for http_header. The branch requiring this predicate was omitted.:
+    - http_header:x-atg-version
+    No verified ctiscan filter for http_cookiename. The branch requiring this predicate was omitted.:
+    - http_cookiename:ATG_SESSION_ID
+    The parsed HTML title can differ from Plum's annotated title.:
+    - http_title.bg:"Oracle Commerce Business Control Center"
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - http_title.bg:"Oracle Commerce Business Control Center"
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_title.bg:"Oracle Commerce Business Control Center"
+nuclei:
+  artifact:
+    id: plum-b5ace056-c1d9-4b93-a339-382ac9fb503f-3814eef05b4d
+    info:
+      name: plum-b5ace056-c1d9-4b93-a339-382ac9fb503f-3814eef05b4d
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-atg-version:'
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^Set-Cookie:[ \t]*ATG_SESSION_ID=
+      - type: xpath
+        part: body
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)^\s*Oracle Commerce Business Control Center')]
+  warnings:
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_header:x-atg-version
+    - http_cookiename:ATG_SESSION_ID
+    - http_title.bg:"Oracle Commerce Business Control Center"
+    The HTML title can omit redirect annotations recorded by Plum.:
+    - http_title.bg:"Oracle Commerce Business Control Center"

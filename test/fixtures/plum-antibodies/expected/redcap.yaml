@@ -1,0 +1,55 @@
+shodan:
+  artifact: http.title:"REDCap" "REDCap-Random-Text:"
+  warnings:
+    Shodan searches field text as a phrase. Plum prefix matching can give different results.:
+    - http_title.bg:REDCap
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:REDCap-Random-Text
+censys:
+  artifact: host.services.endpoints:(http.html_title=~"(?i)^REDCap" and http.headers:(key=~"(?i)^REDCap-Random-Text$"))
+  warnings:
+    The parsed HTML title needs advanced regex access and can omit Plum's redirect text.:
+    - http_title.bg:REDCap
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_header:REDCap-Random-Text
+modat:
+  artifact: 'http.title =~ "^REDCap" and http.headers: (key = "REDCap-Random-Text")'
+  warnings:
+    Magnify indexes the parsed title. Plum can append redirect text.:
+    - http_title.bg:REDCap
+    Prefix matching uses the Magnify regex entitlement.:
+    - http_title.bg:REDCap
+onyphe:
+  artifact: category:datascan app.http.title:REDCap app.http.header.name:REDCap-Random-Text
+  warnings:
+    The parsed HTML title can differ from Plum's annotated title.:
+    - http_title.bg:REDCap
+    ONYPHE searches analyzed words. Literal boundaries may differ from Plum.:
+    - http_title.bg:REDCap
+nuclei:
+  artifact:
+    id: plum-7b2d7a47-be97-4f58-9070-210d97f1a471-0cb901949968
+    info:
+      name: plum-7b2d7a47-be97-4f58-9070-210d97f1a471-0cb901949968
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: and
+      matchers:
+      - type: xpath
+        part: body
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)^\s*REDCap')]
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^REDCap-Random-Text:'
+  warnings:
+    The HTML title can omit redirect annotations recorded by Plum.:
+    - http_title.bg:REDCap
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_title.bg:REDCap
+    - http_header:REDCap-Random-Text

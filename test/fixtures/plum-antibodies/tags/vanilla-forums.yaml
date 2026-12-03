@@ -1,0 +1,14 @@
+name: vanilla-forums
+description: Detect Vanilla Forums
+uuid: edab676c-b01a-5231-8b8e-77d5190d60ae
+query: http_headval:x-garden-version.bg:Vanilla
+tags:
+- proto:http
+- product:vanilla-forums
+- vendor:higher-logic
+- type:forum
+- lang:php
+references:
+- https://www.higherlogic.com/vanilla/
+- https://github.com/urbanadventurer/WhatWeb/blob/d279d93042d034f3fd29d5a893d44ccc0595d3f8/plugins/vanilla-forums.rb
+version: 20261202T145501Z

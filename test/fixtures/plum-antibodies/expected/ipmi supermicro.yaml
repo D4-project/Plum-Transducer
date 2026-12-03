@@ -1,0 +1,44 @@
+shodan:
+  artifact: null
+  warnings:
+    No verified Shodan filter for x509_issuer. The branch requiring this predicate cannot be emitted.:
+    - x509_issuer.lk:IPMI
+censys:
+  artifact: host.services.cert.parsed.issuer_dn=~"(?i)IPMI"
+  warnings:
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - x509_issuer.lk:IPMI
+modat:
+  artifact: tls.raw_issuer ~ "IPMI"
+  warnings:
+    Distinguished-name attribute ordering and serialization may differ.:
+    - x509_issuer.lk:IPMI
+onyphe:
+  artifact: category:ctiscan -wildcard:cert.issuer.dn,"*IPMI*"
+  warnings:
+    The serialized distinguished name may use a different attribute order.:
+    - x509_issuer.lk:IPMI
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - x509_issuer.lk:IPMI
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - x509_issuer.lk:IPMI
+nuclei:
+  artifact:
+    id: plum-c3505121-a4fe-5cbf-be88-8c14d881fc88-e5652ac17036
+    info:
+      name: plum-c3505121-a4fe-5cbf-be88-8c14d881fc88-e5652ac17036
+      author: plum-transducer
+      severity: info
+    ssl:
+    - address: '{{Host}}:{{Port}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: issuer_dn
+        regex:
+        - (?i)IPMI
+  warnings:
+    The input port and SNI may select a different leaf certificate than Plum observed.:
+    - x509_issuer.lk:IPMI
+    Distinguished-name attribute ordering and escaping may differ.:
+    - x509_issuer.lk:IPMI

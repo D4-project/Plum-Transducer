@@ -1,0 +1,83 @@
+shodan:
+  artifact: null
+  warnings:
+    Shodan searches field text as a phrase. Plum prefix matching can give different results.:
+    - http_title.bg:"Nagios XI"
+    No verified Shodan filter for http_favicon_md5. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_md5:8e1494dd4bff0fc523a2e2a15ed59d84
+    - http_favicon_md5:1c2afb6185f49732bad51cd3613452a1
+censys:
+  artifact: (host.services.endpoints:(http.html_title=~"(?i)^Nagios XI" and http.favicons.hash_md5="8e1494dd4bff0fc523a2e2a15ed59d84"))
+    or (host.services.endpoints:(http.html_title=~"(?i)^Nagios XI" and http.favicons.hash_md5="1c2afb6185f49732bad51cd3613452a1"))
+  warnings:
+    The parsed HTML title needs advanced regex access and can omit Plum's redirect text.:
+    - http_title.bg:"Nagios XI"
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_md5:8e1494dd4bff0fc523a2e2a15ed59d84
+    - http_favicon_md5:1c2afb6185f49732bad51cd3613452a1
+modat:
+  artifact: null
+  warnings:
+    Magnify indexes the parsed title. Plum can append redirect text.:
+    - http_title.bg:"Nagios XI"
+    Prefix matching uses the Magnify regex entitlement.:
+    - http_title.bg:"Nagios XI"
+    No verified service-level MQL mapping for http_favicon_md5. The branch requiring this predicate was omitted.:
+    - http_favicon_md5:8e1494dd4bff0fc523a2e2a15ed59d84
+    - http_favicon_md5:1c2afb6185f49732bad51cd3613452a1
+onyphe:
+  artifact: category:ctiscan -wildcard:html.title.raw,"Nagios XI*" ( ?favicon.data.md5:8e1494dd4bff0fc523a2e2a15ed59d84 ?favicon.data.md5:1c2afb6185f49732bad51cd3613452a1
+    )
+  warnings:
+    The parsed HTML title can differ from Plum's annotated title.:
+    - http_title.bg:"Nagios XI"
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - http_title.bg:"Nagios XI"
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_title.bg:"Nagios XI"
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_favicon_md5:8e1494dd4bff0fc523a2e2a15ed59d84
+    Condition groups require OQLv2 access.:
+    - http_favicon_md5:8e1494dd4bff0fc523a2e2a15ed59d84
+nuclei:
+  artifact:
+    id: plum-c057351b-c242-513a-b603-10bb1eed22ce-0f8c0251c908
+    info:
+      name: plum-c057351b-c242-513a-b603-10bb1eed22ce-0f8c0251c908
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: and
+      matchers:
+      - type: xpath
+        part: body_1
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)^\s*Nagios XI')]
+      - type: dsl
+        dsl:
+        - status_code_2 == 200 && len(body_2) > 0 && md5(body_2) == '8e1494dd4bff0fc523a2e2a15ed59d84'
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: and
+      matchers:
+      - type: xpath
+        part: body_1
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)^\s*Nagios XI')]
+      - type: dsl
+        dsl:
+        - status_code_2 == 200 && len(body_2) > 0 && md5(body_2) == '1c2afb6185f49732bad51cd3613452a1'
+  warnings:
+    The HTML title can omit redirect annotations recorded by Plum.:
+    - http_title.bg:"Nagios XI"
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_title.bg:"Nagios XI"
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_md5:8e1494dd4bff0fc523a2e2a15ed59d84
+    - http_favicon_md5:1c2afb6185f49732bad51cd3613452a1

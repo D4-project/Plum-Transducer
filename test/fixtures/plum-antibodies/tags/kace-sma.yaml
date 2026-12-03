@@ -1,0 +1,13 @@
+name: kace-sma
+description: Detect Quest KACE Systems Management Appliance
+uuid: 690b14a5-b469-51bd-9c80-380b8a173e1d
+query: http_headval:x-dellkace-appliance:k1000
+tags:
+- proto:http
+- product:kace-sma
+- vendor:quest
+- type:systems-management
+references:
+- https://support.quest.com/kace-systems-management-appliance
+- https://github.com/urbanadventurer/WhatWeb/blob/d279d93042d034f3fd29d5a893d44ccc0595d3f8/plugins/dell-kace-appliance.rb
+version: 20261202T145501Z

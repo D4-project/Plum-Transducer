@@ -1,0 +1,52 @@
+shodan:
+  artifact: http.favicon.hash:-895890586 OR "x-plex-protocol:"
+  warnings:
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:x-plex-protocol
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_favicon_mmhash:-895890586 OR http_header:x-plex-protocol)
+censys:
+  artifact: (host.services.endpoints.http.favicons.hash_shodan=-895890586) or (host.services.endpoints.http.headers:(key=~"(?i)^x-plex-protocol$"))
+  warnings:
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_mmhash:-895890586
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_header:x-plex-protocol
+modat:
+  artifact: 'http.favicon.mmh3=-895890586 or http.headers: (key = "x-plex-protocol")'
+  warnings: {}
+onyphe:
+  artifact: category:datascan ?app.favicon.imagemmh3:-895890586 ?app.http.header.name:x-plex-protocol
+  warnings:
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_favicon_mmhash:-895890586
+nuclei:
+  artifact:
+    id: plum-362d38e3-75d3-5a53-9e80-6a831963f8fa-a013285ec4fc
+    info:
+      name: plum-362d38e3-75d3-5a53-9e80-6a831963f8fa-a013285ec4fc
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-plex-protocol:'
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '-895890586'
+  warnings:
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_mmhash:-895890586
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_header:x-plex-protocol

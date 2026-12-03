@@ -1,0 +1,12 @@
+name: pantheon
+description: Detect Pantheon
+uuid: 34e05efd-9de3-53c5-92fb-a4db4351f797
+query: http_header:x-pantheon-styx-hostname
+tags:
+- proto:http
+- product:pantheon
+- vendor:pantheon
+references:
+- https://docs.pantheon.io/cache-control
+- https://github.com/urbanadventurer/WhatWeb/blob/d279d93042d034f3fd29d5a893d44ccc0595d3f8/plugins/pantheon.rb
+version: 20261202T145501Z

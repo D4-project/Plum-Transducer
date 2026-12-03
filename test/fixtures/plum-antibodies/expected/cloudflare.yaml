@@ -1,0 +1,73 @@
+shodan:
+  artifact: '"Server: cloudflare" OR "Server: cloudflare-nginx" OR ("cf-ray:" "cf-cache-status:")'
+  warnings:
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_server:cloudflare
+    - http_server:cloudflare-nginx
+    - http_header:cf-ray
+    - http_header:cf-cache-status
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_server:cloudflare OR http_server:cloudflare-nginx OR (http_header:cf-ray AND http_header:cf-cache-status))
+censys:
+  artifact: (host.services.endpoints.http.headers:(key=~"(?i)^Server$" and value=~"(?i)^cloudflare$")) or (host.services.endpoints.http.headers:(key=~"(?i)^Server$"
+    and value=~"(?i)^cloudflare-nginx$")) or (host.services.endpoints:(http.headers:(key=~"(?i)^cf-ray$") and http.headers:(key=~"(?i)^cf-cache-status$")))
+  warnings:
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_server:cloudflare
+    - http_server:cloudflare-nginx
+    - http_header:cf-ray
+    - http_header:cf-cache-status
+modat:
+  artifact: 'http.headers: (key = "Server" and value = "cloudflare") or http.headers: (key = "Server" and value = "cloudflare-nginx")
+    or (http.headers: (key = "cf-ray") and http.headers: (key = "cf-cache-status"))'
+  warnings: {}
+onyphe:
+  artifact: category:ctiscan ?http.header.server:cloudflare ?http.header.server:cloudflare-nginx
+  warnings:
+    No verified ctiscan filter for http_header. The branch requiring this predicate was omitted.:
+    - http_header:cf-ray
+    - http_header:cf-cache-status
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_server:cloudflare
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_server:cloudflare
+nuclei:
+  artifact:
+    id: plum-2af7e159-3914-5646-82a1-f7abf5422d29-4197db3a9f76
+    info:
+      name: plum-2af7e159-3914-5646-82a1-f7abf5422d29-4197db3a9f76
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^Server:[ \t]*cloudflare[ \t]*\r?$
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^Server:[ \t]*cloudflare-nginx[ \t]*\r?$
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: and
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^cf-ray:'
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^cf-cache-status:'
+  warnings:
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_server:cloudflare
+    - http_server:cloudflare-nginx
+    - http_header:cf-ray
+    - http_header:cf-cache-status

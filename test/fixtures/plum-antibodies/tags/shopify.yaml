@@ -1,0 +1,13 @@
+name: shopify
+description: Detect Shopify
+uuid: 9d8c2c23-aeb7-5866-b49f-72304f04780d
+query: http_header:x-shopify-stage
+tags:
+- proto:http
+- product:shopify
+- vendor:shopify
+- type:ecommerce
+references:
+- https://www.shopify.com/
+- https://github.com/enthec/webappanalyzer/blob/7dba7bf3e8b4f25c6a5b4b2c9f5e7a0e73e6a1bf/src/technologies/s.json
+version: 20261202T190100Z

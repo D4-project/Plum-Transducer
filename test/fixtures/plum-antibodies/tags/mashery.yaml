@@ -1,0 +1,13 @@
+name: mashery
+description: Detect TIBCO Mashery
+uuid: 270df9fc-433a-59e4-a55b-42121bc6c8bb
+query: http_header:x-mashery-responder
+tags:
+- proto:http
+- product:mashery
+- vendor:tibco
+- type:api-gateway
+references:
+- https://docs.tibco.com/products/tibco-cloud-api-management
+- https://github.com/urbanadventurer/WhatWeb/blob/d279d93042d034f3fd29d5a893d44ccc0595d3f8/plugins/mashery-proxy.rb
+version: 20261202T145501Z

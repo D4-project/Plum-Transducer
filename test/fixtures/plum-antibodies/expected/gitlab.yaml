@@ -1,0 +1,71 @@
+shodan:
+  artifact: '"Set-Cookie: _gitlab_session" OR http.title:"gitlab"'
+  warnings:
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - http_cookiename.bg:_gitlab_session
+    Shodan searches field text as a phrase. Plum contains matching can give different results.:
+    - http_title.lk:gitlab
+    No verified Shodan filter for host. The branch requiring this predicate cannot be emitted.:
+    - host.bg:gitlab
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_cookiename.bg:_gitlab_session OR http_title.lk:gitlab OR host.bg:gitlab)
+censys:
+  artifact: (host.services.endpoints.http.headers:(key=~"(?i)^Set-Cookie$" and value=~"(?i)^_gitlab_session[^=]*=")) or (host.services.endpoints.http.html_title=~"(?i)gitlab")
+  warnings:
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_cookiename.bg:_gitlab_session
+    The parsed HTML title needs advanced regex access and can omit Plum's redirect text.:
+    - http_title.lk:gitlab
+    No verified Censys mapping for host. The branch requiring this predicate was omitted.:
+    - host.bg:gitlab
+modat:
+  artifact: 'http.headers: (key = "Set-Cookie" and value =~ "^_gitlab_session[^=]*=") or http.title ~ "gitlab"'
+  warnings:
+    A cookie-name comparison uses the Magnify regex entitlement.:
+    - http_cookiename.bg:_gitlab_session
+    Magnify indexes the parsed title. Plum can append redirect text.:
+    - http_title.lk:gitlab
+    No verified service-level MQL mapping for host. The branch requiring this predicate was omitted.:
+    - host.bg:gitlab
+onyphe:
+  artifact: category:ctiscan -wildcard:html.title.raw,"*gitlab*"
+  warnings:
+    No verified ctiscan filter for http_cookiename. The branch requiring this predicate was omitted.:
+    - http_cookiename.bg:_gitlab_session
+    The parsed HTML title can differ from Plum's annotated title.:
+    - http_title.lk:gitlab
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - http_title.lk:gitlab
+    No verified ctiscan filter for host. The branch requiring this predicate was omitted.:
+    - host.bg:gitlab
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_title.lk:gitlab
+nuclei:
+  artifact:
+    id: plum-e8c575ef-1b3b-5f6a-b52b-8729c496230c-e4f42704175f
+    info:
+      name: plum-e8c575ef-1b3b-5f6a-b52b-8729c496230c-e4f42704175f
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^Set-Cookie:[ \t]*_gitlab_session[^=;\r\n]*=
+      - type: xpath
+        part: body
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)gitlab')]
+  warnings:
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_cookiename.bg:_gitlab_session
+    - http_title.lk:gitlab
+    The HTML title can omit redirect annotations recorded by Plum.:
+    - http_title.lk:gitlab
+    No verified Nuclei response matcher for host. The branch requiring this predicate was omitted.:
+    - host.bg:gitlab

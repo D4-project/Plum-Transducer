@@ -22,6 +22,40 @@ and `nse.body` script names as scopes inside those fields.
 | `x509_subject`, `x509_issuer`, `x509_issuer_cn`, `x509_subject_cn`, `x509_san` | 16, 16, 15, 7, 4 |
 | `host`, `port`, `domain` | 1 each |
 
+## Frozen regression corpus
+
+The test suite includes 83 complete YAML files copied byte for byte from the
+pinned `tags/` directory. Together they exercise all 21 source fields and
+139 predicate forms found across the 1,326 rules. A form retains the field
+spelling, modifier and negation. For header presence it also retains the
+header name, and for scoped comparisons it retains the header or NSE script
+name. The sample covers all 71 names used by `http_header`. It includes
+explicit and implicit AND, OR, NOT, parentheses, quoted operands, escapes,
+and positive and negative MMH3 values. The inventory records the Git blob ID
+of each source file. [Inventory](../test/fixtures/plum-antibodies/inventory.yaml)
+· [Original license](../test/fixtures/plum-antibodies/LICENSE)
+
+Each rule has a readable baseline for Shodan, Censys, Modat, ONYPHE and
+Nuclei, captured from Plum-Transducer revision
+[`e0a543b`](https://github.com/D4-project/Plum-Transducer/commit/e0a543bab4da10cdbfc6a053a46288480adf90c0).
+The 415 comparisons check the generated queries, parsed template YAML and
+warnings, including the predicate and reason. A `null` artifact records
+an unsupported conversion. For example, Redmine's favicon becomes
+`http.favicon.hash:603314` in Shodan, while the Apache server-info rule
+depends on NSE script output and currently returns diagnostics on all five
+targets. [Redmine baseline](../test/fixtures/plum-antibodies/expected/redmine.yaml)
+· [Apache server-info baseline](../test/fixtures/plum-antibodies/expected/server-info.yaml)
+
+Run the corpus checks offline from this repository with Python and PyYAML.
+
+```sh
+python -m unittest discover -s test -p test_plum_corpus.py -v
+```
+
+Failures identify the rule and engine. When changing a renderer intentionally,
+review its query or template and the affected warnings before updating that
+rule's baseline. The frozen inputs stay tied to their upstream revision.
+
 ## Matching contract
 
 Plain comparisons test the entire normalized value. `.bg` and `.begin`

@@ -1,0 +1,14 @@
+name: ktor
+description: Detect Ktor
+uuid: adec6ea0-4af1-5044-b64e-164eb8b93bcc
+query: http_headval:x-engine:Ktor
+tags:
+- proto:http
+- product:ktor
+- vendor:jetbrains
+- type:framework
+- lang:kotlin
+references:
+- https://ktor.io/
+- https://github.com/enthec/webappanalyzer/blob/7dba7bf3e8b4f25c6a5b4b2c9f5e7a0e73e6a1bf/src/technologies/k.json
+version: 20261202T190100Z

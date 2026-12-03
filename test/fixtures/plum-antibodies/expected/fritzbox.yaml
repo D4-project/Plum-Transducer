@@ -1,0 +1,109 @@
+shodan:
+  artifact: 'http.favicon.hash:-219752612 OR "user-agent: fritz!os" OR "fritz!boxfonwlan7390 ftp server" OR "user-agent: avm
+    fritz!bo" OR http.title:"fritz!box"'
+  warnings:
+    No verified Shodan filter for http_favicon_md5. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_md5:45210ACE96CE9C893F8C27C5DECAB10D
+    Shodan searches banner text as a phrase. Plum contains matching can give different results.:
+    - 'banner.lk:"user-agent: fritz!os"'
+    - 'banner.lk:"user-agent: avm fritz!bo"'
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - banner.begin:"fritz!boxfonwlan7390 ftp server"
+    Shodan searches field text as a phrase. Plum prefix matching can give different results.:
+    - http_title.bg:"fritz!box"
+    No verified Shodan filter for x509_san. The branch requiring this predicate cannot be emitted.:
+    - x509_san.lk:"dns:fritzbox.internal"
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - '(http_favicon_md5:45210ACE96CE9C893F8C27C5DECAB10D OR http_favicon_mmhash:-219752612 OR banner.lk:"user-agent: fritz!os"
+      OR banner.begin:"fritz!boxfonwlan7390 ftp server" OR banner.lk:"user-agent: avm fritz!bo" OR http_title.bg:"fritz!box"
+      OR x509_san.lk:"dns:fritzbox.internal")'
+censys:
+  artifact: '(host.services.endpoints.http.favicons.hash_md5="45210ace96ce9c893f8c27c5decab10d") or (host.services.endpoints.http.favicons.hash_shodan=-219752612)
+    or (host.services.banner=~"(?i)user-agent: fritz!os") or (host.services.banner=~"(?i)^fritz!boxfonwlan7390 ftp server")
+    or (host.services.banner=~"(?i)user-agent: avm fritz!bo") or (host.services.endpoints.http.html_title=~"(?i)^fritz!box")'
+  warnings:
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_md5:45210ACE96CE9C893F8C27C5DECAB10D
+    - http_favicon_mmhash:-219752612
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - 'banner.lk:"user-agent: fritz!os"'
+    - banner.begin:"fritz!boxfonwlan7390 ftp server"
+    - 'banner.lk:"user-agent: avm fritz!bo"'
+    The parsed HTML title needs advanced regex access and can omit Plum's redirect text.:
+    - http_title.bg:"fritz!box"
+    No verified Censys mapping for x509_san. The branch requiring this predicate was omitted.:
+    - x509_san.lk:"dns:fritzbox.internal"
+modat:
+  artifact: 'http.favicon.mmh3=-219752612 or banner ~ "user-agent: fritz!os" or banner ~ "fritz!boxfonwlan7390 ftp server"
+    or banner ~ "user-agent: avm fritz!bo" or http.title =~ "^fritz!box"'
+  warnings:
+    No verified service-level MQL mapping for http_favicon_md5. The branch requiring this predicate was omitted.:
+    - http_favicon_md5:45210ACE96CE9C893F8C27C5DECAB10D
+    MQL banner substring matching can also match elsewhere in the banner.:
+    - banner.begin:"fritz!boxfonwlan7390 ftp server"
+    Magnify indexes the parsed title. Plum can append redirect text.:
+    - http_title.bg:"fritz!box"
+    Prefix matching uses the Magnify regex entitlement.:
+    - http_title.bg:"fritz!box"
+    No verified service-level MQL mapping for x509_san. The branch requiring this predicate was omitted.:
+    - x509_san.lk:"dns:fritzbox.internal"
+onyphe:
+  artifact: 'category:ctiscan ?favicon.data.md5:45210ace96ce9c893f8c27c5decab10d ?favicon.data.mmh3:-219752612 ?app.data.text:"user-agent:
+    fritz!os" ?app.data.text:"fritz!boxfonwlan7390 ftp server" ?app.data.text:"user-agent: avm fritz!bo" -orwildcard:html.title.raw,"fritz!box*"
+    -orwildcard:cert.subject.an,"*dns:fritzbox.internal*"'
+  warnings:
+    ONYPHE searches analyzed words. Literal boundaries may differ from Plum.:
+    - 'banner.lk:"user-agent: fritz!os"'
+    - banner.begin:"fritz!boxfonwlan7390 ftp server"
+    - 'banner.lk:"user-agent: avm fritz!bo"'
+    The parsed HTML title can differ from Plum's annotated title.:
+    - http_title.bg:"fritz!box"
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - http_title.bg:"fritz!box"
+    - x509_san.lk:"dns:fritzbox.internal"
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_favicon_md5:45210ACE96CE9C893F8C27C5DECAB10D
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_favicon_md5:45210ACE96CE9C893F8C27C5DECAB10D
+nuclei:
+  artifact:
+    id: plum-3e4d3ccd-435d-534c-8e52-1391e30d26dd-d89151834af8
+    info:
+      name: plum-3e4d3ccd-435d-534c-8e52-1391e30d26dd-d89151834af8
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: xpath
+        part: body
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)^\s*fritz!box')]
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == '45210ace96ce9c893f8c27c5decab10d'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '-219752612'
+  warnings:
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_md5:45210ACE96CE9C893F8C27C5DECAB10D
+    - http_favicon_mmhash:-219752612
+    No verified Nuclei response matcher for banner. The branch requiring this predicate was omitted.:
+    - 'banner.lk:"user-agent: fritz!os"'
+    - banner.begin:"fritz!boxfonwlan7390 ftp server"
+    - 'banner.lk:"user-agent: avm fritz!bo"'
+    The HTML title can omit redirect annotations recorded by Plum.:
+    - http_title.bg:"fritz!box"
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_title.bg:"fritz!box"
+    No verified Nuclei response matcher for x509_san. The branch requiring this predicate was omitted.:
+    - x509_san.lk:"dns:fritzbox.internal"

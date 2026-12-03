@@ -1,0 +1,13 @@
+name: microsoft-sharepoint
+description: Detect Microsoft SharePoint
+uuid: d0cde2f5-34d8-5787-b343-6caff2195cbe
+query: http_header:microsoftsharepointteamservices
+tags:
+- proto:http
+- product:microsoft-sharepoint
+- vendor:microsoft
+- type:collaboration
+references:
+- https://www.microsoft.com/en-us/microsoft-365/sharepoint/collaboration
+- https://github.com/enthec/webappanalyzer/blob/7dba7bf3e8b4f25c6a5b4b2c9f5e7a0e73e6a1bf/src/technologies/m.json
+version: 20261202T190100Z

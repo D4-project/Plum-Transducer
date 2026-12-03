@@ -1,0 +1,13 @@
+name: foswiki
+description: Detect Foswiki
+uuid: 6287b0ea-f3d1-5667-8db2-1fa9a99b97e1
+query: http_header:x-foswikiaction
+tags:
+- proto:http
+- product:foswiki
+- vendor:foswiki
+- type:wiki
+references:
+- https://github.com/foswiki/distro
+- https://github.com/enthec/webappanalyzer/blob/7dba7bf3e8b4f25c6a5b4b2c9f5e7a0e73e6a1bf/src/technologies/f.json
+version: 20261202T190100Z

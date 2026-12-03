@@ -1,0 +1,2 @@
+test/fixtures/plum-antibodies/tags/*.yaml -text
+test/fixtures/plum-antibodies/LICENSE -text

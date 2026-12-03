@@ -1,0 +1,78 @@
+shodan:
+  artifact: '"x-elastic-product: Elasticsearch" OR ssl.cert.issuer.cn:"Elasticsearch security auto-configuration HTTP CA"
+    OR http.favicon.hash:1611729805 OR http.favicon.hash:1552860581'
+  warnings:
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_headval:x-elastic-product:Elasticsearch
+    Shodan searches field text as a phrase. Plum exact matching can give different results.:
+    - x509_issuer_cn:"Elasticsearch security auto-configuration HTTP CA"
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_headval:x-elastic-product:Elasticsearch OR x509_issuer_cn:"Elasticsearch security auto-configuration HTTP CA"
+      OR http_favicon_mmhash:1611729805 OR http_favicon_mmhash:1552860581)
+censys:
+  artifact: (host.services.endpoints.http.headers:(key=~"(?i)^x-elastic-product$" and value=~"(?i)^Elasticsearch$")) or (host.services.cert.parsed.issuer.common_name=~"(?i)^Elasticsearch
+    security auto-configuration HTTP CA$") or (host.services.endpoints.http.favicons.hash_shodan=1611729805) or (host.services.endpoints.http.favicons.hash_shodan=1552860581)
+  warnings:
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_headval:x-elastic-product:Elasticsearch
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - x509_issuer_cn:"Elasticsearch security auto-configuration HTTP CA"
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_mmhash:1611729805
+    - http_favicon_mmhash:1552860581
+modat:
+  artifact: 'http.headers: (key = "x-elastic-product" and value = "Elasticsearch") or tls.issuer.common_name = "Elasticsearch
+    security auto-configuration HTTP CA" or http.favicon.mmh3=1611729805 or http.favicon.mmh3=1552860581'
+  warnings: {}
+onyphe:
+  artifact: category:datascan ?issuer.commonname:"Elasticsearch security auto-configuration HTTP CA" ?app.favicon.imagemmh3:1611729805
+    ?app.favicon.imagemmh3:1552860581
+  warnings:
+    No verified same-entry OQL header-value filter in datascan. The branch requiring this predicate was omitted.:
+    - http_headval:x-elastic-product:Elasticsearch
+    OQL OR requires Lion Views or an eligible subscription.:
+    - x509_issuer_cn:"Elasticsearch security auto-configuration HTTP CA"
+nuclei:
+  artifact:
+    id: plum-39de06b7-6eb7-5e07-8be9-b0ac4a1bac89-46ca7bad2fd1
+    info:
+      name: plum-39de06b7-6eb7-5e07-8be9-b0ac4a1bac89-46ca7bad2fd1
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^x-elastic-product:[ \t]*Elasticsearch[ \t]*\r?$
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '1611729805'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '1552860581'
+    ssl:
+    - address: '{{Host}}:{{Port}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: issuer_cn
+        regex:
+        - (?i)^\s*Elasticsearch security auto-configuration HTTP CA\s*$
+  warnings:
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_headval:x-elastic-product:Elasticsearch
+    The input port and SNI may select a different leaf certificate than Plum observed.:
+    - x509_issuer_cn:"Elasticsearch security auto-configuration HTTP CA"
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_mmhash:1611729805
+    - http_favicon_mmhash:1552860581

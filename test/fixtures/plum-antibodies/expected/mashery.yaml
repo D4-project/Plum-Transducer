@@ -1,0 +1,36 @@
+shodan:
+  artifact: '"x-mashery-responder:"'
+  warnings:
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:x-mashery-responder
+censys:
+  artifact: host.services.endpoints.http.headers:(key=~"(?i)^x-mashery-responder$")
+  warnings:
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_header:x-mashery-responder
+modat:
+  artifact: 'http.headers: (key = "x-mashery-responder")'
+  warnings: {}
+onyphe:
+  artifact: category:datascan app.http.header.name:x-mashery-responder
+  warnings: {}
+nuclei:
+  artifact:
+    id: plum-270df9fc-433a-59e4-a55b-42121bc6c8bb-9ea10ca70314
+    info:
+      name: plum-270df9fc-433a-59e4-a55b-42121bc6c8bb-9ea10ca70314
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-mashery-responder:'
+  warnings:
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_header:x-mashery-responder

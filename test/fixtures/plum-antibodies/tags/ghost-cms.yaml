@@ -1,0 +1,13 @@
+name: ghost-cms
+description: Detect Ghost CMS
+uuid: c182e2d7-11b7-54b3-bd25-d997381acc10
+query: http_favicon_mmhash:-1015932800 OR http_favicon_mmhash:-1231681737 OR http_header:x-ghost-cache-status
+tags:
+- proto:http
+- product:ghost-cms
+- vendor:ghost
+- type:cms
+version: 20261202T190100Z
+references:
+- https://ghost.org/
+- https://github.com/enthec/webappanalyzer/blob/7dba7bf3e8b4f25c6a5b4b2c9f5e7a0e73e6a1bf/src/technologies/g.json

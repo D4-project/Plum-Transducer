@@ -1,0 +1,112 @@
+shodan:
+  artifact: 'http.title:"fortigate" OR "ETag: 83-6"'
+  warnings:
+    No verified Shodan filter for x509_subject. The branch requiring this predicate cannot be emitted.:
+    - x509_subject.bg:FG
+    - x509_subject.lk:fortigate
+    No verified Shodan filter for x509_issuer. The branch requiring this predicate cannot be emitted.:
+    - x509_issuer.bg:fortinet
+    Shodan searches field text as a phrase. Plum contains matching can give different results.:
+    - http_title.lk:fortigate
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - http_etag.bg:"83-6"
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (x509_subject.bg:FG OR x509_subject.lk:fortigate OR x509_issuer.bg:fortinet OR http_title.lk:fortigate OR http_etag.bg:"83-6")
+censys:
+  artifact: (host.services.cert.parsed.subject_dn=~"(?i)^FG") or (host.services.cert.parsed.subject_dn=~"(?i)fortigate") or
+    (host.services.cert.parsed.issuer_dn=~"(?i)^fortinet") or (host.services.endpoints.http.html_title=~"(?i)fortigate") or
+    (host.services.endpoints.http.headers:(key=~"(?i)^ETag$" and value=~"(?i)^83-6"))
+  warnings:
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - x509_subject.bg:FG
+    - x509_subject.lk:fortigate
+    - x509_issuer.bg:fortinet
+    The parsed HTML title needs advanced regex access and can omit Plum's redirect text.:
+    - http_title.lk:fortigate
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_etag.bg:"83-6"
+modat:
+  artifact: 'tls.raw_subject =~ "^FG" or tls.raw_subject ~ "fortigate" or tls.raw_issuer =~ "^fortinet" or http.title ~ "fortigate"
+    or http.headers: (key = "ETag" and value =~ "^83-6")'
+  warnings:
+    Distinguished-name attribute ordering and serialization may differ.:
+    - x509_subject.bg:FG
+    - x509_subject.lk:fortigate
+    - x509_issuer.bg:fortinet
+    Prefix matching uses the Magnify regex entitlement.:
+    - x509_subject.bg:FG
+    - x509_issuer.bg:fortinet
+    - http_etag.bg:"83-6"
+    Magnify indexes the parsed title. Plum can append redirect text.:
+    - http_title.lk:fortigate
+onyphe:
+  artifact: category:ctiscan -orwildcard:cert.subject.dn,"FG*" -orwildcard:cert.subject.dn,"*fortigate*" -orwildcard:cert.issuer.dn,"fortinet*"
+    -orwildcard:html.title.raw,"*fortigate*" -orwildcard:http.header.etag,"83-6*"
+  warnings:
+    The serialized distinguished name may use a different attribute order.:
+    - x509_subject.bg:FG
+    - x509_subject.lk:fortigate
+    - x509_issuer.bg:fortinet
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - x509_subject.bg:FG
+    - x509_subject.lk:fortigate
+    - x509_issuer.bg:fortinet
+    - http_title.lk:fortigate
+    - http_etag.bg:"83-6"
+    The parsed HTML title can differ from Plum's annotated title.:
+    - http_title.lk:fortigate
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - x509_subject.bg:FG
+    OQL OR requires Lion Views or an eligible subscription.:
+    - x509_subject.bg:FG
+nuclei:
+  artifact:
+    id: plum-f7e104bc-5bb6-5e3d-b4f4-49ef7005c78c-eb9878e12a05
+    info:
+      name: plum-f7e104bc-5bb6-5e3d-b4f4-49ef7005c78c-eb9878e12a05
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: xpath
+        part: body
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)fortigate')]
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^ETag:[ \t]*83-6
+    ssl:
+    - address: '{{Host}}:{{Port}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: subject_dn
+        regex:
+        - (?i)^\s*FG
+      - type: regex
+        part: subject_dn
+        regex:
+        - (?i)fortigate
+      - type: regex
+        part: issuer_dn
+        regex:
+        - (?i)^\s*fortinet
+  warnings:
+    The input port and SNI may select a different leaf certificate than Plum observed.:
+    - x509_subject.bg:FG
+    - x509_subject.lk:fortigate
+    - x509_issuer.bg:fortinet
+    Distinguished-name attribute ordering and escaping may differ.:
+    - x509_subject.bg:FG
+    - x509_subject.lk:fortigate
+    - x509_issuer.bg:fortinet
+    The HTML title can omit redirect annotations recorded by Plum.:
+    - http_title.lk:fortigate
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_title.lk:fortigate
+    - http_etag.bg:"83-6"

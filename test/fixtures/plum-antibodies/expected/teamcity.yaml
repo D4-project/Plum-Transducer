@@ -1,0 +1,62 @@
+shodan:
+  artifact: http.favicon.hash:-1944119648 OR "teamcity-node-id:"
+  warnings:
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:teamcity-node-id
+    No verified Shodan filter for http_favicon_md5. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_md5:cee18e28257988b40028043e65a6c2a3
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_favicon_mmhash:-1944119648 OR http_header:teamcity-node-id OR http_favicon_md5:cee18e28257988b40028043e65a6c2a3)
+censys:
+  artifact: (host.services.endpoints.http.favicons.hash_shodan=-1944119648) or (host.services.endpoints.http.headers:(key=~"(?i)^teamcity-node-id$"))
+    or (host.services.endpoints.http.favicons.hash_md5="cee18e28257988b40028043e65a6c2a3")
+  warnings:
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_mmhash:-1944119648
+    - http_favicon_md5:cee18e28257988b40028043e65a6c2a3
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_header:teamcity-node-id
+modat:
+  artifact: 'http.favicon.mmh3=-1944119648 or http.headers: (key = "teamcity-node-id")'
+  warnings:
+    No verified service-level MQL mapping for http_favicon_md5. The branch requiring this predicate was omitted.:
+    - http_favicon_md5:cee18e28257988b40028043e65a6c2a3
+onyphe:
+  artifact: category:datascan ?app.favicon.imagemmh3:-1944119648 ?app.http.header.name:teamcity-node-id ?app.favicon.imagemd5:cee18e28257988b40028043e65a6c2a3
+  warnings:
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_favicon_mmhash:-1944119648
+nuclei:
+  artifact:
+    id: plum-b6718f00-4025-51ca-972f-2737c442c760-f9d9d926b2e2
+    info:
+      name: plum-b6718f00-4025-51ca-972f-2737c442c760-f9d9d926b2e2
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^teamcity-node-id:'
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '-1944119648'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == 'cee18e28257988b40028043e65a6c2a3'
+  warnings:
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_mmhash:-1944119648
+    - http_favicon_md5:cee18e28257988b40028043e65a6c2a3
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_header:teamcity-node-id

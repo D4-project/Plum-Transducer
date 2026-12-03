@@ -1,0 +1,66 @@
+shodan:
+  artifact: '"Server: ATS" OR "Server: ATS/" OR "via: ApacheTrafficServer"'
+  warnings:
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_server:ATS
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - http_server.bg:ATS/
+    Shodan searches banner text as a phrase. Plum contains matching can give different results.:
+    - http_headval:via.lk:ApacheTrafficServer
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_server:ATS OR http_server.bg:ATS/ OR http_headval:via.lk:ApacheTrafficServer)
+censys:
+  artifact: (host.services.endpoints.http.headers:(key=~"(?i)^Server$" and value=~"(?i)^ATS$")) or (host.services.endpoints.http.headers:(key=~"(?i)^Server$"
+    and value=~"(?i)^ATS/")) or (host.services.endpoints.http.headers:(key=~"(?i)^via$" and value=~"(?i)ApacheTrafficServer"))
+  warnings:
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_server:ATS
+    - http_server.bg:ATS/
+    - http_headval:via.lk:ApacheTrafficServer
+modat:
+  artifact: 'http.headers: (key = "Server" and value = "ATS") or http.headers: (key = "Server" and value =~ "^ATS/") or http.headers:
+    (key = "via" and value ~ "ApacheTrafficServer")'
+  warnings:
+    Prefix matching uses the Magnify regex entitlement.:
+    - http_server.bg:ATS/
+onyphe:
+  artifact: category:ctiscan ?http.header.server:ATS -orwildcard:http.header.server,"ATS/*"
+  warnings:
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - http_server.bg:ATS/
+    No verified same-entry OQL header-value filter in ctiscan. The branch requiring this predicate was omitted.:
+    - http_headval:via.lk:ApacheTrafficServer
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_server:ATS
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_server:ATS
+nuclei:
+  artifact:
+    id: plum-76d62a5b-105f-42a8-a64a-5482e0d83e84-b842b3b00e5f
+    info:
+      name: plum-76d62a5b-105f-42a8-a64a-5482e0d83e84-b842b3b00e5f
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^Server:[ \t]*ATS[ \t]*\r?$
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^Server:[ \t]*ATS/
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^via:[ \t]*[^\r\n]*ApacheTrafficServer
+  warnings:
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_server:ATS
+    - http_server.bg:ATS/
+    - http_headval:via.lk:ApacheTrafficServer

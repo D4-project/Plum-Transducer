@@ -1,0 +1,92 @@
+shodan:
+  artifact: '"Server: CPWS" OR http.favicon.hash:-1822098181 OR http.favicon.hash:794809961 OR "Server: Server:Check Point
+    SVN foundation"'
+  warnings:
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_server:CPWS
+    - http_server:Server:"Check Point SVN foundation"
+    No verified Shodan filter for x509_subject. The branch requiring this predicate cannot be emitted.:
+    - x509_subject:"Checkpoint VPN"
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_server:CPWS OR http_favicon_mmhash:-1822098181 OR http_favicon_mmhash:794809961 OR http_server:Server:"Check Point
+      SVN foundation" OR x509_subject:"Checkpoint VPN")
+censys:
+  artifact: (host.services.endpoints.http.headers:(key=~"(?i)^Server$" and value=~"(?i)^CPWS$")) or (host.services.endpoints.http.favicons.hash_shodan=-1822098181)
+    or (host.services.endpoints.http.favicons.hash_shodan=794809961) or (host.services.endpoints.http.headers:(key=~"(?i)^Server$"
+    and value=~"(?i)^Server:Check Point SVN foundation$")) or (host.services.cert.parsed.subject_dn=~"(?i)^Checkpoint VPN$")
+  warnings:
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_server:CPWS
+    - http_server:Server:"Check Point SVN foundation"
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_mmhash:-1822098181
+    - http_favicon_mmhash:794809961
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - x509_subject:"Checkpoint VPN"
+modat:
+  artifact: 'http.headers: (key = "Server" and value = "CPWS") or http.favicon.mmh3=-1822098181 or http.favicon.mmh3=794809961
+    or http.headers: (key = "Server" and value = "Server:Check Point SVN foundation") or tls.raw_subject = "Checkpoint VPN"'
+  warnings:
+    Distinguished-name attribute ordering and serialization may differ.:
+    - x509_subject:"Checkpoint VPN"
+onyphe:
+  artifact: category:ctiscan ?http.header.server:CPWS ?favicon.data.mmh3:-1822098181 ?favicon.data.mmh3:794809961 ?http.header.server:"Server:Check
+    Point SVN foundation" ?cert.subject.dn:"Checkpoint VPN"
+  warnings:
+    The serialized distinguished name may use a different attribute order.:
+    - x509_subject:"Checkpoint VPN"
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_server:CPWS
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_server:CPWS
+nuclei:
+  artifact:
+    id: plum-22bb5a74-324b-54a6-89ef-8fad47ec8d8f-28f67cdae325
+    info:
+      name: plum-22bb5a74-324b-54a6-89ef-8fad47ec8d8f-28f67cdae325
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^Server:[ \t]*CPWS[ \t]*\r?$
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^Server:[ \t]*Server:Check Point SVN foundation[ \t]*\r?$
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '-1822098181'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '794809961'
+    ssl:
+    - address: '{{Host}}:{{Port}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: subject_dn
+        regex:
+        - (?i)^\s*Checkpoint VPN\s*$
+  warnings:
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_server:CPWS
+    - http_server:Server:"Check Point SVN foundation"
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_mmhash:-1822098181
+    - http_favicon_mmhash:794809961
+    The input port and SNI may select a different leaf certificate than Plum observed.:
+    - x509_subject:"Checkpoint VPN"
+    Distinguished-name attribute ordering and escaping may differ.:
+    - x509_subject:"Checkpoint VPN"

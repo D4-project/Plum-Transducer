@@ -1,0 +1,157 @@
+shodan:
+  artifact: 'http.favicon.hash:855273746 OR http.favicon.hash:981867722 OR http.favicon.hash:552727997 OR http.favicon.hash:-1581907337
+    OR http.title:"System Dashboard - Jira" OR (http.title:"System Dashboard -" "Set-Cookie: atlassian.xsrf.token=") OR ("location:
+    /secure/SetupMode!default.jspa" "x-arequestid:")'
+  warnings:
+    No verified Shodan filter for http_favicon_md5. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_md5:04d89d5b7a290334f5ce37c7e8b6a349
+    Shodan searches field text as a phrase. Plum prefix matching can give different results.:
+    - http_title.bg:"System Dashboard - Jira"
+    - http_title.bg:"System Dashboard -"
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_cookiename:atlassian.xsrf.token
+    - http_header:x-arequestid
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - http_headval:location.bg:/secure/SetupMode!default.jspa
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_favicon_mmhash:855273746 OR http_favicon_mmhash:981867722 OR http_favicon_mmhash:552727997 OR http_favicon_mmhash:-1581907337
+      OR http_favicon_md5:04d89d5b7a290334f5ce37c7e8b6a349 OR http_title.bg:"System Dashboard - Jira" OR (http_title.bg:"System
+      Dashboard -" AND http_cookiename:atlassian.xsrf.token) OR (http_headval:location.bg:/secure/SetupMode!default.jspa AND
+      http_header:x-arequestid))
+censys:
+  artifact: (host.services.endpoints.http.favicons.hash_shodan=855273746) or (host.services.endpoints.http.favicons.hash_shodan=981867722)
+    or (host.services.endpoints.http.favicons.hash_shodan=552727997) or (host.services.endpoints.http.favicons.hash_shodan=-1581907337)
+    or (host.services.endpoints.http.favicons.hash_md5="04d89d5b7a290334f5ce37c7e8b6a349") or (host.services.endpoints.http.html_title=~"(?i)^System
+    Dashboard - Jira") or (host.services.endpoints:(http.html_title=~"(?i)^System Dashboard -" and http.headers:(key=~"(?i)^Set-Cookie$"
+    and value=~"(?i)^atlassian\\.xsrf\\.token="))) or (host.services.endpoints:(http.headers:(key=~"(?i)^location$" and value=~"(?i)^/secure/SetupMode!default\\.jspa")
+    and http.headers:(key=~"(?i)^x-arequestid$")))
+  warnings:
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_mmhash:855273746
+    - http_favicon_mmhash:981867722
+    - http_favicon_mmhash:552727997
+    - http_favicon_mmhash:-1581907337
+    - http_favicon_md5:04d89d5b7a290334f5ce37c7e8b6a349
+    The parsed HTML title needs advanced regex access and can omit Plum's redirect text.:
+    - http_title.bg:"System Dashboard - Jira"
+    - http_title.bg:"System Dashboard -"
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_cookiename:atlassian.xsrf.token
+    - http_headval:location.bg:/secure/SetupMode!default.jspa
+    - http_header:x-arequestid
+modat:
+  artifact: 'http.favicon.mmh3=855273746 or http.favicon.mmh3=981867722 or http.favicon.mmh3=552727997 or http.favicon.mmh3=-1581907337
+    or http.title =~ "^System Dashboard - Jira" or (http.title =~ "^System Dashboard -" and http.headers: (key = "Set-Cookie"
+    and value =~ "^atlassian\.xsrf\.token=")) or (http.headers: (key = "location" and value =~ "^/secure/SetupMode!default\.jspa")
+    and http.headers: (key = "x-arequestid"))'
+  warnings:
+    No verified service-level MQL mapping for http_favicon_md5. The branch requiring this predicate was omitted.:
+    - http_favicon_md5:04d89d5b7a290334f5ce37c7e8b6a349
+    Magnify indexes the parsed title. Plum can append redirect text.:
+    - http_title.bg:"System Dashboard - Jira"
+    - http_title.bg:"System Dashboard -"
+    Prefix matching uses the Magnify regex entitlement.:
+    - http_title.bg:"System Dashboard - Jira"
+    - http_title.bg:"System Dashboard -"
+    - http_headval:location.bg:/secure/SetupMode!default.jspa
+    A cookie-name comparison uses the Magnify regex entitlement.:
+    - http_cookiename:atlassian.xsrf.token
+onyphe:
+  artifact: category:ctiscan ?favicon.data.mmh3:855273746 ?favicon.data.mmh3:981867722 ?favicon.data.mmh3:552727997 ?favicon.data.mmh3:-1581907337
+    ?favicon.data.md5:04d89d5b7a290334f5ce37c7e8b6a349 -orwildcard:html.title.raw,"System Dashboard - Jira*"
+  warnings:
+    The parsed HTML title can differ from Plum's annotated title.:
+    - http_title.bg:"System Dashboard - Jira"
+    - http_title.bg:"System Dashboard -"
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - http_title.bg:"System Dashboard - Jira"
+    - http_title.bg:"System Dashboard -"
+    No verified ctiscan filter for http_cookiename. The branch requiring this predicate was omitted.:
+    - http_cookiename:atlassian.xsrf.token
+    No verified same-entry OQL header-value filter in ctiscan. The branch requiring this predicate was omitted.:
+    - http_headval:location.bg:/secure/SetupMode!default.jspa
+    No verified ctiscan filter for http_header. The branch requiring this predicate was omitted.:
+    - http_header:x-arequestid
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_favicon_mmhash:855273746
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_favicon_mmhash:855273746
+nuclei:
+  artifact:
+    id: plum-bb9e4d87-89a3-5e73-856d-8202171d9b4b-30db5c05e3b2
+    info:
+      name: plum-bb9e4d87-89a3-5e73-856d-8202171d9b4b-30db5c05e3b2
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: xpath
+        part: body
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)^\s*System Dashboard - Jira')]
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '855273746'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '981867722'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '552727997'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '-1581907337'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == '04d89d5b7a290334f5ce37c7e8b6a349'
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: and
+      matchers:
+      - type: xpath
+        part: body
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)^\s*System Dashboard -')]
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^Set-Cookie:[ \t]*atlassian\.xsrf\.token=
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: and
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^location:[ \t]*/secure/SetupMode!default\.jspa
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-arequestid:'
+  warnings:
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_mmhash:855273746
+    - http_favicon_mmhash:981867722
+    - http_favicon_mmhash:552727997
+    - http_favicon_mmhash:-1581907337
+    - http_favicon_md5:04d89d5b7a290334f5ce37c7e8b6a349
+    The HTML title can omit redirect annotations recorded by Plum.:
+    - http_title.bg:"System Dashboard - Jira"
+    - http_title.bg:"System Dashboard -"
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_title.bg:"System Dashboard - Jira"
+    - http_title.bg:"System Dashboard -"
+    - http_cookiename:atlassian.xsrf.token
+    - http_headval:location.bg:/secure/SetupMode!default.jspa
+    - http_header:x-arequestid

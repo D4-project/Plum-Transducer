@@ -1,0 +1,55 @@
+shodan:
+  artifact: null
+  warnings:
+    Shodan searches banner text as a phrase. Plum contains matching can give different results.:
+    - banner.lk:-cluster
+    - banner.lk:caching_sha2_password
+    - banner.lk:-cluster
+    - banner.lk:mysql_native_password
+    No verified Shodan exclusion for this banner phrase. The branch requiring this predicate cannot be emitted.:
+    - NOT banner.lk:MariaDB
+    - NOT banner.lk:Percona
+    - NOT banner.lk:MariaDB
+    - NOT banner.lk:Percona
+censys:
+  artifact: (host.services:(banner=~"(?i)-cluster" and banner=~"(?i)caching_sha2_password" and not banner=~"(?i)MariaDB" and
+    not banner=~"(?i)Percona")) or (host.services:(banner=~"(?i)-cluster" and banner=~"(?i)mysql_native_password" and not
+    banner=~"(?i)MariaDB" and not banner=~"(?i)Percona"))
+  warnings:
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - banner.lk:-cluster
+    - banner.lk:caching_sha2_password
+    - NOT banner.lk:MariaDB
+    - NOT banner.lk:Percona
+    - banner.lk:mysql_native_password
+modat:
+  artifact: (banner ~ "-cluster" and banner ~ "caching_sha2_password" and not (banner ~ "MariaDB") and not (banner ~ "Percona"))
+    or (banner ~ "-cluster" and banner ~ "mysql_native_password" and not (banner ~ "MariaDB") and not (banner ~ "Percona"))
+  warnings: {}
+onyphe:
+  artifact: null
+  warnings:
+    ONYPHE searches analyzed words. Literal boundaries may differ from Plum.:
+    - banner.lk:-cluster
+    - banner.lk:caching_sha2_password
+    - NOT banner.lk:MariaDB
+    - NOT banner.lk:Percona
+    - banner.lk:mysql_native_password
+    OQL OR requires Lion Views or an eligible subscription.:
+    - banner.lk:-cluster
+    Condition groups require OQLv2 access.:
+    - banner.lk:-cluster
+    OQL has no verified spelling for a negated OR alternative.:
+    - NOT banner.lk:MariaDB
+    The complete OQL Boolean expression cannot be preserved.:
+    - ((banner.lk:-cluster AND banner.lk:caching_sha2_password AND NOT banner.lk:MariaDB AND NOT banner.lk:Percona) OR (banner.lk:-cluster
+      AND banner.lk:mysql_native_password AND NOT banner.lk:MariaDB AND NOT banner.lk:Percona))
+nuclei:
+  artifact: null
+  warnings:
+    No verified Nuclei response matcher for banner. The branch requiring this predicate was omitted.:
+    - banner.lk:-cluster
+    - banner.lk:caching_sha2_password
+    - NOT banner.lk:MariaDB
+    - NOT banner.lk:Percona
+    - banner.lk:mysql_native_password

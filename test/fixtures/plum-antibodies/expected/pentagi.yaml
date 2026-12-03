@@ -1,0 +1,100 @@
+shodan:
+  artifact: http.title:"PentAGI" OR ssl.cert.issuer.cn:"PentAGI CA"
+  warnings:
+    No verified Shodan filter for http_favicon_sha256. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_sha256:2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366
+    Shodan searches field text as a phrase. Plum contains matching can give different results.:
+    - http_title.lk:"PentAGI"
+    Shodan searches field text as a phrase. Plum exact matching can give different results.:
+    - x509_issuer_cn:"PentAGI CA"
+    No verified Shodan filter for x509_san. The branch requiring this predicate cannot be emitted.:
+    - x509_san:pentagi.local
+    No verified Shodan filter for http_favicon_md5. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_md5:c7bf380529c43568d4bcad5e52c90c32
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_favicon_sha256:2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366 OR http_title.lk:"PentAGI" OR
+      x509_issuer_cn:"PentAGI CA" OR x509_san:pentagi.local OR http_favicon_md5:c7bf380529c43568d4bcad5e52c90c32)
+censys:
+  artifact: (host.services.endpoints.http.favicons.hash_sha256="2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366")
+    or (host.services.endpoints.http.html_title=~"(?i)PentAGI") or (host.services.cert.parsed.issuer.common_name=~"(?i)^PentAGI
+    CA$") or (host.services.endpoints.http.favicons.hash_md5="c7bf380529c43568d4bcad5e52c90c32")
+  warnings:
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_sha256:2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366
+    - http_favicon_md5:c7bf380529c43568d4bcad5e52c90c32
+    The parsed HTML title needs advanced regex access and can omit Plum's redirect text.:
+    - http_title.lk:"PentAGI"
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - x509_issuer_cn:"PentAGI CA"
+    No verified Censys mapping for x509_san. The branch requiring this predicate was omitted.:
+    - x509_san:pentagi.local
+modat:
+  artifact: http.favicon.sha256=2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366 or http.title ~ "PentAGI"
+    or tls.issuer.common_name = "PentAGI CA"
+  warnings:
+    Magnify indexes the parsed title. Plum can append redirect text.:
+    - http_title.lk:"PentAGI"
+    No verified service-level MQL mapping for x509_san. The branch requiring this predicate was omitted.:
+    - x509_san:pentagi.local
+    No verified service-level MQL mapping for http_favicon_md5. The branch requiring this predicate was omitted.:
+    - http_favicon_md5:c7bf380529c43568d4bcad5e52c90c32
+onyphe:
+  artifact: category:ctiscan ?favicon.data.sha256:2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366 -orwildcard:html.title.raw,"*PentAGI*"
+    ?cert.issuer.cn:"PentAGI CA" ?cert.subject.an:pentagi.local ?favicon.data.md5:c7bf380529c43568d4bcad5e52c90c32
+  warnings:
+    The parsed HTML title can differ from Plum's annotated title.:
+    - http_title.lk:"PentAGI"
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - http_title.lk:"PentAGI"
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_favicon_sha256:2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_favicon_sha256:2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366
+nuclei:
+  artifact:
+    id: plum-87944b01-fead-58e6-9bb1-d5f2c4255a96-e287a52ec09b
+    info:
+      name: plum-87944b01-fead-58e6-9bb1-d5f2c4255a96-e287a52ec09b
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: xpath
+        part: body
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)PentAGI')]
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && sha256(body) == '2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == 'c7bf380529c43568d4bcad5e52c90c32'
+    ssl:
+    - address: '{{Host}}:{{Port}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: issuer_cn
+        regex:
+        - (?i)^\s*PentAGI CA\s*$
+  warnings:
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_sha256:2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366
+    - http_favicon_md5:c7bf380529c43568d4bcad5e52c90c32
+    The HTML title can omit redirect annotations recorded by Plum.:
+    - http_title.lk:"PentAGI"
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_title.lk:"PentAGI"
+    The input port and SNI may select a different leaf certificate than Plum observed.:
+    - x509_issuer_cn:"PentAGI CA"
+    No verified Nuclei response matcher for x509_san. The branch requiring this predicate was omitted.:
+    - x509_san:pentagi.local

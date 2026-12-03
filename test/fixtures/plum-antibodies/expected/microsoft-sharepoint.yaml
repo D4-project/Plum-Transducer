@@ -1,0 +1,36 @@
+shodan:
+  artifact: '"microsoftsharepointteamservices:"'
+  warnings:
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:microsoftsharepointteamservices
+censys:
+  artifact: host.services.endpoints.http.headers:(key=~"(?i)^microsoftsharepointteamservices$")
+  warnings:
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_header:microsoftsharepointteamservices
+modat:
+  artifact: 'http.headers: (key = "microsoftsharepointteamservices")'
+  warnings: {}
+onyphe:
+  artifact: category:datascan app.http.header.name:microsoftsharepointteamservices
+  warnings: {}
+nuclei:
+  artifact:
+    id: plum-d0cde2f5-34d8-5787-b343-6caff2195cbe-562ad061520f
+    info:
+      name: plum-d0cde2f5-34d8-5787-b343-6caff2195cbe-562ad061520f
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^microsoftsharepointteamservices:'
+  warnings:
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_header:microsoftsharepointteamservices

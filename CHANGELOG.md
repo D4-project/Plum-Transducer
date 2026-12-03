@@ -4,6 +4,9 @@
 
 ### Added
 
+- Added 83 frozen Plum-Antibodies rules covering all 21 fields and 139
+  predicate forms in the pinned corpus, with offline regression checks for
+  all five conversion targets.
 - Documented equivalent, approximate and untranslatable results with three
   upstream rules. Added an installed-package check for the Python API and
   both CLI commands. Source distributions include the test fixtures and

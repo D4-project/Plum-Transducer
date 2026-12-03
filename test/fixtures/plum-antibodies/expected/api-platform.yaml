@@ -1,0 +1,55 @@
+shodan:
+  artifact: 'http.title:"API Platform" "link: docs.jsonld"'
+  warnings:
+    Shodan searches field text as a phrase. Plum contains matching can give different results.:
+    - http_title.lk:"API Platform"
+    Shodan searches banner text as a phrase. Plum contains matching can give different results.:
+    - http_headval:link.lk:"docs.jsonld"
+censys:
+  artifact: host.services.endpoints:(http.html_title=~"(?i)API Platform" and http.headers:(key=~"(?i)^link$" and value=~"(?i)docs\\.jsonld"))
+  warnings:
+    The parsed HTML title needs advanced regex access and can omit Plum's redirect text.:
+    - http_title.lk:"API Platform"
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_headval:link.lk:"docs.jsonld"
+modat:
+  artifact: 'http.title ~ "API Platform" and http.headers: (key = "link" and value ~ "docs.jsonld")'
+  warnings:
+    Magnify indexes the parsed title. Plum can append redirect text.:
+    - http_title.lk:"API Platform"
+onyphe:
+  artifact: null
+  warnings:
+    The parsed HTML title can differ from Plum's annotated title.:
+    - http_title.lk:"API Platform"
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - http_title.lk:"API Platform"
+    No verified same-entry OQL header-value filter in ctiscan. The branch requiring this predicate was omitted.:
+    - http_headval:link.lk:"docs.jsonld"
+nuclei:
+  artifact:
+    id: plum-d42b3751-2358-4bc8-b9f6-c9bebaa71ba4-6efcde6ff82f
+    info:
+      name: plum-d42b3751-2358-4bc8-b9f6-c9bebaa71ba4-6efcde6ff82f
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: and
+      matchers:
+      - type: xpath
+        part: body
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)API Platform')]
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^link:[ \t]*[^\r\n]*docs\.jsonld
+  warnings:
+    The HTML title can omit redirect annotations recorded by Plum.:
+    - http_title.lk:"API Platform"
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_title.lk:"API Platform"
+    - http_headval:link.lk:"docs.jsonld"

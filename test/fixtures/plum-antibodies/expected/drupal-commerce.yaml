@@ -1,0 +1,36 @@
+shodan:
+  artifact: '"x-commerce-core:"'
+  warnings:
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:x-commerce-core
+censys:
+  artifact: host.services.endpoints.http.headers:(key=~"(?i)^x-commerce-core$")
+  warnings:
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_header:x-commerce-core
+modat:
+  artifact: 'http.headers: (key = "x-commerce-core")'
+  warnings: {}
+onyphe:
+  artifact: category:datascan app.http.header.name:x-commerce-core
+  warnings: {}
+nuclei:
+  artifact:
+    id: plum-eb84cffd-4ea9-466f-9677-72e851dc7b8d-0d6bbf7737d1
+    info:
+      name: plum-eb84cffd-4ea9-466f-9677-72e851dc7b8d-0d6bbf7737d1
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-commerce-core:'
+  warnings:
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_header:x-commerce-core

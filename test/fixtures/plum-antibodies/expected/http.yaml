@@ -1,0 +1,116 @@
+shodan:
+  artifact: '"HTTP/1.1" OR "HTTP/1.0" OR "http/0.9" OR "<!doctype" OR "<html" OR "<meta http-equiv" OR "<title" OR "cache-control:"
+    OR "content-type:"'
+  warnings:
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - banner.bg:HTTP/1.1
+    - banner.bg:HTTP/1.0
+    - banner.bg:http/0.9
+    - banner.bg:<!doctype
+    - banner.bg:<html
+    - banner.bg:"<meta http-equiv"
+    - banner.bg:<title
+    No verified Shodan quoting for this literal. The branch requiring this predicate cannot be emitted.:
+    - "banner.bg:\"\uFEFF<!doctype html\""
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:cache-control
+    - http_header:content-type
+    No verified Shodan filter for service. The branch requiring this predicate cannot be emitted.:
+    - service:http
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - "(banner.bg:HTTP/1.1 OR banner.bg:HTTP/1.0 OR banner.bg:http/0.9 OR banner.bg:<!doctype OR banner.bg:<html OR banner.bg:\"\
+      <meta http-equiv\" OR banner.bg:\"\uFEFF<!doctype html\" OR banner.bg:<title OR http_header:cache-control OR http_header:content-type\
+      \ OR service:http)"
+censys:
+  artifact: (host.services.banner=~"(?i)^HTTP/1\\.1") or (host.services.banner=~"(?i)^HTTP/1\\.0") or (host.services.banner=~"(?i)^http/0\\.9")
+    or (host.services.banner=~"(?i)^<!doctype") or (host.services.banner=~"(?i)^<html") or (host.services.banner=~"(?i)^<meta
+    http-equiv") or (host.services.banner=~"(?i)^<title") or (host.services.endpoints.http.headers:(key=~"(?i)^cache-control$"))
+    or (host.services.endpoints.http.headers:(key=~"(?i)^content-type$")) or (host.services.protocol="HTTP")
+  warnings:
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - banner.bg:HTTP/1.1
+    - banner.bg:HTTP/1.0
+    - banner.bg:http/0.9
+    - banner.bg:<!doctype
+    - banner.bg:<html
+    - banner.bg:"<meta http-equiv"
+    - banner.bg:<title
+    Control characters cannot be rendered as a single query line. The branch requiring this predicate was omitted.:
+    - "banner.bg:\"\uFEFF<!doctype html\""
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_header:cache-control
+    - http_header:content-type
+    Protocol classification depends on each scanner's observations.:
+    - service:http
+modat:
+  artifact: 'banner ~ "HTTP/1.1" or banner ~ "HTTP/1.0" or banner ~ "http/0.9" or banner ~ "<!doctype" or banner ~ "<html"
+    or banner ~ "<meta http-equiv" or banner ~ "<title" or http.headers: (key = "cache-control") or http.headers: (key = "content-type")
+    or protocol=http'
+  warnings:
+    MQL banner substring matching can also match elsewhere in the banner.:
+    - banner.bg:HTTP/1.1
+    - banner.bg:HTTP/1.0
+    - banner.bg:http/0.9
+    - banner.bg:<!doctype
+    - banner.bg:<html
+    - banner.bg:"<meta http-equiv"
+    - banner.bg:<title
+    Control characters cannot be rendered as a single query line. The branch requiring this predicate was omitted.:
+    - "banner.bg:\"\uFEFF<!doctype html\""
+    Protocol classification and access to the protocol filter depend on Magnify.:
+    - service:http
+onyphe:
+  artifact: category:datascan ?data:HTTP/1.1 ?data:HTTP/1.0 ?data:http/0.9 ?data:"<!doctype" ?data:"<html" ?data:"<meta http-equiv"
+    ?data:"<title" ?app.http.header.name:cache-control ?app.http.header.name:content-type ?protocol:http
+  warnings:
+    ONYPHE searches analyzed words. Literal boundaries may differ from Plum.:
+    - banner.bg:HTTP/1.1
+    - banner.bg:HTTP/1.0
+    - banner.bg:http/0.9
+    - banner.bg:<!doctype
+    - banner.bg:<html
+    - banner.bg:"<meta http-equiv"
+    - banner.bg:<title
+    Control characters cannot be rendered as a single query line. The branch requiring this predicate was omitted.:
+    - "banner.bg:\"\uFEFF<!doctype html\""
+    Protocol classification depends on the collector's vocabulary.:
+    - service:http
+    OQL OR requires Lion Views or an eligible subscription.:
+    - banner.bg:HTTP/1.1
+nuclei:
+  artifact:
+    id: plum-4e361f33-8d21-54b7-aa92-6002bebf579e-61c9bd46516a
+    info:
+      name: plum-4e361f33-8d21-54b7-aa92-6002bebf579e-61c9bd46516a
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^cache-control:'
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^content-type:'
+  warnings:
+    No verified Nuclei response matcher for banner. The branch requiring this predicate was omitted.:
+    - banner.bg:HTTP/1.1
+    - banner.bg:HTTP/1.0
+    - banner.bg:http/0.9
+    - banner.bg:<!doctype
+    - banner.bg:<html
+    - banner.bg:"<meta http-equiv"
+    - banner.bg:<title
+    Control characters cannot be rendered as a single query line. The branch requiring this predicate was omitted.:
+    - "banner.bg:\"\uFEFF<!doctype html\""
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_header:cache-control
+    - http_header:content-type
+    No verified Nuclei response matcher for service. The branch requiring this predicate was omitted.:
+    - service:http

@@ -1,0 +1,12 @@
+name: plex-server
+description: Detect Plex Media Server
+uuid: 362d38e3-75d3-5a53-9e80-6a831963f8fa
+query: http_favicon_mmhash:-895890586 OR http_header:x-plex-protocol
+tags:
+- proto:http
+- product:plex-server
+- vendor:plex
+references:
+- https://developer.plex.tv/
+- https://github.com/urbanadventurer/WhatWeb/blob/d279d93042d034f3fd29d5a893d44ccc0595d3f8/plugins/plex-media-server.rb
+version: 20261202T145501Z

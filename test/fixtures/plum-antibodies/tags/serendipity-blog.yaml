@@ -1,0 +1,13 @@
+name: serendipity-blog
+description: Detect Serendipity Blog System
+uuid: 14420912-26c3-49cf-9e3e-abf544962c4a
+query: http_cookiename.bg:s9y_ OR http_headval:x-blog:Serendipity
+tags:
+- type:cms
+- lang:php
+- proto:http
+- product:serendipity-blog-system
+references:
+- https://docs.s9y.org/docs/users/getting-started/fresh-installation.html
+- https://github.com/urbanadventurer/WhatWeb/blob/d279d93042d034f3fd29d5a893d44ccc0595d3f8/plugins/serendipity.rb
+version: 20261202T145501Z

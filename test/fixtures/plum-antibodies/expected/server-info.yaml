@@ -1,0 +1,25 @@
+shodan:
+  artifact: null
+  warnings:
+    No verified Shodan filter for nse.body. The branch requiring this predicate cannot be emitted.:
+    - nse.body:http-apache-server-status.lk:"_plum_tag_:vuln:server-info"
+censys:
+  artifact: null
+  warnings:
+    No verified Censys mapping for nse.body. The branch requiring this predicate was omitted.:
+    - nse.body:http-apache-server-status.lk:"_plum_tag_:vuln:server-info"
+modat:
+  artifact: null
+  warnings:
+    No verified service-level MQL mapping for nse.body. The branch requiring this predicate was omitted.:
+    - nse.body:http-apache-server-status.lk:"_plum_tag_:vuln:server-info"
+onyphe:
+  artifact: null
+  warnings:
+    No verified datascan filter for nse.body. The branch requiring this predicate was omitted.:
+    - nse.body:http-apache-server-status.lk:"_plum_tag_:vuln:server-info"
+nuclei:
+  artifact: null
+  warnings:
+    No verified Nuclei response matcher for nse.body. The branch requiring this predicate was omitted.:
+    - nse.body:http-apache-server-status.lk:"_plum_tag_:vuln:server-info"

@@ -1,0 +1,73 @@
+shodan:
+  artifact: 'http.favicon.hash:1772087922 OR "x-powered-by: asp.net" OR "x-aspnet-version:" OR "x-aspnetmvc-version:"'
+  warnings:
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - http_headval:x-powered-by.bg:asp.net
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:x-aspnet-version
+    - http_header:x-aspnetmvc-version
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_favicon_mmhash:1772087922 OR http_headval:x-powered-by.bg:asp.net OR http_header:x-aspnet-version OR http_header:x-aspnetmvc-version)
+censys:
+  artifact: (host.services.endpoints.http.favicons.hash_shodan=1772087922) or (host.services.endpoints.http.headers:(key=~"(?i)^x-powered-by$"
+    and value=~"(?i)^asp\\.net")) or (host.services.endpoints.http.headers:(key=~"(?i)^x-aspnet-version$")) or (host.services.endpoints.http.headers:(key=~"(?i)^x-aspnetmvc-version$"))
+  warnings:
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_mmhash:1772087922
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_headval:x-powered-by.bg:asp.net
+    - http_header:x-aspnet-version
+    - http_header:x-aspnetmvc-version
+modat:
+  artifact: 'http.favicon.mmh3=1772087922 or http.headers: (key = "x-powered-by" and value =~ "^asp\.net") or http.headers:
+    (key = "x-aspnet-version") or http.headers: (key = "x-aspnetmvc-version")'
+  warnings:
+    Prefix matching uses the Magnify regex entitlement.:
+    - http_headval:x-powered-by.bg:asp.net
+onyphe:
+  artifact: category:datascan ?app.favicon.imagemmh3:1772087922 ?app.http.header.name:x-aspnet-version ?app.http.header.name:x-aspnetmvc-version
+  warnings:
+    No verified same-entry OQL header-value filter in datascan. The branch requiring this predicate was omitted.:
+    - http_headval:x-powered-by.bg:asp.net
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_favicon_mmhash:1772087922
+nuclei:
+  artifact:
+    id: plum-0bb123af-e12b-56fe-ad64-67f6bfd8d3f5-13ac222f5731
+    info:
+      name: plum-0bb123af-e12b-56fe-ad64-67f6bfd8d3f5-13ac222f5731
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^x-powered-by:[ \t]*asp\.net
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-aspnet-version:'
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-aspnetmvc-version:'
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '1772087922'
+  warnings:
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_mmhash:1772087922
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_headval:x-powered-by.bg:asp.net
+    - http_header:x-aspnet-version
+    - http_header:x-aspnetmvc-version

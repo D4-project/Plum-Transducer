@@ -1,0 +1,47 @@
+shodan:
+  artifact: '"rdp|server|"'
+  warnings:
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - banner.bg:"rdp|server|"
+    No verified Shodan filter for service. The branch requiring this predicate cannot be emitted.:
+    - service:rdp
+    No verified Shodan filter for nse.body. The branch requiring this predicate cannot be emitted.:
+    - 'nse.body:rdp.lk:"tag: _plum_tag_:proto:rdp"'
+censys:
+  artifact: (host.services.banner=~"(?i)^rdp\\|server\\|") or (host.services.protocol="RDP")
+  warnings:
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - banner.bg:"rdp|server|"
+    Protocol classification depends on each scanner's observations.:
+    - service:rdp
+    No verified Censys mapping for nse.body. The branch requiring this predicate was omitted.:
+    - 'nse.body:rdp.lk:"tag: _plum_tag_:proto:rdp"'
+modat:
+  artifact: banner ~ "rdp|server|" or protocol=rdp
+  warnings:
+    MQL banner substring matching can also match elsewhere in the banner.:
+    - banner.bg:"rdp|server|"
+    Protocol classification and access to the protocol filter depend on Magnify.:
+    - service:rdp
+    No verified service-level MQL mapping for nse.body. The branch requiring this predicate was omitted.:
+    - 'nse.body:rdp.lk:"tag: _plum_tag_:proto:rdp"'
+onyphe:
+  artifact: category:datascan ?data:"rdp|server|" ?protocol:rdp
+  warnings:
+    ONYPHE searches analyzed words. Literal boundaries may differ from Plum.:
+    - banner.bg:"rdp|server|"
+    Protocol classification depends on the collector's vocabulary.:
+    - service:rdp
+    No verified datascan filter for nse.body. The branch requiring this predicate was omitted.:
+    - 'nse.body:rdp.lk:"tag: _plum_tag_:proto:rdp"'
+    OQL OR requires Lion Views or an eligible subscription.:
+    - banner.bg:"rdp|server|"
+nuclei:
+  artifact: null
+  warnings:
+    No verified Nuclei response matcher for banner. The branch requiring this predicate was omitted.:
+    - banner.bg:"rdp|server|"
+    No verified Nuclei response matcher for service. The branch requiring this predicate was omitted.:
+    - service:rdp
+    No verified Nuclei response matcher for nse.body. The branch requiring this predicate was omitted.:
+    - 'nse.body:rdp.lk:"tag: _plum_tag_:proto:rdp"'

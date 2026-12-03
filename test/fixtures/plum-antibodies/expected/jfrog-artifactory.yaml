@@ -1,0 +1,87 @@
+shodan:
+  artifact: '"Server: Artifactory/" OR "x-artifactory-id:" OR "x-artifactory-node-id:" OR "x-jfrog-version: Artifactory/"
+    OR "content-type: application/vnd.org.jfrog.artifactory"'
+  warnings:
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - http_server.bg:Artifactory/
+    - http_headval:x-jfrog-version.bg:Artifactory/
+    - http_headval:content-type.bg:application/vnd.org.jfrog.artifactory
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:x-artifactory-id
+    - http_header:x-artifactory-node-id
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_server.bg:Artifactory/ OR http_header:x-artifactory-id OR http_header:x-artifactory-node-id OR http_headval:x-jfrog-version.bg:Artifactory/
+      OR http_headval:content-type.bg:application/vnd.org.jfrog.artifactory)
+censys:
+  artifact: (host.services.endpoints.http.headers:(key=~"(?i)^Server$" and value=~"(?i)^Artifactory/")) or (host.services.endpoints.http.headers:(key=~"(?i)^x-artifactory-id$"))
+    or (host.services.endpoints.http.headers:(key=~"(?i)^x-artifactory-node-id$")) or (host.services.endpoints.http.headers:(key=~"(?i)^x-jfrog-version$"
+    and value=~"(?i)^Artifactory/")) or (host.services.endpoints.http.headers:(key=~"(?i)^content-type$" and value=~"(?i)^application/vnd\\.org\\.jfrog\\.artifactory"))
+  warnings:
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_server.bg:Artifactory/
+    - http_header:x-artifactory-id
+    - http_header:x-artifactory-node-id
+    - http_headval:x-jfrog-version.bg:Artifactory/
+    - http_headval:content-type.bg:application/vnd.org.jfrog.artifactory
+modat:
+  artifact: 'http.headers: (key = "Server" and value =~ "^Artifactory/") or http.headers: (key = "x-artifactory-id") or http.headers:
+    (key = "x-artifactory-node-id") or http.headers: (key = "x-jfrog-version" and value =~ "^Artifactory/") or http.headers:
+    (key = "content-type" and value =~ "^application/vnd\.org\.jfrog\.artifactory")'
+  warnings:
+    Prefix matching uses the Magnify regex entitlement.:
+    - http_server.bg:Artifactory/
+    - http_headval:x-jfrog-version.bg:Artifactory/
+    - http_headval:content-type.bg:application/vnd.org.jfrog.artifactory
+onyphe:
+  artifact: category:ctiscan -wildcard:http.header.server,"Artifactory/*"
+  warnings:
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - http_server.bg:Artifactory/
+    No verified ctiscan filter for http_header. The branch requiring this predicate was omitted.:
+    - http_header:x-artifactory-id
+    - http_header:x-artifactory-node-id
+    No verified same-entry OQL header-value filter in ctiscan. The branch requiring this predicate was omitted.:
+    - http_headval:x-jfrog-version.bg:Artifactory/
+    - http_headval:content-type.bg:application/vnd.org.jfrog.artifactory
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_server.bg:Artifactory/
+nuclei:
+  artifact:
+    id: plum-ba3583f9-e772-5251-9054-f80036602ee0-9bf4b21ff817
+    info:
+      name: plum-ba3583f9-e772-5251-9054-f80036602ee0-9bf4b21ff817
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^Server:[ \t]*Artifactory/
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-artifactory-id:'
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-artifactory-node-id:'
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^x-jfrog-version:[ \t]*Artifactory/
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^content-type:[ \t]*application/vnd\.org\.jfrog\.artifactory
+  warnings:
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_server.bg:Artifactory/
+    - http_header:x-artifactory-id
+    - http_header:x-artifactory-node-id
+    - http_headval:x-jfrog-version.bg:Artifactory/
+    - http_headval:content-type.bg:application/vnd.org.jfrog.artifactory

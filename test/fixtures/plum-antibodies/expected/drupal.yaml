@@ -1,0 +1,136 @@
+shodan:
+  artifact: 'http.favicon.hash:-167656799 OR http.favicon.hash:1174841451 OR http.favicon.hash:1015329088 OR "x-generator:
+    drupal" OR "x-drupal-dynamic-cache:" OR "x-drupal-cache:"'
+  warnings:
+    No verified Shodan filter for http_favicon_md5. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_md5:a4819787db1dabe1a6b669d5d6df3bfd
+    - http_favicon_md5:b6341dfc213100c61db4fb8775878cec
+    - http_favicon_md5:e6a9dc66179d8c9f34288b16a02f987e
+    - http_favicon_md5:fe22dd2bb09daccf58256611ac491469
+    No verified Shodan filter for http_favicon_sha256. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_sha256:299a899d58416e84ead0d75af019bd1d6a7c12d931372e16b0d2fee5cfb74f7b
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - http_headval:x-generator.bg:drupal
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:x-drupal-dynamic-cache
+    - http_header:x-drupal-cache
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_favicon_mmhash:-167656799 OR http_favicon_mmhash:1174841451 OR http_favicon_md5:a4819787db1dabe1a6b669d5d6df3bfd
+      OR http_favicon_md5:b6341dfc213100c61db4fb8775878cec OR http_favicon_md5:e6a9dc66179d8c9f34288b16a02f987e OR http_favicon_mmhash:1015329088
+      OR http_favicon_md5:fe22dd2bb09daccf58256611ac491469 OR http_favicon_sha256:299a899d58416e84ead0d75af019bd1d6a7c12d931372e16b0d2fee5cfb74f7b
+      OR http_headval:x-generator.bg:drupal OR http_header:x-drupal-dynamic-cache OR http_header:x-drupal-cache)
+censys:
+  artifact: (host.services.endpoints.http.favicons.hash_shodan=-167656799) or (host.services.endpoints.http.favicons.hash_shodan=1174841451)
+    or (host.services.endpoints.http.favicons.hash_md5="a4819787db1dabe1a6b669d5d6df3bfd") or (host.services.endpoints.http.favicons.hash_md5="b6341dfc213100c61db4fb8775878cec")
+    or (host.services.endpoints.http.favicons.hash_md5="e6a9dc66179d8c9f34288b16a02f987e") or (host.services.endpoints.http.favicons.hash_shodan=1015329088)
+    or (host.services.endpoints.http.favicons.hash_md5="fe22dd2bb09daccf58256611ac491469") or (host.services.endpoints.http.favicons.hash_sha256="299a899d58416e84ead0d75af019bd1d6a7c12d931372e16b0d2fee5cfb74f7b")
+    or (host.services.endpoints.http.headers:(key=~"(?i)^x-generator$" and value=~"(?i)^drupal")) or (host.services.endpoints.http.headers:(key=~"(?i)^x-drupal-dynamic-cache$"))
+    or (host.services.endpoints.http.headers:(key=~"(?i)^x-drupal-cache$"))
+  warnings:
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_mmhash:-167656799
+    - http_favicon_mmhash:1174841451
+    - http_favicon_md5:a4819787db1dabe1a6b669d5d6df3bfd
+    - http_favicon_md5:b6341dfc213100c61db4fb8775878cec
+    - http_favicon_md5:e6a9dc66179d8c9f34288b16a02f987e
+    - http_favicon_mmhash:1015329088
+    - http_favicon_md5:fe22dd2bb09daccf58256611ac491469
+    - http_favicon_sha256:299a899d58416e84ead0d75af019bd1d6a7c12d931372e16b0d2fee5cfb74f7b
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_headval:x-generator.bg:drupal
+    - http_header:x-drupal-dynamic-cache
+    - http_header:x-drupal-cache
+modat:
+  artifact: 'http.favicon.mmh3=-167656799 or http.favicon.mmh3=1174841451 or http.favicon.mmh3=1015329088 or http.favicon.sha256=299a899d58416e84ead0d75af019bd1d6a7c12d931372e16b0d2fee5cfb74f7b
+    or http.headers: (key = "x-generator" and value =~ "^drupal") or http.headers: (key = "x-drupal-dynamic-cache") or http.headers:
+    (key = "x-drupal-cache")'
+  warnings:
+    No verified service-level MQL mapping for http_favicon_md5. The branch requiring this predicate was omitted.:
+    - http_favicon_md5:a4819787db1dabe1a6b669d5d6df3bfd
+    - http_favicon_md5:b6341dfc213100c61db4fb8775878cec
+    - http_favicon_md5:e6a9dc66179d8c9f34288b16a02f987e
+    - http_favicon_md5:fe22dd2bb09daccf58256611ac491469
+    Prefix matching uses the Magnify regex entitlement.:
+    - http_headval:x-generator.bg:drupal
+onyphe:
+  artifact: category:ctiscan ?favicon.data.mmh3:-167656799 ?favicon.data.mmh3:1174841451 ?favicon.data.md5:a4819787db1dabe1a6b669d5d6df3bfd
+    ?favicon.data.md5:b6341dfc213100c61db4fb8775878cec ?favicon.data.md5:e6a9dc66179d8c9f34288b16a02f987e ?favicon.data.mmh3:1015329088
+    ?favicon.data.md5:fe22dd2bb09daccf58256611ac491469 ?favicon.data.sha256:299a899d58416e84ead0d75af019bd1d6a7c12d931372e16b0d2fee5cfb74f7b
+  warnings:
+    No verified same-entry OQL header-value filter in ctiscan. The branch requiring this predicate was omitted.:
+    - http_headval:x-generator.bg:drupal
+    No verified ctiscan filter for http_header. The branch requiring this predicate was omitted.:
+    - http_header:x-drupal-dynamic-cache
+    - http_header:x-drupal-cache
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_favicon_mmhash:-167656799
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_favicon_mmhash:-167656799
+nuclei:
+  artifact:
+    id: plum-85483dc3-fd56-5443-9ca9-e4388dff6152-cee9940afdef
+    info:
+      name: plum-85483dc3-fd56-5443-9ca9-e4388dff6152-cee9940afdef
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^x-generator:[ \t]*drupal
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-drupal-dynamic-cache:'
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-drupal-cache:'
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '-167656799'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '1174841451'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == 'a4819787db1dabe1a6b669d5d6df3bfd'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == 'b6341dfc213100c61db4fb8775878cec'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == 'e6a9dc66179d8c9f34288b16a02f987e'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '1015329088'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == 'fe22dd2bb09daccf58256611ac491469'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && sha256(body) == '299a899d58416e84ead0d75af019bd1d6a7c12d931372e16b0d2fee5cfb74f7b'
+  warnings:
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_mmhash:-167656799
+    - http_favicon_mmhash:1174841451
+    - http_favicon_md5:a4819787db1dabe1a6b669d5d6df3bfd
+    - http_favicon_md5:b6341dfc213100c61db4fb8775878cec
+    - http_favicon_md5:e6a9dc66179d8c9f34288b16a02f987e
+    - http_favicon_mmhash:1015329088
+    - http_favicon_md5:fe22dd2bb09daccf58256611ac491469
+    - http_favicon_sha256:299a899d58416e84ead0d75af019bd1d6a7c12d931372e16b0d2fee5cfb74f7b
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_headval:x-generator.bg:drupal
+    - http_header:x-drupal-dynamic-cache
+    - http_header:x-drupal-cache

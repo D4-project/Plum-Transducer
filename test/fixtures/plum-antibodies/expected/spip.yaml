@@ -1,0 +1,51 @@
+shodan:
+  artifact: '"x-spip-cache:" OR "composed-by: SPIP"'
+  warnings:
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:x-spip-cache
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - http_headval:composed-by.bg:"SPIP"
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_header:x-spip-cache OR http_headval:composed-by.bg:"SPIP")
+censys:
+  artifact: (host.services.endpoints.http.headers:(key=~"(?i)^x-spip-cache$")) or (host.services.endpoints.http.headers:(key=~"(?i)^composed-by$"
+    and value=~"(?i)^SPIP"))
+  warnings:
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_header:x-spip-cache
+    - http_headval:composed-by.bg:"SPIP"
+modat:
+  artifact: 'http.headers: (key = "x-spip-cache") or http.headers: (key = "composed-by" and value =~ "^SPIP")'
+  warnings:
+    Prefix matching uses the Magnify regex entitlement.:
+    - http_headval:composed-by.bg:"SPIP"
+onyphe:
+  artifact: category:datascan app.http.header.name:x-spip-cache
+  warnings:
+    No verified same-entry OQL header-value filter in datascan. The branch requiring this predicate was omitted.:
+    - http_headval:composed-by.bg:"SPIP"
+nuclei:
+  artifact:
+    id: plum-22d0e23f-1dfd-414d-a45b-4a14c92c1dae-6c8ae4e02170
+    info:
+      name: plum-22d0e23f-1dfd-414d-a45b-4a14c92c1dae-6c8ae4e02170
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-spip-cache:'
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^composed-by:[ \t]*SPIP
+  warnings:
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_header:x-spip-cache
+    - http_headval:composed-by.bg:"SPIP"

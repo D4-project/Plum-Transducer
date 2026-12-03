@@ -1,0 +1,99 @@
+shodan:
+  artifact: 'http.favicon.hash:1627330242 OR http.favicon.hash:-1950415971 OR http.favicon.hash:366524387 OR "x-content-encoded-by:
+    joomla" OR http.title:"Joomla: unsupported PHP version"'
+  warnings:
+    No verified Shodan filter for http_favicon_md5. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_md5:63B982EDDD64D44233BAA25066DB6BC1
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - http_headval:x-content-encoded-by.bg:joomla
+    Shodan searches field text as a phrase. Plum exact matching can give different results.:
+    - 'http_title:"Joomla: unsupported PHP version"'
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - '(http_favicon_mmhash:1627330242 OR http_favicon_mmhash:-1950415971 OR http_favicon_mmhash:366524387 OR http_favicon_md5:63B982EDDD64D44233BAA25066DB6BC1
+      OR http_headval:x-content-encoded-by.bg:joomla OR http_title:"Joomla: unsupported PHP version")'
+censys:
+  artifact: '(host.services.endpoints.http.favicons.hash_shodan=1627330242) or (host.services.endpoints.http.favicons.hash_shodan=-1950415971)
+    or (host.services.endpoints.http.favicons.hash_shodan=366524387) or (host.services.endpoints.http.favicons.hash_md5="63b982eddd64d44233baa25066db6bc1")
+    or (host.services.endpoints.http.headers:(key=~"(?i)^x-content-encoded-by$" and value=~"(?i)^joomla")) or (host.services.endpoints.http.html_title=~"(?i)^Joomla:
+    unsupported PHP version$")'
+  warnings:
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_mmhash:1627330242
+    - http_favicon_mmhash:-1950415971
+    - http_favicon_mmhash:366524387
+    - http_favicon_md5:63B982EDDD64D44233BAA25066DB6BC1
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_headval:x-content-encoded-by.bg:joomla
+    The parsed HTML title needs advanced regex access and can omit Plum's redirect text.:
+    - 'http_title:"Joomla: unsupported PHP version"'
+modat:
+  artifact: 'http.favicon.mmh3=1627330242 or http.favicon.mmh3=-1950415971 or http.favicon.mmh3=366524387 or http.headers:
+    (key = "x-content-encoded-by" and value =~ "^joomla") or http.title = "Joomla: unsupported PHP version"'
+  warnings:
+    No verified service-level MQL mapping for http_favicon_md5. The branch requiring this predicate was omitted.:
+    - http_favicon_md5:63B982EDDD64D44233BAA25066DB6BC1
+    Prefix matching uses the Magnify regex entitlement.:
+    - http_headval:x-content-encoded-by.bg:joomla
+    Magnify indexes the parsed title. Plum can append redirect text.:
+    - 'http_title:"Joomla: unsupported PHP version"'
+onyphe:
+  artifact: 'category:ctiscan ?favicon.data.mmh3:1627330242 ?favicon.data.mmh3:-1950415971 ?favicon.data.mmh3:366524387 ?favicon.data.md5:63b982eddd64d44233baa25066db6bc1
+    ?html.title.raw:"Joomla: unsupported PHP version"'
+  warnings:
+    No verified same-entry OQL header-value filter in ctiscan. The branch requiring this predicate was omitted.:
+    - http_headval:x-content-encoded-by.bg:joomla
+    The parsed HTML title can differ from Plum's annotated title.:
+    - 'http_title:"Joomla: unsupported PHP version"'
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_favicon_mmhash:1627330242
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_favicon_mmhash:1627330242
+nuclei:
+  artifact:
+    id: plum-67ac1463-0852-5175-81c5-050feb95ff6a-fff56d568bd1
+    info:
+      name: plum-67ac1463-0852-5175-81c5-050feb95ff6a-fff56d568bd1
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^x-content-encoded-by:[ \t]*joomla
+      - type: xpath
+        part: body
+        xpath:
+        - '/html/head/title[matches(string(.), ''(?i)^\s*Joomla: unsupported PHP version\s*$'')]'
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '1627330242'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '-1950415971'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '366524387'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == '63b982eddd64d44233baa25066db6bc1'
+  warnings:
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_mmhash:1627330242
+    - http_favicon_mmhash:-1950415971
+    - http_favicon_mmhash:366524387
+    - http_favicon_md5:63B982EDDD64D44233BAA25066DB6BC1
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_headval:x-content-encoded-by.bg:joomla
+    - 'http_title:"Joomla: unsupported PHP version"'
+    The HTML title can omit redirect annotations recorded by Plum.:
+    - 'http_title:"Joomla: unsupported PHP version"'

@@ -1,0 +1,92 @@
+shodan:
+  artifact: 'http.favicon.hash:396533629 OR "Server: openvpn-as" OR ssl.cert.issuer.cn:"openvpn web ca"'
+  warnings:
+    No verified Shodan filter for http_favicon_md5. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_md5:32a8c07c149098f52cda6c0d6b19fdce
+    No verified Shodan filter for http_favicon_sha256. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_sha256:b63c06fc9bee3e2135aedbb6f96b44c777b75a00ad8d3df8dcf572f9ab2bde75
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_server:openvpn-as
+    Shodan searches field text as a phrase. Plum contains matching can give different results.:
+    - x509_issuer_cn.lk:"openvpn web ca"
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_favicon_mmhash:396533629 OR http_favicon_md5:32a8c07c149098f52cda6c0d6b19fdce OR http_favicon_sha256:b63c06fc9bee3e2135aedbb6f96b44c777b75a00ad8d3df8dcf572f9ab2bde75
+      OR http_server:openvpn-as OR x509_issuer_cn.lk:"openvpn web ca")
+censys:
+  artifact: (host.services.endpoints.http.favicons.hash_shodan=396533629) or (host.services.endpoints.http.favicons.hash_md5="32a8c07c149098f52cda6c0d6b19fdce")
+    or (host.services.endpoints.http.favicons.hash_sha256="b63c06fc9bee3e2135aedbb6f96b44c777b75a00ad8d3df8dcf572f9ab2bde75")
+    or (host.services.endpoints.http.headers:(key=~"(?i)^Server$" and value=~"(?i)^openvpn-as$")) or (host.services.cert.parsed.issuer.common_name=~"(?i)openvpn
+    web ca")
+  warnings:
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_mmhash:396533629
+    - http_favicon_md5:32a8c07c149098f52cda6c0d6b19fdce
+    - http_favicon_sha256:b63c06fc9bee3e2135aedbb6f96b44c777b75a00ad8d3df8dcf572f9ab2bde75
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_server:openvpn-as
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - x509_issuer_cn.lk:"openvpn web ca"
+modat:
+  artifact: 'http.favicon.mmh3=396533629 or http.favicon.sha256=b63c06fc9bee3e2135aedbb6f96b44c777b75a00ad8d3df8dcf572f9ab2bde75
+    or http.headers: (key = "Server" and value = "openvpn-as") or tls.issuer.common_name ~ "openvpn web ca"'
+  warnings:
+    No verified service-level MQL mapping for http_favicon_md5. The branch requiring this predicate was omitted.:
+    - http_favicon_md5:32a8c07c149098f52cda6c0d6b19fdce
+onyphe:
+  artifact: category:ctiscan ?favicon.data.mmh3:396533629 ?favicon.data.md5:32a8c07c149098f52cda6c0d6b19fdce ?favicon.data.sha256:b63c06fc9bee3e2135aedbb6f96b44c777b75a00ad8d3df8dcf572f9ab2bde75
+    ?http.header.server:openvpn-as -orwildcard:cert.issuer.cn,"*openvpn web ca*"
+  warnings:
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - x509_issuer_cn.lk:"openvpn web ca"
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_favicon_mmhash:396533629
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_favicon_mmhash:396533629
+nuclei:
+  artifact:
+    id: plum-08e5bb81-62fc-5ea4-8c6d-1ed5c8cb9140-458a278c784b
+    info:
+      name: plum-08e5bb81-62fc-5ea4-8c6d-1ed5c8cb9140-458a278c784b
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^Server:[ \t]*openvpn-as[ \t]*\r?$
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '396533629'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == '32a8c07c149098f52cda6c0d6b19fdce'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && sha256(body) == 'b63c06fc9bee3e2135aedbb6f96b44c777b75a00ad8d3df8dcf572f9ab2bde75'
+    ssl:
+    - address: '{{Host}}:{{Port}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: issuer_cn
+        regex:
+        - (?i)openvpn web ca
+  warnings:
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_mmhash:396533629
+    - http_favicon_md5:32a8c07c149098f52cda6c0d6b19fdce
+    - http_favicon_sha256:b63c06fc9bee3e2135aedbb6f96b44c777b75a00ad8d3df8dcf572f9ab2bde75
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_server:openvpn-as
+    The input port and SNI may select a different leaf certificate than Plum observed.:
+    - x509_issuer_cn.lk:"openvpn web ca"

@@ -1,0 +1,14 @@
+name: bitrix-site-manager
+description: Detect Bitrix Site Manager
+uuid: 1866d600-0b64-56d2-9ff0-4664f28be32b
+query: http_headval:x-powered-cms.bg:"Bitrix Site Manager ("
+tags:
+- proto:http
+- product:bitrix-site-manager
+- vendor:bitrix
+- type:cms
+- lang:php
+references:
+- https://www.bitrix24.com/prices/self-hosted.php
+- https://github.com/urbanadventurer/WhatWeb/blob/d279d93042d034f3fd29d5a893d44ccc0595d3f8/plugins/bitrix-site-manager.rb
+version: 20261202T145501Z

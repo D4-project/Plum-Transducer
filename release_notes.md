@@ -17,3 +17,7 @@ with `nuclei -validate -t template.yaml`.
 
 The README compares CLI output, warnings and exit codes to the library results
 for the Redmine, Caddy and XOOPS rules.
+
+The regression suite now checks 83 frozen upstream rules against all five
+targets. It reports changes to generated artifacts and predicate-specific
+warnings. [Corpus inventory and test command](documentation/plum.md#frozen-regression-corpus)

@@ -1,0 +1,37 @@
+shodan:
+  artifact: '"+OK Hello there."'
+  warnings:
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - banner:"+OK Hello there."
+    No verified Shodan filter for service. The branch requiring this predicate cannot be emitted.:
+    - service:pop
+censys:
+  artifact: host.services.banner=~"(?i)^\\+OK Hello there\\.$"
+  warnings:
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - banner:"+OK Hello there."
+    No verified Censys mapping for service. The branch requiring this predicate was omitted.:
+    - service:pop
+modat:
+  artifact: banner ~ "+OK Hello there."
+  warnings:
+    MQL banner substring matching can also match elsewhere in the banner.:
+    - banner:"+OK Hello there."
+    No verified service-level MQL mapping for service. The branch requiring this predicate was omitted.:
+    - service:pop
+onyphe:
+  artifact: category:datascan ?data:"+OK Hello there." ?protocol:pop
+  warnings:
+    ONYPHE searches analyzed words. Literal boundaries may differ from Plum.:
+    - banner:"+OK Hello there."
+    Protocol classification depends on the collector's vocabulary.:
+    - service:pop
+    OQL OR requires Lion Views or an eligible subscription.:
+    - banner:"+OK Hello there."
+nuclei:
+  artifact: null
+  warnings:
+    No verified Nuclei response matcher for banner. The branch requiring this predicate was omitted.:
+    - banner:"+OK Hello there."
+    No verified Nuclei response matcher for service. The branch requiring this predicate was omitted.:
+    - service:pop

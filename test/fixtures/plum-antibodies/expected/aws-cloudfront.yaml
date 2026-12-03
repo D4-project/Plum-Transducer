@@ -1,0 +1,64 @@
+shodan:
+  artifact: '"Server: cloudfront" OR ("x-amz-cf-pop:" "x-amz-cf-id:")'
+  warnings:
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_server:cloudfront
+    - http_header:x-amz-cf-pop
+    - http_header:x-amz-cf-id
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_server:cloudfront OR (http_header:x-amz-cf-pop AND http_header:x-amz-cf-id))
+censys:
+  artifact: (host.services.endpoints.http.headers:(key=~"(?i)^Server$" and value=~"(?i)^cloudfront$")) or (host.services.endpoints:(http.headers:(key=~"(?i)^x-amz-cf-pop$")
+    and http.headers:(key=~"(?i)^x-amz-cf-id$")))
+  warnings:
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_server:cloudfront
+    - http_header:x-amz-cf-pop
+    - http_header:x-amz-cf-id
+modat:
+  artifact: 'http.headers: (key = "Server" and value = "cloudfront") or (http.headers: (key = "x-amz-cf-pop") and http.headers:
+    (key = "x-amz-cf-id"))'
+  warnings: {}
+onyphe:
+  artifact: category:ctiscan http.header.server:cloudfront
+  warnings:
+    No verified ctiscan filter for http_header. The branch requiring this predicate was omitted.:
+    - http_header:x-amz-cf-pop
+    - http_header:x-amz-cf-id
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_server:cloudfront
+nuclei:
+  artifact:
+    id: plum-4846b323-46f4-59c0-bbf4-f39a67c169d8-9a7826bd1cd4
+    info:
+      name: plum-4846b323-46f4-59c0-bbf4-f39a67c169d8-9a7826bd1cd4
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^Server:[ \t]*cloudfront[ \t]*\r?$
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: and
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-amz-cf-pop:'
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-amz-cf-id:'
+  warnings:
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_server:cloudfront
+    - http_header:x-amz-cf-pop
+    - http_header:x-amz-cf-id

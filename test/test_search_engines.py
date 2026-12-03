@@ -9,7 +9,9 @@ from plum_transducer import convert
 from plum_transducer.cli import main
 
 ENGINES = ("censys", "modat", "onyphe")
-FIXTURE = Path(__file__).parent / "fixtures" / "wordpress.yaml"
+FIXTURE = (
+    Path(__file__).parent / "fixtures" / "plum-antibodies" / "tags" / "wordpress.yaml"
+)
 
 
 def run_query(target, query):

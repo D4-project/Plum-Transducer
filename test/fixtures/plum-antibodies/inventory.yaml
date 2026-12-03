@@ -1,0 +1,262 @@
+upstream: https://github.com/D4-project/Plum-Antibodies
+revision: 5f350775236865a0a2f6eed107851947bfa56cf5
+upstream_rule_count: 1326
+fields:
+- banner
+- domain
+- host
+- http_cookiename
+- http_etag
+- http_favicon_md5
+- http_favicon_mmhash
+- http_favicon_path
+- http_favicon_sha256
+- http_header
+- http_headval
+- http_server
+- http_title
+- nse.body
+- port
+- service
+- x509_issuer
+- x509_issuer_cn
+- x509_san
+- x509_subject
+- x509_subject_cn
+selectors:
+- NOT banner.lk
+- banner
+- banner.begin
+- banner.bg
+- banner.lk
+- domain
+- host.bg
+- http_Server.lk
+- http_cookiename
+- http_cookiename.bg
+- http_cookiename.lk
+- http_etag.bg
+- http_favicon_md5
+- http_favicon_mmhash
+- http_favicon_path.bg
+- http_favicon_path.lk
+- http_favicon_sha256
+- http_header:cache-control
+- http_header:cf-cache-status
+- http_header:cf-ray
+- http_header:contao-cache
+- http_header:contao-merge-cache-control
+- http_header:contao-page-layout
+- http_header:content-type
+- http_header:dell-emc-token
+- http_header:fastly-debug-digest
+- http_header:fastly-debug-path
+- http_header:microsoftsharepointteamservices
+- http_header:redcap-random-text
+- http_header:teamcity-node-id
+- http_header:x-amz-cf-id
+- http_header:x-amz-cf-pop
+- http_header:x-apex-forward
+- http_header:x-apex-status-code
+- http_header:x-arequestid
+- http_header:x-artifactory-id
+- http_header:x-artifactory-node-id
+- http_header:x-aspnet-version
+- http_header:x-aspnetmvc-version
+- http_header:x-atg-version
+- http_header:x-cocoon-version
+- http_header:x-coder-build-version
+- http_header:x-commerce-core
+- http_header:x-confluence-cluster-node
+- http_header:x-confluence-request-time
+- http_header:x-debug-token
+- http_header:x-drupal-cache
+- http_header:x-drupal-dynamic-cache
+- http_header:x-foswikiaction
+- http_header:x-gerrit-trace
+- http_header:x-ghost-cache-status
+- http_header:x-iplb-instance
+- http_header:x-iplb-request-id
+- http_header:x-jenkins
+- http_header:x-jenkins-language
+- http_header:x-jenkins-session
+- http_header:x-jimdo-wid
+- http_header:x-kong-admin-latency
+- http_header:x-kong-client-latency
+- http_header:x-kong-proxy-latency
+- http_header:x-kong-request-id
+- http_header:x-kong-response-latency
+- http_header:x-kong-third-party-latency
+- http_header:x-kong-total-latency
+- http_header:x-kong-upstream-latency
+- http_header:x-kong-upstream-status
+- http_header:x-kubernetes-pf-flowschema-uid
+- http_header:x-kubernetes-pf-prioritylevel-uid
+- http_header:x-litespeed-cache
+- http_header:x-litespeed-cache-control
+- http_header:x-litespeed-tag
+- http_header:x-mashery-responder
+- http_header:x-orcl-emsv
+- http_header:x-ords-forward
+- http_header:x-ords-status-code
+- http_header:x-ovh-webhosting-id
+- http_header:x-owa-version
+- http_header:x-pantheon-styx-hostname
+- http_header:x-plex-protocol
+- http_header:x-shopify-stage
+- http_header:x-solr-authdata
+- http_header:x-spip-cache
+- http_header:x-statuspage-version
+- http_header:x-sucuri-block
+- http_header:x-sucuri-id
+- http_header:x-umbraco-version
+- http_header:x-varnish
+- http_header:x-wix-request-id
+- http_headval:access-control-allow-headers.lk
+- http_headval:access-control-allow-origin
+- http_headval:composed-by.bg
+- http_headval:content-security-policy.bg
+- http_headval:content-type.bg
+- http_headval:link.lk
+- http_headval:location.bg
+- http_headval:via.bg
+- http_headval:via.lk
+- http_headval:www-authenticate
+- http_headval:www-authenticate.bg
+- http_headval:www-authenticate.lk
+- http_headval:x-api-product-name
+- http_headval:x-api.lk
+- http_headval:x-blog
+- http_headval:x-content-encoded-by.bg
+- http_headval:x-debug-token-link.lk
+- http_headval:x-dellkace-appliance
+- http_headval:x-elastic-product
+- http_headval:x-engine
+- http_headval:x-garden-version.bg
+- http_headval:x-generator.bg
+- http_headval:x-jfrog-version.bg
+- http_headval:x-powered-by
+- http_headval:x-powered-by.bg
+- http_headval:x-powered-by.lk
+- http_headval:x-powered-cms.bg
+- http_headval:x-redirect-by.bg
+- http_headval:x-turbo-charged-by.bg
+- http_server
+- http_server.bg
+- http_server.lk
+- http_title
+- http_title.bg
+- http_title.lk
+- nse.body:http-apache-server-status.lk
+- nse.body:rdp.lk
+- port
+- service
+- x509_issuer
+- x509_issuer.bg
+- x509_issuer.lk
+- x509_issuer_cn
+- x509_issuer_cn.lk
+- x509_san
+- x509_san.lk
+- x509_subject
+- x509_subject.bg
+- x509_subject.lk
+- x509_subject_cn
+- x509_subject_cn.bg
+syntax:
+- AND
+- NOT
+- OR
+- and
+- backslash
+- double-quoted operand
+- implicit AND
+- negative MMH3
+- or
+- parentheses
+- positive MMH3
+- single-quoted operand
+blobs:
+  ansible-awx.yaml: 1c44dfc8fec4e4d9ac76ca49d8b0397f39651bb8
+  apache-cocoon.yaml: 90e99569a88995523e9c7d4579102e0ebf471bbe
+  apache-solr.yaml: f3d08d36d27b50cc5a6b7d5b97bcea2d232ec085
+  apache-traffic-server.yaml: fd6ef2d5160225d3e23cba7614516b8c7145ab50
+  api-platform.yaml: ea377d476474c0c90529a257770a7dc912a0310a
+  asp_net.yaml: 4e778ad1bbfa0ef5f82dac8690e2cec909c43726
+  atlassian-confluence.yaml: e7303842236bd59e2b178b93ef212d458a795b1c
+  atlassian-statuspage.yaml: 199e303ae8fe6a6d544b3fda9ac25098a7b92b19
+  aws-cloudfront.yaml: 2bcf8405e11f53b20a4b495597c3635b4e67138b
+  bitrix-site-manager.yaml: ed9258012ff78de0585cfe4c13c70c84352fe68a
+  checkpoint.yaml: 8ede8e33498c38d0f53495b3ddc5e8213c67ddc7
+  cisco-ios-certificate.yaml: 98ac43c9da32a37b90f15674113aa29c2150f827
+  cisco_router.yaml: f508ea96ad325614c5ba83d26cd769039eea8b0e
+  cloudflare.yaml: 986d74c9c27b657d9e6205d488f8fb1b47eced06
+  coder.yaml: 4d409f1ac84b575c42ea72bcc37a610ea14638a9
+  contao-cms.yaml: bbc61a427483a1e6f6b6e7815d6d707117eb3299
+  dell-powerstore.yaml: d9fb2e566c75b69def19e2087a646997c4c767a5
+  drupal-commerce.yaml: e40515428342a450622c21436603838439cda946
+  drupal.yaml: 5f02fafb1444510a31d3d17e2aeb1fb0b32ddaee
+  elasticsearch.yaml: 07e5822b418027377a44c18a580d8a156c667d04
+  fastly.yaml: 95a7930d7b2e988f312c541f4049c71f63840806
+  filecloud.yaml: 48cb87c6425cf25d6067c8b315c6c9be886f84a6
+  fortigate.yaml: e7bee045d55765ab43b7a19b595082ff359012bf
+  foswiki.yaml: c90d0042b00c1311dc50368b7eeb5713c65da56b
+  fritzbox.yaml: 029c4c39207540336435f03916b67040a69c9c0e
+  gerrit-http.yaml: d74e425954c03051c3bbca6c5d962bd17ab275d5
+  ghost-cms.yaml: 92567b9fd82441acfe700e52523a4d4371e9f551
+  gitlab.yaml: 79791add66ee88a5fa181febe3ba5405c88d27be
+  hp_ilo.yaml: badd0ac19a26154592e2eca49b1c21ca4258dc93
+  http.yaml: 4f6dbce97f3c380bd6d54e3a21a41625e25734c9
+  ipmi supermicro.yaml: f62a8a06a7b3b83042e7dbe342a24de7c53c740a
+  jenkins.yaml: 95b4055adc7918c74d436f5e6e44d3b28276cf75
+  jfrog-artifactory.yaml: 1869fed4e2771b47deeba4e11208894ba23923fb
+  jimdo.yaml: e65b57123c37a3517f45c5336a48ef9a5215f6b8
+  jira.yaml: 24b44439d67e1088588539ff9361c479fbfa74db
+  joomla.yaml: 0d795fe475187bb70475736e25986a9a52ca9b9d
+  kace-sma.yaml: 740e07070de22c3aa600416a93419d902f7d1ba2
+  kong.yaml: 45f99cd6d140d639444597243d6d030a7cfadce0
+  kopano-webapp.yaml: 4c1580b4661271993c39442b6a8df01d68365ec1
+  ktor.yaml: 4003acb42a7083d7923ef439b2643ab4448a1cfb
+  kubernetes.yaml: a4db65307de5ce109f676a66eda1a66dd67e779b
+  litespeed.yaml: 60ec41d2f40af5678e4b08d645c4c9716138ffe2
+  mariadb.yaml: 319664b1df108388699be833d0d849fc62c374f2
+  mashery.yaml: 90d1fe9656ae83b5f9256449179893ed4b7db76d
+  microsoft-sharepoint.yaml: 831288d15cf458c0bbedf1b02f78bd3011da4b89
+  mysql-cluster.yaml: c56e8c5ae32c80244bbb9fb72531a70af70009da
+  nagios-xi.yaml: 51f08176cdaeb1fcb4b0ac188646cd0ce22bd413
+  nordvpn.yaml: ae7d09ba7aa04027bae90dd56c7e2d0bc10cff91
+  openvpn.yaml: 118e37730253ad33b2c27cc7ecb6f8c501bf863a
+  oracle-apex.yaml: b076828dcf770f977d15b5ad70ef6f3dbf7d80ba
+  oracle-commerce-platform.yaml: 6259a5691ce7c1fbedfd0389ef96b61791892ea8
+  oracle-enterprise-manager.yaml: 26c7069bfa90f1e11e4ce135bad2ae3e9296c39c
+  oracle-ords.yaml: f5f9f33592a64cf99fa86d46c6110e0b66f7f40d
+  ovh-load-balancer.yaml: 97f9a593bc2436f31b1463735f2a288c76d74780
+  ovhcloud.yaml: f59ea7225182c1341dcc5a822a313340c0ff5756
+  owa.yaml: 0b6864b7b2c09036fd00ead0e182f015fdb1c07f
+  pantheon.yaml: 2795f93c9b0de23ad4253ec4be308666dbaf4911
+  pentagi.yaml: b986c73d388553530172fba9a0589fe88b67f2d4
+  plex-server.yaml: fb2b3f36b8cdc9953a7d405f7bbecca968d0b467
+  pop3.yaml: dc059f31edbb7d2c28328228a38b0edfdc589191
+  radware.yaml: 3d54f13455f276f616feb3c48e22cd23b2aedd07
+  rdp.yaml: 2e0c637f33391a83a97b74c5f36bf9fb0d921684
+  redcap.yaml: 90e61d93e3c944bb73a133cdab4f35f7d8052310
+  redmine.yaml: 659a9fba1b17f378807f406f07a8067719d9778b
+  serendipity-blog.yaml: da58922ff1ae31cd589d978a088e65fb8dd0580f
+  server-info.yaml: 204dfa864bd9dc714aaecbe5d78e224aadc2c783
+  shopify.yaml: 4d2ae2cfc5c949774490e9d414a668c7ee0a9c2e
+  sip_protocol.yaml: f0ee4ffd23c0e7c6f64c15372e782d44436036f7
+  spinnaker-gate.yaml: 093f58272aee60c3bf30f776911d9bf4667b5ce7
+  spip.yaml: 471207a4aeb8f3beaf2dc5a102f1d7af13cdcbc4
+  squid.yaml: 5f9e3f5a4e30bc19282b01ac7825c6677ea72c71
+  statamic-cms.yaml: cc55c74b44509b7677941cd98599dad29bf15518
+  sucuri.yaml: eede39d879b0b29d47cb6576f82b1bd69a163a13
+  symfony.yaml: 263119153eafa27ca48ff478443d0863b00be41b
+  teamcity.yaml: c596578d49d297212b198b7ec3ed059b00c88e17
+  tine.yaml: 57eadb346ab356f1db62a4686a3acb37b2532b0e
+  traefik.yaml: d4c01210ed4a4045efa10b64d2a0aadb481cad5e
+  ubuntu.yaml: f7636feadb074068376cbf715aaa6becfa92d03d
+  umbraco.yaml: ee91d6c543f605f8a9e1b8872de7b14337ad92cc
+  vanilla-forums.yaml: 95031b742ae54838162b182621dab3807415916e
+  varnish.yaml: 3ba5e78af36de9cc179649b6835488539cd4738e
+  wix.yaml: 2f0e188986beddb285ab981249076b374c45d9d6
+  wordpress.yaml: 415445519f35dcc13805faed4abeeda6eda773d4

@@ -1,0 +1,111 @@
+shodan:
+  artifact: '(http.title:"Traefik Proxy" "content-security-policy: frame-src ''self'' https://traefik.io https://*.traefik.io;")
+    OR ssl.cert.subject.cn:"TRAEFIK DEFAULT CERT"'
+  warnings:
+    Shodan searches field text as a phrase. Plum prefix matching can give different results.:
+    - http_title.bg:"Traefik Proxy"
+    - http_title.bg:"Traefik Proxy"
+    No verified Shodan filter for http_favicon_sha256. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_sha256:7b9791c66bfb2e701f143209ffe38cf6da4d0f3300f425ee370c9923881d193c
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - http_headval:content-security-policy.bg:"frame-src 'self' https://traefik.io https://*.traefik.io;"
+    Shodan searches field text as a phrase. Plum exact matching can give different results.:
+    - x509_subject_cn:"TRAEFIK DEFAULT CERT"
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - ((http_title.bg:"Traefik Proxy" AND http_favicon_sha256:7b9791c66bfb2e701f143209ffe38cf6da4d0f3300f425ee370c9923881d193c)
+      OR (http_title.bg:"Traefik Proxy" AND http_headval:content-security-policy.bg:"frame-src 'self' https://traefik.io https://*.traefik.io;")
+      OR x509_subject_cn:"TRAEFIK DEFAULT CERT")
+censys:
+  artifact: (host.services.endpoints:(http.html_title=~"(?i)^Traefik Proxy" and http.favicons.hash_sha256="7b9791c66bfb2e701f143209ffe38cf6da4d0f3300f425ee370c9923881d193c"))
+    or (host.services.endpoints:(http.html_title=~"(?i)^Traefik Proxy" and http.headers:(key=~"(?i)^content-security-policy$"
+    and value=~"(?i)^frame-src 'self' https://traefik\\.io https://\\*\\.traefik\\.io;"))) or (host.services.cert.parsed.subject.common_name=~"(?i)^TRAEFIK
+    DEFAULT CERT$")
+  warnings:
+    The parsed HTML title needs advanced regex access and can omit Plum's redirect text.:
+    - http_title.bg:"Traefik Proxy"
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_sha256:7b9791c66bfb2e701f143209ffe38cf6da4d0f3300f425ee370c9923881d193c
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_headval:content-security-policy.bg:"frame-src 'self' https://traefik.io https://*.traefik.io;"
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - x509_subject_cn:"TRAEFIK DEFAULT CERT"
+modat:
+  artifact: '(http.title =~ "^Traefik Proxy" and http.favicon.sha256=7b9791c66bfb2e701f143209ffe38cf6da4d0f3300f425ee370c9923881d193c)
+    or (http.title =~ "^Traefik Proxy" and http.headers: (key = "content-security-policy" and value =~ "^frame-src ''self''
+    https://traefik\.io https://\*\.traefik\.io;")) or tls.subject.common_name = "TRAEFIK DEFAULT CERT"'
+  warnings:
+    Magnify indexes the parsed title. Plum can append redirect text.:
+    - http_title.bg:"Traefik Proxy"
+    Prefix matching uses the Magnify regex entitlement.:
+    - http_title.bg:"Traefik Proxy"
+    - http_headval:content-security-policy.bg:"frame-src 'self' https://traefik.io https://*.traefik.io;"
+onyphe:
+  artifact: category:ctiscan ( -orwildcard:html.title.raw,"Traefik Proxy*" ?cert.subject.cn:"TRAEFIK DEFAULT CERT" ) ( ?favicon.data.sha256:7b9791c66bfb2e701f143209ffe38cf6da4d0f3300f425ee370c9923881d193c
+    ?cert.subject.cn:"TRAEFIK DEFAULT CERT" )
+  warnings:
+    The parsed HTML title can differ from Plum's annotated title.:
+    - http_title.bg:"Traefik Proxy"
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - http_title.bg:"Traefik Proxy"
+    No verified same-entry OQL header-value filter in ctiscan. The branch requiring this predicate was omitted.:
+    - http_headval:content-security-policy.bg:"frame-src 'self' https://traefik.io https://*.traefik.io;"
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_title.bg:"Traefik Proxy"
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_title.bg:"Traefik Proxy"
+    - http_favicon_sha256:7b9791c66bfb2e701f143209ffe38cf6da4d0f3300f425ee370c9923881d193c
+    Condition groups require OQLv2 access.:
+    - http_title.bg:"Traefik Proxy"
+    - http_favicon_sha256:7b9791c66bfb2e701f143209ffe38cf6da4d0f3300f425ee370c9923881d193c
+nuclei:
+  artifact:
+    id: plum-2341f23b-e38c-4f4d-ba2b-b1e032c06f9d-701764aa9d8e
+    info:
+      name: plum-2341f23b-e38c-4f4d-ba2b-b1e032c06f9d-701764aa9d8e
+      author: plum-transducer
+      severity: info
+    ssl:
+    - address: '{{Host}}:{{Port}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: subject_cn
+        regex:
+        - (?i)^\s*TRAEFIK DEFAULT CERT\s*$
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: and
+      matchers:
+      - type: xpath
+        part: body_1
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)^\s*Traefik Proxy')]
+      - type: dsl
+        dsl:
+        - status_code_2 == 200 && len(body_2) > 0 && sha256(body_2) == '7b9791c66bfb2e701f143209ffe38cf6da4d0f3300f425ee370c9923881d193c'
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: and
+      matchers:
+      - type: xpath
+        part: body
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)^\s*Traefik Proxy')]
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^content-security-policy:[ \t]*frame-src 'self' https://traefik\.io https://\*\.traefik\.io;
+  warnings:
+    The HTML title can omit redirect annotations recorded by Plum.:
+    - http_title.bg:"Traefik Proxy"
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_title.bg:"Traefik Proxy"
+    - http_headval:content-security-policy.bg:"frame-src 'self' https://traefik.io https://*.traefik.io;"
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_sha256:7b9791c66bfb2e701f143209ffe38cf6da4d0f3300f425ee370c9923881d193c
+    The input port and SNI may select a different leaf certificate than Plum observed.:
+    - x509_subject_cn:"TRAEFIK DEFAULT CERT"

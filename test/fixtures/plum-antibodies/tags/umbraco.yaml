@@ -1,0 +1,13 @@
+name: umbraco
+description: Detect Umbraco
+uuid: c4f94e9d-0c44-5c46-9aa3-ace4ad043f35
+query: http_header:x-umbraco-version
+tags:
+- proto:http
+- product:umbraco
+- vendor:umbraco
+- type:cms
+references:
+- https://umbraco.com/
+- https://github.com/enthec/webappanalyzer/blob/7dba7bf3e8b4f25c6a5b4b2c9f5e7a0e73e6a1bf/src/technologies/u.json
+version: 20261202T190100Z

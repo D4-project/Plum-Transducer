@@ -1,0 +1,53 @@
+shodan:
+  artifact: '"Set-Cookie: s9y_" OR "x-blog: Serendipity"'
+  warnings:
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - http_cookiename.bg:s9y_
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_headval:x-blog:Serendipity
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_cookiename.bg:s9y_ OR http_headval:x-blog:Serendipity)
+censys:
+  artifact: (host.services.endpoints.http.headers:(key=~"(?i)^Set-Cookie$" and value=~"(?i)^s9y_[^=]*=")) or (host.services.endpoints.http.headers:(key=~"(?i)^x-blog$"
+    and value=~"(?i)^Serendipity$"))
+  warnings:
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_cookiename.bg:s9y_
+    - http_headval:x-blog:Serendipity
+modat:
+  artifact: 'http.headers: (key = "Set-Cookie" and value =~ "^s9y_[^=]*=") or http.headers: (key = "x-blog" and value = "Serendipity")'
+  warnings:
+    A cookie-name comparison uses the Magnify regex entitlement.:
+    - http_cookiename.bg:s9y_
+onyphe:
+  artifact: null
+  warnings:
+    No verified datascan filter for http_cookiename. The branch requiring this predicate was omitted.:
+    - http_cookiename.bg:s9y_
+    No verified same-entry OQL header-value filter in datascan. The branch requiring this predicate was omitted.:
+    - http_headval:x-blog:Serendipity
+nuclei:
+  artifact:
+    id: plum-14420912-26c3-49cf-9e3e-abf544962c4a-da4d9a276f0f
+    info:
+      name: plum-14420912-26c3-49cf-9e3e-abf544962c4a-da4d9a276f0f
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^Set-Cookie:[ \t]*s9y_[^=;\r\n]*=
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^x-blog:[ \t]*Serendipity[ \t]*\r?$
+  warnings:
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_cookiename.bg:s9y_
+    - http_headval:x-blog:Serendipity

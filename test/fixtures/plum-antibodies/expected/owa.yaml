@@ -1,0 +1,122 @@
+shodan:
+  artifact: http.favicon.hash:1768726119 OR http.favicon.hash:1356662359 OR http.title:"/owa/auth/" OR http.favicon.hash:-330653729
+    OR http.favicon.hash:442749392 OR "x-owa-version:"
+  warnings:
+    Shodan searches field text as a phrase. Plum contains matching can give different results.:
+    - http_title.lk:"/owa/auth/"
+    No verified Shodan filter for http_favicon_md5. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_md5:A1EADAF7974E7CE9889A5D7A07844590
+    - http_favicon_md5:759fade9033aa298629e4b000dcd6dde
+    No verified Shodan filter for http_favicon_sha256. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_sha256:cf0808a61ec571e0c4975663903b288009d55502ac0445d9948983b339a5cf6e
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:x-owa-version
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_favicon_mmhash:1768726119 OR http_favicon_mmhash:1356662359 OR http_title.lk:"/owa/auth/" OR http_favicon_mmhash:-330653729
+      OR http_favicon_md5:A1EADAF7974E7CE9889A5D7A07844590 OR http_favicon_mmhash:442749392 OR http_favicon_md5:759fade9033aa298629e4b000dcd6dde
+      OR http_favicon_sha256:cf0808a61ec571e0c4975663903b288009d55502ac0445d9948983b339a5cf6e OR http_header:x-owa-version)
+censys:
+  artifact: (host.services.endpoints.http.favicons.hash_shodan=1768726119) or (host.services.endpoints.http.favicons.hash_shodan=1356662359)
+    or (host.services.endpoints.http.html_title=~"(?i)/owa/auth/") or (host.services.endpoints.http.favicons.hash_shodan=-330653729)
+    or (host.services.endpoints.http.favicons.hash_md5="a1eadaf7974e7ce9889a5d7a07844590") or (host.services.endpoints.http.favicons.hash_shodan=442749392)
+    or (host.services.endpoints.http.favicons.hash_md5="759fade9033aa298629e4b000dcd6dde") or (host.services.endpoints.http.favicons.hash_sha256="cf0808a61ec571e0c4975663903b288009d55502ac0445d9948983b339a5cf6e")
+    or (host.services.endpoints.http.headers:(key=~"(?i)^x-owa-version$"))
+  warnings:
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_mmhash:1768726119
+    - http_favicon_mmhash:1356662359
+    - http_favicon_mmhash:-330653729
+    - http_favicon_md5:A1EADAF7974E7CE9889A5D7A07844590
+    - http_favicon_mmhash:442749392
+    - http_favicon_md5:759fade9033aa298629e4b000dcd6dde
+    - http_favicon_sha256:cf0808a61ec571e0c4975663903b288009d55502ac0445d9948983b339a5cf6e
+    The parsed HTML title needs advanced regex access and can omit Plum's redirect text.:
+    - http_title.lk:"/owa/auth/"
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_header:x-owa-version
+modat:
+  artifact: 'http.favicon.mmh3=1768726119 or http.favicon.mmh3=1356662359 or http.title ~ "/owa/auth/" or http.favicon.mmh3=-330653729
+    or http.favicon.mmh3=442749392 or http.favicon.sha256=cf0808a61ec571e0c4975663903b288009d55502ac0445d9948983b339a5cf6e
+    or http.headers: (key = "x-owa-version")'
+  warnings:
+    Magnify indexes the parsed title. Plum can append redirect text.:
+    - http_title.lk:"/owa/auth/"
+    No verified service-level MQL mapping for http_favicon_md5. The branch requiring this predicate was omitted.:
+    - http_favicon_md5:A1EADAF7974E7CE9889A5D7A07844590
+    - http_favicon_md5:759fade9033aa298629e4b000dcd6dde
+onyphe:
+  artifact: category:ctiscan ?favicon.data.mmh3:1768726119 ?favicon.data.mmh3:1356662359 -orwildcard:html.title.raw,"*/owa/auth/*"
+    ?favicon.data.mmh3:-330653729 ?favicon.data.md5:a1eadaf7974e7ce9889a5d7a07844590 ?favicon.data.mmh3:442749392 ?favicon.data.md5:759fade9033aa298629e4b000dcd6dde
+    ?favicon.data.sha256:cf0808a61ec571e0c4975663903b288009d55502ac0445d9948983b339a5cf6e
+  warnings:
+    The parsed HTML title can differ from Plum's annotated title.:
+    - http_title.lk:"/owa/auth/"
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - http_title.lk:"/owa/auth/"
+    No verified ctiscan filter for http_header. The branch requiring this predicate was omitted.:
+    - http_header:x-owa-version
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_favicon_mmhash:1768726119
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_favicon_mmhash:1768726119
+nuclei:
+  artifact:
+    id: plum-0d65b2fd-8cfd-56bf-8f56-76b0a047bd2b-ab9225c8b9b0
+    info:
+      name: plum-0d65b2fd-8cfd-56bf-8f56-76b0a047bd2b-ab9225c8b9b0
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: xpath
+        part: body
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)/owa/auth/')]
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-owa-version:'
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '1768726119'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '1356662359'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '-330653729'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == 'a1eadaf7974e7ce9889a5d7a07844590'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '442749392'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == '759fade9033aa298629e4b000dcd6dde'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && sha256(body) == 'cf0808a61ec571e0c4975663903b288009d55502ac0445d9948983b339a5cf6e'
+  warnings:
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_mmhash:1768726119
+    - http_favicon_mmhash:1356662359
+    - http_favicon_mmhash:-330653729
+    - http_favicon_md5:A1EADAF7974E7CE9889A5D7A07844590
+    - http_favicon_mmhash:442749392
+    - http_favicon_md5:759fade9033aa298629e4b000dcd6dde
+    - http_favicon_sha256:cf0808a61ec571e0c4975663903b288009d55502ac0445d9948983b339a5cf6e
+    The HTML title can omit redirect annotations recorded by Plum.:
+    - http_title.lk:"/owa/auth/"
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_title.lk:"/owa/auth/"
+    - http_header:x-owa-version

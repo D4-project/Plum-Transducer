@@ -1,0 +1,79 @@
+shodan:
+  artifact: 'http.favicon.hash:-299287097 OR "Server: cisco-IOS"'
+  warnings:
+    No verified Shodan quoting for this literal. The branch requiring this predicate cannot be emitted.:
+    - http_headval:www-authenticate:'Basic realm="level_15_access"'
+    - http_headval:www-authenticate:'Basic realm="level_15 or view_access"'
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_server:cisco-IOS
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_favicon_mmhash:-299287097 OR http_headval:www-authenticate:'Basic realm="level_15_access"' OR http_headval:www-authenticate:'Basic
+      realm="level_15 or view_access"' OR http_server:cisco-IOS)
+censys:
+  artifact: (host.services.endpoints.http.favicons.hash_shodan=-299287097) or (host.services.endpoints.http.headers:(key=~"(?i)^www-authenticate$"
+    and value=~"(?i)^Basic realm=\"level_15_access\"$")) or (host.services.endpoints.http.headers:(key=~"(?i)^www-authenticate$"
+    and value=~"(?i)^Basic realm=\"level_15 or view_access\"$")) or (host.services.endpoints.http.headers:(key=~"(?i)^Server$"
+    and value=~"(?i)^cisco-IOS$"))
+  warnings:
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_mmhash:-299287097
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_headval:www-authenticate:'Basic realm="level_15_access"'
+    - http_headval:www-authenticate:'Basic realm="level_15 or view_access"'
+    - http_server:cisco-IOS
+modat:
+  artifact: 'http.favicon.mmh3=-299287097 or http.headers: (key = "Server" and value = "cisco-IOS")'
+  warnings:
+    No verified MQL quoting for an embedded quote or backslash. The branch requiring this predicate was omitted.:
+    - http_headval:www-authenticate:'Basic realm="level_15_access"'
+    - http_headval:www-authenticate:'Basic realm="level_15 or view_access"'
+onyphe:
+  artifact: category:ctiscan ?favicon.data.mmh3:-299287097 ?http.header.server:cisco-IOS
+  warnings:
+    No verified same-entry OQL header-value filter in ctiscan. The branch requiring this predicate was omitted.:
+    - http_headval:www-authenticate:'Basic realm="level_15_access"'
+    - http_headval:www-authenticate:'Basic realm="level_15 or view_access"'
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_favicon_mmhash:-299287097
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_favicon_mmhash:-299287097
+nuclei:
+  artifact:
+    id: plum-bb0cf18e-cb95-5d85-8b8c-93a73de49eda-2fc07dcbd58e
+    info:
+      name: plum-bb0cf18e-cb95-5d85-8b8c-93a73de49eda-2fc07dcbd58e
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^www-authenticate:[ \t]*Basic realm="level_15_access"[ \t]*\r?$
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^www-authenticate:[ \t]*Basic realm="level_15 or view_access"[ \t]*\r?$
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^Server:[ \t]*cisco-IOS[ \t]*\r?$
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && mmh3(base64_py(body)) == '-299287097'
+  warnings:
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_mmhash:-299287097
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_headval:www-authenticate:'Basic realm="level_15_access"'
+    - http_headval:www-authenticate:'Basic realm="level_15 or view_access"'
+    - http_server:cisco-IOS

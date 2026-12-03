@@ -1,0 +1,50 @@
+shodan:
+  artifact: '"this MariaDB server"'
+  warnings:
+    No verified Shodan quoting for this literal. The branch requiring this predicate cannot be emitted.:
+    - banner.bg:"I\x00\x00\x00\xFF"
+    - banner.bg:"Z\x00\x00\x00\x0A"
+    Shodan searches banner text as a phrase. Plum contains matching can give different results.:
+    - banner.lk:"MariaDB"
+    - banner.lk:MariaDB
+    - banner.lk:"this MariaDB server"
+censys:
+  artifact: (host.services:(banner=~"(?i)^I\\\\x00\\\\x00\\\\x00\\\\xFF" and banner=~"(?i)MariaDB")) or (host.services:(banner=~"(?i)^Z\\\\x00\\\\x00\\\\x00\\\\x0A"
+    and banner=~"(?i)MariaDB")) or (host.services.banner=~"(?i)this MariaDB server")
+  warnings:
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - banner.bg:"I\x00\x00\x00\xFF"
+    - banner.lk:"MariaDB"
+    - banner.bg:"Z\x00\x00\x00\x0A"
+    - banner.lk:MariaDB
+    - banner.lk:"this MariaDB server"
+modat:
+  artifact: banner ~ "this MariaDB server"
+  warnings:
+    MQL banner substring matching can also match elsewhere in the banner.:
+    - banner.bg:"I\x00\x00\x00\xFF"
+    - banner.bg:"Z\x00\x00\x00\x0A"
+    No verified MQL quoting for an embedded quote or backslash. The branch requiring this predicate was omitted.:
+    - banner.bg:"I\x00\x00\x00\xFF"
+    - banner.bg:"Z\x00\x00\x00\x0A"
+onyphe:
+  artifact: category:datascan data:"this MariaDB server"
+  warnings:
+    ONYPHE searches analyzed words. Literal boundaries may differ from Plum.:
+    - banner.bg:"I\x00\x00\x00\xFF"
+    - banner.lk:"MariaDB"
+    - banner.bg:"Z\x00\x00\x00\x0A"
+    - banner.lk:MariaDB
+    - banner.lk:"this MariaDB server"
+    No verified OQL encoding for an embedded quote or backslash. The branch requiring this predicate was omitted.:
+    - banner.bg:"I\x00\x00\x00\xFF"
+    - banner.bg:"Z\x00\x00\x00\x0A"
+nuclei:
+  artifact: null
+  warnings:
+    No verified Nuclei response matcher for banner. The branch requiring this predicate was omitted.:
+    - banner.bg:"I\x00\x00\x00\xFF"
+    - banner.lk:"MariaDB"
+    - banner.bg:"Z\x00\x00\x00\x0A"
+    - banner.lk:MariaDB
+    - banner.lk:"this MariaDB server"

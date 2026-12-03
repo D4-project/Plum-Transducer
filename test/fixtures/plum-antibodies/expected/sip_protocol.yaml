@@ -1,0 +1,51 @@
+shodan:
+  artifact: '"sip/2.0"'
+  warnings:
+    Shodan searches banner text as a phrase. Plum prefix matching can give different results.:
+    - banner.bg:"sip/2.0"
+    No verified Shodan quoting for this literal. The branch requiring this predicate cannot be emitted.:
+    - http_headval:www-authenticate.bg:'digest realm="sip_phone"'
+censys:
+  artifact: (host.services.banner=~"(?i)^sip/2\\.0") or (host.services.endpoints.http.headers:(key=~"(?i)^www-authenticate$"
+    and value=~"(?i)^digest realm=\"sip_phone\""))
+  warnings:
+    Advanced CenQL regex and scanner-specific text or DN serialization apply.:
+    - banner.bg:"sip/2.0"
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_headval:www-authenticate.bg:'digest realm="sip_phone"'
+modat:
+  artifact: banner ~ "sip/2.0"
+  warnings:
+    MQL banner substring matching can also match elsewhere in the banner.:
+    - banner.bg:"sip/2.0"
+    No verified MQL quoting for an embedded quote or backslash. The branch requiring this predicate was omitted.:
+    - http_headval:www-authenticate.bg:'digest realm="sip_phone"'
+onyphe:
+  artifact: category:datascan data:sip/2.0
+  warnings:
+    ONYPHE searches analyzed words. Literal boundaries may differ from Plum.:
+    - banner.bg:"sip/2.0"
+    No verified same-entry OQL header-value filter in datascan. The branch requiring this predicate was omitted.:
+    - http_headval:www-authenticate.bg:'digest realm="sip_phone"'
+nuclei:
+  artifact:
+    id: plum-6047fff5-1516-5ca1-a7cf-c6868c061829-63775fbb48c7
+    info:
+      name: plum-6047fff5-1516-5ca1-a7cf-c6868c061829-63775fbb48c7
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: regex
+        part: all_headers
+        regex:
+        - (?im)^www-authenticate:[ \t]*digest realm="sip_phone"
+  warnings:
+    No verified Nuclei response matcher for banner. The branch requiring this predicate was omitted.:
+    - banner.bg:"sip/2.0"
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_headval:www-authenticate.bg:'digest realm="sip_phone"'

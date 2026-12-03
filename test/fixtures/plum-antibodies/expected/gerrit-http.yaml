@@ -1,0 +1,89 @@
+shodan:
+  artifact: http.title:"Gerrit Code Review" OR "x-gerrit-trace:"
+  warnings:
+    Shodan searches field text as a phrase. Plum prefix matching can give different results.:
+    - http_title.bg:"Gerrit Code Review"
+    Shodan searches banner text as a phrase. Plum exact matching can give different results.:
+    - http_header:x-gerrit-trace
+    No verified Shodan filter for http_favicon_md5. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_md5:9b67ee27ad29bd721c0c1f5e5a1a5211
+    No verified Shodan filter for http_favicon_sha256. The branch requiring this predicate cannot be emitted.:
+    - http_favicon_sha256:fcb7a1cc7f5600556ec7c4df349ba3271e251b9020e2786b4321a5a06558653c
+    Explicit Shodan OR requires a Corporate or Enterprise plan.:
+    - (http_title.bg:"Gerrit Code Review" OR http_header:x-gerrit-trace OR http_favicon_md5:9b67ee27ad29bd721c0c1f5e5a1a5211
+      OR http_favicon_sha256:fcb7a1cc7f5600556ec7c4df349ba3271e251b9020e2786b4321a5a06558653c)
+censys:
+  artifact: (host.services.endpoints.http.html_title=~"(?i)^Gerrit Code Review") or (host.services.endpoints.http.headers:(key=~"(?i)^x-gerrit-trace$"))
+    or (host.services.endpoints.http.favicons.hash_md5="9b67ee27ad29bd721c0c1f5e5a1a5211") or (host.services.endpoints.http.favicons.hash_sha256="fcb7a1cc7f5600556ec7c4df349ba3271e251b9020e2786b4321a5a06558653c")
+  warnings:
+    The parsed HTML title needs advanced regex access and can omit Plum's redirect text.:
+    - http_title.bg:"Gerrit Code Review"
+    CenQL regex access and indexing of the first 2 KiB of headers apply.:
+    - http_header:x-gerrit-trace
+    Censys hashes at most the first 384 KiB of a favicon.:
+    - http_favicon_md5:9b67ee27ad29bd721c0c1f5e5a1a5211
+    - http_favicon_sha256:fcb7a1cc7f5600556ec7c4df349ba3271e251b9020e2786b4321a5a06558653c
+modat:
+  artifact: 'http.title =~ "^Gerrit Code Review" or http.headers: (key = "x-gerrit-trace") or http.favicon.sha256=fcb7a1cc7f5600556ec7c4df349ba3271e251b9020e2786b4321a5a06558653c'
+  warnings:
+    Magnify indexes the parsed title. Plum can append redirect text.:
+    - http_title.bg:"Gerrit Code Review"
+    Prefix matching uses the Magnify regex entitlement.:
+    - http_title.bg:"Gerrit Code Review"
+    No verified service-level MQL mapping for http_favicon_md5. The branch requiring this predicate was omitted.:
+    - http_favicon_md5:9b67ee27ad29bd721c0c1f5e5a1a5211
+onyphe:
+  artifact: category:ctiscan -orwildcard:html.title.raw,"Gerrit Code Review*" ?favicon.data.md5:9b67ee27ad29bd721c0c1f5e5a1a5211
+    ?favicon.data.sha256:fcb7a1cc7f5600556ec7c4df349ba3271e251b9020e2786b4321a5a06558653c
+  warnings:
+    The parsed HTML title can differ from Plum's annotated title.:
+    - http_title.bg:"Gerrit Code Review"
+    Wildcard matching requires the ONYPHE search-function entitlement.:
+    - http_title.bg:"Gerrit Code Review"
+    No verified ctiscan filter for http_header. The branch requiring this predicate was omitted.:
+    - http_header:x-gerrit-trace
+    This query uses the Ctiscan dataset and requires Ctiscan access.:
+    - http_title.bg:"Gerrit Code Review"
+    OQL OR requires Lion Views or an eligible subscription.:
+    - http_title.bg:"Gerrit Code Review"
+nuclei:
+  artifact:
+    id: plum-40b9e103-9581-55e0-a3ff-479a9302a88b-137762017395
+    info:
+      name: plum-40b9e103-9581-55e0-a3ff-479a9302a88b-137762017395
+      author: plum-transducer
+      severity: info
+    http:
+    - method: GET
+      path:
+      - '{{BaseURL}}'
+      matchers-condition: or
+      matchers:
+      - type: xpath
+        part: body
+        xpath:
+        - /html/head/title[matches(string(.), '(?i)^\s*Gerrit Code Review')]
+      - type: regex
+        part: all_headers
+        regex:
+        - '(?im)^x-gerrit-trace:'
+    - method: GET
+      path:
+      - '{{RootURL}}/favicon.ico'
+      matchers-condition: or
+      matchers:
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && md5(body) == '9b67ee27ad29bd721c0c1f5e5a1a5211'
+      - type: dsl
+        dsl:
+        - status_code == 200 && len(body) > 0 && sha256(body) == 'fcb7a1cc7f5600556ec7c4df349ba3271e251b9020e2786b4321a5a06558653c'
+  warnings:
+    The HTML title can omit redirect annotations recorded by Plum.:
+    - http_title.bg:"Gerrit Code Review"
+    The input URL is read without redirects and may differ from Plum's response.:
+    - http_title.bg:"Gerrit Code Review"
+    - http_header:x-gerrit-trace
+    Icon discovery is unresolved. Only a nonempty HTTP 200 at /favicon.ico is hashed.:
+    - http_favicon_md5:9b67ee27ad29bd721c0c1f5e5a1a5211
+    - http_favicon_sha256:fcb7a1cc7f5600556ec7c4df349ba3271e251b9020e2786b4321a5a06558653c

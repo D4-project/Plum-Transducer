@@ -1,0 +1,13 @@
+name: coder
+description: Detect Coder
+uuid: 25b29898-4cb8-5122-85bb-d0cd18149220
+query: http_header:x-coder-build-version
+tags:
+- proto:http
+- product:coder
+- vendor:coder
+- type:development-environment
+references:
+- https://github.com/coder/coder
+- https://github.com/projectdiscovery/nuclei-templates/blob/8deabbddb769d23845c8a64caad8bfc9cc48152c/http/technologies/coder-detect.yaml
+version: 20261202T185623Z
