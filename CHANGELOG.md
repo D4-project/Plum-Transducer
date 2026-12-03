@@ -6,6 +6,8 @@
 
 - Added an offline corpus audit that records conversion outcomes for each rule
   and engine, counts warning causes and can validate the generated Nuclei templates.
+  The [coverage report](documentation/corpus-coverage.md) records all 6,630
+  conversions and how to reproduce them.
 - Added 83 frozen Plum-Antibodies rules covering all 21 fields and 139
   predicate forms in the pinned corpus, with offline regression checks for
   all five conversion targets.

@@ -149,5 +149,6 @@ apply to each branch of a compound rule. [Plum query syntax](https://github.com/
 - [ONYPHE](documentation/onyphe.md)
 - [Nuclei](documentation/nuclei.md)
 
-The [GitHub issues](https://github.com/D4-project/Plum-Transducer/issues)
-track implementation from these references to the first stable release.
+Find the outcome for any of the 1,326 pinned Plum rules, the most common
+warnings for each engine, and the commands to reproduce the results in the
+[corpus coverage report](documentation/corpus-coverage.md).

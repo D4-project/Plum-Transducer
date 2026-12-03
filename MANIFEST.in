@@ -4,3 +4,4 @@ include test/corpus_coverage.py
 recursive-include test/fixtures *.yaml
 include test/fixtures/plum-antibodies/LICENSE
 recursive-include documentation *.md
+include documentation/corpus-coverage.json
