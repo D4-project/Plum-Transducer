@@ -45,5 +45,11 @@ text. Individual header entries have their own key/value query grammar.
 | Plum rule fragment | Service-level MQL |
 | --- | --- |
 | `port:8443 AND http_favicon_mmhash:-12345` | `port=8443 and http.favicon.mmh3=-12345` |
-| `http_headval:x-example.bg:"Acme/"` | `http.headers: (key = "X-Example" and value =~ "^Acme/")` |
-| `http_header:x-example AND NOT http_header:x-debug` | `http.headers: (key = "X-Example") and not (http.headers: (key = "X-Debug"))` |
+| `http_headval:x-example.bg:"Acme/"` | `http.headers: (key = "x-example" and value =~ "^Acme/")` |
+| `http_header:x-example AND NOT http_header:x-debug` | `http.headers: (key = "x-example") and not (http.headers: (key = "x-debug"))` |
+
+Use the resulting query in service search. The converter emits a warning
+when a prefix or cookie name requires regex access, when a banner comparison
+becomes a substring search, or when the field has no verified mapping.
+This includes untyped Plum SAN values and literals containing an embedded
+double quote or backslash.

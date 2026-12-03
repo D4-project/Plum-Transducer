@@ -160,9 +160,9 @@ class CliTests(unittest.TestCase):
             [line.split() for line in stdout.splitlines()],
             [
                 ["shodan", "available", "https://www.shodan.io/"],
-                ["censys", "planned", "https://platform.censys.io/"],
-                ["modat", "planned", "https://magnify.modat.io/"],
-                ["onyphe", "planned", "https://search.onyphe.io/"],
+                ["censys", "available", "https://platform.censys.io/"],
+                ["modat", "available", "https://magnify.modat.io/"],
+                ["onyphe", "available", "https://search.onyphe.io/"],
                 ["nuclei", "planned", "https://github.com/projectdiscovery/nuclei"],
             ],
         )
@@ -217,7 +217,7 @@ class CliTests(unittest.TestCase):
             ["-type", "shodan"],
             ["-in", FIXTURE, "-outtype", "shodan"],
             ["-typelist", "-type", "shodan"],
-            ["-in", FIXTURE, "-type", "censys"],
+            ["-in", FIXTURE, "-type", "nuclei"],
             ["-typelist", "--link"],
         ):
             with self.subTest(args=args):

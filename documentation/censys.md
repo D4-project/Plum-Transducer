@@ -59,3 +59,9 @@ named response header.
 ```text
 host.services.endpoints.http.headers:(key=~"(?i)^x-example$" and value=~"(?i)^Acme/")
 ```
+
+The converter warns about regex access, indexing limits and differences in
+title or certificate text. A lone endpoint exclusion applies across all
+endpoints on the selected service, which can miss a service with mixed
+responses. A favicon URL has no verified path-only comparison in the
+converter, so a rule that requires its path produces a warning.

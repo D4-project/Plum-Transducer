@@ -1,9 +1,11 @@
 # Release notes
 
-The initial Shodan converter reads a local Plum rule and prints one query
-for the Shodan search bar. The Python API also returns structured warnings
-for approximations and untranslatable predicates.
+Plum-Transducer reads a local Plum detection rule and prints a query for
+Shodan, Censys Platform, Modat Magnify service search, or ONYPHE. Choose the
+engine with `-type shodan`, `-type censys`, `-type modat`, or `-type onyphe`.
+The Python API returns the same text and structured warnings for approximate
+matches, omitted predicates, and subscription-dependent operators.
 
-Use `-type shodan` to select Shodan, `--link` to print the search URL and
+Use `--link` with Shodan to print its search URL and
 `-nowarn` to silence CLI conversion warnings. Run `-typelist` to list engines
 and their URLs. CLI help includes a WordPress example.

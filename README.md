@@ -1,9 +1,10 @@
 # Plum-Transducer
 
-Plum-Transducer aims to convert YAML detection rules from
-[Plum-Antibodies](https://github.com/D4-project/Plum-Antibodies/tree/main/tags)
-into Shodan, Censys, Modat, and ONYPHE search queries and Nuclei detection
-templates.
+Plum-Transducer converts Plum detection dorks into queries for Shodan, ONYPHE,
+Modat Magnify, and Censys. Start with one rule from the
+[Plum-Antibodies collection](https://github.com/D4-project/Plum-Antibodies)
+and reuse its service fingerprints in the search tool you already use.
+Nuclei detection templates are also planned.
 
 The source rule's `query` field defines what must match. A conversion should
 preserve the rule's conditions and report any condition the target cannot
@@ -49,6 +50,19 @@ those warnings. Input errors still appear on stderr. An approximate query still 
 code 0. Code 1 means no usable query and code 2 means invalid input or
 arguments. Both error cases leave stdout empty. `plum-transducer` is an
 alternative spelling of the same command.
+
+## Use another search engine
+
+Select `censys`, `modat`, or `onyphe` to print a query for Censys Platform,
+Modat Magnify service search, or ONYPHE. For example, reuse the WordPress rule
+in Magnify with this command.
+
+```sh
+plum-tranducer -in ../Plum-Antibodies/tags/wordpress.yaml -type modat
+```
+
+The same engine names work with the Python API. The `--link` option generates
+a search URL for Shodan.
 
 ## Use the library
 

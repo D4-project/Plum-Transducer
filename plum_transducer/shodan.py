@@ -5,24 +5,7 @@ from dataclasses import dataclass
 from ipaddress import ip_address, ip_network
 
 from .query import Expression, Group, Predicate
-
-
-@dataclass(frozen=True)
-class ConversionWarning:
-    """Identify a conversion caveat by source rule, target and original predicate."""
-
-    rule: str
-    target: str
-    predicate: str
-    reason: str
-
-
-@dataclass(frozen=True)
-class ConversionResult:
-    """Generated query, if any, and all warnings raised during translation."""
-
-    artifact: str | None
-    warnings: tuple[ConversionWarning, ...]
+from .rendering import ConversionResult, ConversionWarning
 
 
 @dataclass(frozen=True)

@@ -40,3 +40,11 @@ set of observations searched. [Datascan schema](https://search.onyphe.io/docs/da
 | `port:8443 AND http_favicon_mmhash:-12345` | `category:datascan port:8443 app.favicon.imagemmh3:-12345` |
 | `(port:80 OR port:443) AND http_header:x-example` | `category:datascan ( ?port:80 ?port:443 ) app.http.header.name:x-example` (OQLv2) |
 | `http_title.bg:"Example Portal"` | `category:ctiscan -wildcard:html.title.raw,"Example Portal*"` targets a parsed title prefix. Review Plum's title representation before claiming equivalence. |
+
+The converter uses one category throughout each query. It prefers Ctiscan
+for evidence such as favicon SHA-256, exact titles and named Server or ETag
+values. If Ctiscan cannot produce a query, it tries Datascan. Warnings
+identify category-specific omissions, subscription requirements and
+comparisons on analyzed text. A generic name/value header condition requires
+same-entry matching. An OR group containing a negated alternative requires a
+verified spelling for that combination. The converter reports these limits.

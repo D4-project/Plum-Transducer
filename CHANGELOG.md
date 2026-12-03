@@ -4,6 +4,9 @@
 
 ### Added
 
+- Added offline Censys, Modat Magnify and ONYPHE query generation to the
+  library and CLI, with warnings for missing fields, differences in matching
+  and operators that require a subscription.
 - Added `-typelist` to list engine URLs and availability, `--link` to print
   an encoded Shodan search URL, and `-nowarn` to suppress CLI conversion warnings.
 - Included the upstream WordPress rule in the README and CLI help examples,

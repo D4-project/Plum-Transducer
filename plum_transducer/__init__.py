@@ -6,7 +6,9 @@ from typing import NamedTuple
 import yaml
 
 from .query import Expression, parse_query
-from .shodan import ConversionResult, ConversionWarning, render
+from . import censys, modat, onyphe
+from .rendering import ConversionResult, ConversionWarning
+from .shodan import render
 
 __all__ = ["ConversionResult", "ConversionWarning", "ENGINES", "convert"]
 
@@ -20,9 +22,9 @@ class _Engine(NamedTuple):
 
 ENGINES = {
     "shodan": _Engine("https://www.shodan.io/", render),
-    "censys": _Engine("https://platform.censys.io/"),
-    "modat": _Engine("https://magnify.modat.io/"),
-    "onyphe": _Engine("https://search.onyphe.io/"),
+    "censys": _Engine("https://platform.censys.io/", censys.render),
+    "modat": _Engine("https://magnify.modat.io/", modat.render),
+    "onyphe": _Engine("https://search.onyphe.io/", onyphe.render),
     "nuclei": _Engine("https://github.com/projectdiscovery/nuclei"),
 }
 
