@@ -1,39 +1,73 @@
 # Plum-Transducer
 
-Plum-Transducer converts Plum detection dorks into queries for Shodan, ONYPHE,
-Modat Magnify, and Censys. Start with one rule from the
-[Plum-Antibodies collection](https://github.com/D4-project/Plum-Antibodies)
-and reuse its service fingerprints in the search tool you already use.
-The same rule can also become a Nuclei detection template for HTTP or TLS.
+Sigma makes log detection rules portable across tools. Plum-Transducer applies
+the same idea to network scanning. Write a detection rule once in the Plum YAML
+format, then translate it into a search query for Shodan, Censys, Modat Magnify,
+or ONYPHE, or an HTTP or TLS detection template for Nuclei.
+[Sigma](https://sigmahq.io/) · [Plum-Antibodies rule collection](https://github.com/D4-project/Plum-Antibodies)
 
-The source rule's `query` field defines what must match. A conversion should
-preserve the rule's conditions and report any condition the target cannot
-express. For example, when a rule requires both a favicon hash and an HTTP
-title, emitting a query for the title alone would broaden the detection.
+The CLI and Python library convert rules offline. Both report when a target
+can express a condition only approximately or cannot express it at all. For
+example, if a rule requires both a favicon hash and an HTTP title, emitting
+the title alone would broaden the detection.
 
 ## Install
 
-From the project directory, use pip in a Python 3.10+ virtual environment.
+Plum-Transducer requires Python 3.10 or later. Run the commands from the root
+of your Plum-Transducer checkout, where `pyproject.toml` is located. Choose pip
+or uv to install both the `plum-transducer` command and the `plum_transducer`
+Python library.
+
+### With pip
 
 ```sh
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install .
 ```
 
-With uv, create and populate a virtual environment from the same checkout.
+### With uv
 
 ```sh
 uv venv
-uv pip install .
 source .venv/bin/activate
+uv pip install .
 ```
 
-Both installations provide the `plum_transducer` library and the
-`plum-transducer` command. Use `python -m plum_transducer` to run the CLI with
-a specific Python interpreter. The earlier `plum-tranducer` command and the
-`-in`, `-type`, `-typelist`, `-link`, and `-nowarn` options are still accepted.
+If you already activated the virtual environment you want to use, run just the
+install command. In Windows PowerShell, use `py -3 -m venv .venv` for the pip
+setup and `.\.venv\Scripts\Activate.ps1` to activate either environment.
 
-For a standalone CLI with its own environment, run `uv tool install .` from
-the checkout.
+### With uv as a standalone command
+
+If you only need the CLI, install it in an environment managed by uv.
+
+```sh
+uv tool install .
+```
+
+If your shell cannot find the command after installation, run
+`uv tool update-shell` and open a new shell.
+
+### Verify the installation
+
+Check that the CLI can list its conversion targets.
+
+```sh
+plum-transducer --list-targets
+```
+
+If you installed the library, keep the virtual environment active and run this
+from outside the checkout to check that Python can import the installed package.
+
+```sh
+python -c "from plum_transducer import convert"
+```
+
+With the same interpreter, you can invoke the CLI as `python -m plum_transducer`.
+
+The earlier `plum-tranducer` command and the `-in`, `-type`, `-typelist`,
+`-link`, and `-nowarn` options are still accepted.
 
 ## Find WordPress with Shodan and Modat
 
@@ -58,11 +92,9 @@ $ plum-transducer --input ../Plum-Antibodies/tags/wordpress.yaml --target modat 
 https://magnify.modat.io/search?query=http.headers%3A+%28key+%3D+%22x-redirect-by%22+and+value+%3D%7E+%22%5Ewordpress%22%29+or+http.headers%3A+%28key+%3D+%22x-powered-by%22+and+value+%3D%7E+%22%5Ewordpress%22%29+or+http.favicon.mmh3%3D530492348+or+http.favicon.sha256%3Dc965a500f698483526faf92ac286047cecd825608cd1d83276de392b30a13a83+or+http.favicon.mmh3%3D1198047028+or+http.favicon.sha256%3D6bdb369337ac2496761c6f063bffea0aa6a91d4662279c399071a468251f51f0&page=1&page_size=10&level=hosts
 ```
 
-List the engines with their availability and official URLs, or show the CLI
-help with the WordPress example.
+Show the CLI help with the WordPress example.
 
 ```sh
-plum-transducer --list-targets
 plum-transducer --help
 ```
 
